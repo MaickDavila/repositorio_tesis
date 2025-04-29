@@ -27,6 +27,7 @@
                             <li><a class="dropdown-item py-2" href="{% url 'tesis:lista' %}"><i class="fas fa-list me-2"></i>Listar Todas</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item py-2" href="{% url 'tesis:estadisticas' %}"><i class="fas fa-chart-bar me-2"></i>Estadísticas</a></li>
+                            <li><a class="dropdown-item py-2" href="{% url 'exportacion:crear' %}"><i class="fas fa-file-export me-2"></i>Exportar</a></li>
                         </ul>
                     </li>
                     <!-- Dropdown de Autores -->
@@ -49,6 +50,12 @@
                             <li><a class="dropdown-item py-2" href="{% url 'carreras:lista' %}"><i class="fas fa-graduation-cap me-2"></i>Carreras</a></li>
                             <li><a class="dropdown-item py-2" href="{% url 'disciplinas:lista' %}"><i class="fas fa-sitemap me-2"></i>Disciplinas</a></li>
                         </ul>
+                    </li>
+                    <!-- Exportación -->
+                    <li class="nav-item mx-1">
+                        <a class="nav-link {% if '/exportacion/' in request.path %}active{% endif %}" href="{% url 'exportacion:lista' %}">
+                            <i class="fas fa-file-export me-1"></i>Exportaciones
+                        </a>
                     </li>
                 </ul>
                 <!-- Dropdown de usuario simplificado y mejorado -->

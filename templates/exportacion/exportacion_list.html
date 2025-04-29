@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Historial de Exportaciones{% endblock %}
+
+{% block extra_css %}
+<style>
+    .exportacion-card {
+        transition: transform 0.2s;
+    }
+    .exportacion-card:hover {
+        transform: translateY(-5px);
+    }
+    .stats-card {
+        border-radius: 10px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+    .stats-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3c67b5;
+    }
+    .stats-label {
+        color: #6c757d;
+    }
+    .table-preview {
+        font-size: 0.9rem;
+    }
+    .preview-card {
+        margin-top: 20px;
+        display: none;
+    }
+    .badge-pendiente {
+        background-color: #ffedd5;
+        color: #ff8c00;
+    }
+    .badge-exportada {
+        background-color: #e6f4ea;
+        color: #34a853;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">Historial de Exportaciones</h1>
+        <div>
+            <button id="btnExportarPendientes" class="btn btn-success me-2">
+                <i class="fas fa-file-export me-1"></i>Exportar Pendientes ({{ tesis_pendientes_count }})
+            </button>
+            <a href="{% url 'exportacion:crear' %}" class="btn btn-primary">
+                <i class="fas fa-sliders-h me-1"></i>Exportación Avanzada
+            </a>
+        </div>
+    </div>
+    
+    <!-- Estadísticas -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ exportaciones.count }}</div>
+                <div class="stats-label">Exportaciones totales</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-number">
+                    {% if exportaciones %}
+                        {{ total_tesis_exportadas }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+                <div class="stats-label">Tesis exportadas</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-number">{{ tesis_pendientes_count }}</div>
+                <div class="stats-label">Tesis pendientes</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-number">
+                    {% if ultima_exportacion %}
+                        {{ ultima_exportacion.fecha_exportacion|date:"d/m/Y" }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </div>
+                <div class="stats-label">Última exportación</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Vista previa de exportación -->
+    <div id="previewCard" class="card shadow-sm preview-card mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Vista Previa de Exportación ({{ tesis_pendientes_count }} tesis pendientes)</h5>
+            <button id="btnClosePreview" class="btn btn-sm btn-light">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>Se exportarán todas las tesis aprobadas que nunca han sido exportadas.
+            </div>
+            
+            {% if tesis_pendientes %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-preview">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Autor(es)</th>
+                                <th>Facultad</th>
+                                <th>Año</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tesis in tesis_pendientes %}
+                            <tr>
+                                <td>{{ tesis.id }}</td>
+                                <td>{{ tesis.titulo }}</td>
+                                <td>
+                                    {% for autor in tesis.autores.all %}
+                                        {{ autor.nombre_completo }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>{{ tesis.facultad.nombre }}</td>
+                                <td>{{ tesis.anio_emision }}</td>
+                                <td>
+                                    {% if tesis.fue_exportada %}
+                                        <span class="badge badge-exportada rounded-pill px-2 py-1">Exportada</span>
+                                    {% else %}
+                                        <span class="badge badge-pendiente rounded-pill px-2 py-1">Pendiente</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="d-flex justify-content-end mt-3">
+                    <form id="exportarPendientesForm" method="post" action="{% url 'exportacion:exportar_pendientes' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-file-excel me-1"></i>Confirmar Exportación
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>No hay tesis pendientes para exportar.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Lista de exportaciones -->
+    {% if exportaciones %}
+        <div class="row">
+            {% for exportacion in exportaciones %}
+            <div class="col-md-6 mb-4">
+                <div class="card exportacion-card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="card-title mb-1">
+                                <i class="fas fa-file-excel text-success me-2"></i>
+                                Exportación #{{ exportacion.id }}
+                            </h5>
+                            <span class="badge bg-primary">{{ exportacion.cantidad_tesis }} tesis</span>
+                        </div>
+                        <p class="text-muted mb-3">{{ exportacion.fecha_exportacion|date:"d/m/Y H:i" }}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">
+                                    <i class="fas fa-user me-1"></i>{{ exportacion.usuario.username }}
+                                </small>
+                            </div>
+                            <div>
+                                <a href="#" class="btn btn-sm btn-outline-success me-2">
+                                    <i class="fas fa-download me-1"></i>Descargar
+                                </a>
+                                <button class="btn btn-sm btn-outline-info ver-detalle" data-id="{{ exportacion.id }}">
+                                    <i class="fas fa-eye me-1"></i>Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación -->
+        {% include 'components/pagination.html' %}
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>No hay exportaciones registradas. 
+            <a href="{% url 'exportacion:crear' %}" class="alert-link">Crear una nueva exportación</a>.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function() {
+        // Manejar clic en botón de detalles
+        $('.ver-detalle').on('click', function() {
+            const id = $(this).data('id');
+            
+            // Aquí se podría implementar una ventana modal para mostrar más detalles
+            // o realizar una solicitud AJAX para obtener más información
+            
+            Swal.fire({
+                title: 'Detalles de la Exportación #' + id,
+                text: 'Funcionalidad en desarrollo',
+                icon: 'info'
+            });
+        });
+        
+        // Mostrar vista previa de exportación
+        $('#btnExportarPendientes').on('click', function() {
+            $('#previewCard').slideDown();
+            $('html, body').animate({
+                scrollTop: $('#previewCard').offset().top - 20
+            }, 500);
+        });
+        
+        // Cerrar vista previa
+        $('#btnClosePreview').on('click', function() {
+            $('#previewCard').slideUp();
+        });
+        
+        // Confirmar exportación
+        $('#exportarPendientesForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Se exportarán todas las tesis pendientes',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, exportar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Mostrar mensaje de carga
+                    Swal.fire({
+                        title: 'Generando Excel',
+                        html: 'Por favor espere mientras se genera el archivo...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // Enviar formulario
+                    this.submit();
+                }
+            });
+        });
+    });
+</script>
+{% endblock %} 
