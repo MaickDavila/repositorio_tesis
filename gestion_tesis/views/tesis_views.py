@@ -6,10 +6,16 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
 from django.views.generic.detail import BaseDetailView
+from django.db.models import Count
+from django.utils import timezone
+import json
 
 from ..mixins.base_mixin import BaseMixin
 from ..models.tesis import Tesis
 from gestion_tesis.forms.tesis_form import TesisForm
+from ..models.autor import Autor
+from ..models.facultad import Facultad
+from ..models.tipo_tesis import TipoTesis
 
 
 class TesisListView(BaseMixin, ListView):
@@ -141,3 +147,78 @@ class TesisDeleteView(BaseMixin, BaseDetailView):
                 'success': False,
                 'message': f'Error al eliminar la tesis: {str(e)}'
             }, status=500)
+
+
+class TesisEstadisticasView(BaseMixin, ListView):
+    """Vista para mostrar estadísticas de tesis"""
+    model = Tesis
+    template_name = 'tesis/tesis_estadisticas.html'
+    context_object_name = 'tesis_list'
+    
+    breadcrumbs = [
+        {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
+        {'title': 'Tesis', 'url': reverse_lazy('tesis:lista'), 'icon': 'fa-book'},
+        {'title': 'Estadísticas', 'url': None, 'icon': 'fa-chart-bar'}
+    ]
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Total de tesis
+        total_tesis = Tesis.objects.count()
+        context['total_tesis'] = total_tesis
+        
+        # Total de autores
+        total_autores = Autor.objects.count()
+        context['total_autores'] = total_autores
+        
+        # Total de facultades
+        total_facultades = Facultad.objects.count()
+        context['total_facultades'] = total_facultades
+        
+        # Año actual
+        anio_actual = timezone.now().year
+        context['ano_actual'] = anio_actual
+        
+        # Tesis del año actual
+        tesis_anio_actual = Tesis.objects.filter(anio_emision=anio_actual).count()
+        context['tesis_ano_actual'] = tesis_anio_actual
+        
+        # Preparar datos para JSON
+        datos = {}
+        
+        # Tesis por año (últimos 5 años)
+        tesis_por_anio = {}
+        for anio in range(anio_actual - 4, anio_actual + 1):
+            tesis_por_anio[str(anio)] = Tesis.objects.filter(anio_emision=anio).count()
+        datos['tesis_por_ano'] = tesis_por_anio
+        
+        # Tesis por facultad
+        tesis_por_facultad = {}
+        facultades = Facultad.objects.all()
+        for facultad in facultades:
+            tesis_por_facultad[facultad.nombre] = Tesis.objects.filter(facultad=facultad).count()
+        datos['tesis_por_facultad'] = tesis_por_facultad
+        
+        # Tesis por estado
+        tesis_por_estado = {
+            'Pendiente': Tesis.objects.filter(estado='pendiente').count(),
+            'Aprobada': Tesis.objects.filter(estado='aprobada').count(),
+            'Observada': Tesis.objects.filter(estado='observada').count()
+        }
+        datos['tesis_por_estado'] = tesis_por_estado
+        
+        # Tesis por tipo
+        tesis_por_tipo = {}
+        tipos = TipoTesis.objects.all()
+        for tipo in tipos:
+            tesis_por_tipo[tipo.nombre] = Tesis.objects.filter(tipo=tipo).count()
+        datos['tesis_por_tipo'] = tesis_por_tipo
+        
+        # Convertir a JSON para el template
+        context['datos_json'] = json.dumps(datos)
+        
+        # Tesis más recientes
+        context['tesis_recientes'] = Tesis.objects.all().order_by('-fecha_creacion')[:10]
+        
+        return context

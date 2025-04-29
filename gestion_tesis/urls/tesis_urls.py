@@ -4,7 +4,8 @@ from gestion_tesis.views.tesis_views import (
     TesisCreateView,
     TesisUpdateView,
     TesisDetailView,
-    TesisDeleteView
+    TesisDeleteView,
+    TesisEstadisticasView
 )
 
 app_name = 'tesis'
@@ -15,4 +16,5 @@ urlpatterns = [
     path('<int:pk>/', TesisDetailView.as_view(), name='detalle'),
     path('<int:pk>/editar/', TesisUpdateView.as_view(), name='editar'),
     path('<int:pk>/eliminar/', TesisDeleteView.as_view(), name='eliminar'),
+    path('estadisticas/', TesisEstadisticasView.as_view(), name='estadisticas'),
 ]
