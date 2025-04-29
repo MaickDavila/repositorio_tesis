@@ -1,7 +1,0 @@
-{
-    "autorun": [
-        {
-            "task": "Run Server"
-        }
-    ]
-}
