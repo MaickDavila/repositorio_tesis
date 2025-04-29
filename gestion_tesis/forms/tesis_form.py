@@ -12,6 +12,11 @@ from gestion_tesis.models.grado import Grado
 
 
 class TesisForm(forms.ModelForm):
+    """
+    Formulario para crear y editar una tesis.
+    La funcionalidad para añadir resúmenes está implementada a través de formsets
+    en las vistas correspondientes.
+    """
     class Meta:
         model = Tesis
         fields = [

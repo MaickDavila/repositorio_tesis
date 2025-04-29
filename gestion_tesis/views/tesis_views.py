@@ -8,11 +8,14 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.views.generic.detail import BaseDetailView
 from django.db.models import Count
 from django.utils import timezone
+from django.shortcuts import redirect
 import json
 
 from ..mixins.base_mixin import BaseMixin
 from ..models.tesis import Tesis
+from ..models.resumen import Resumen
 from gestion_tesis.forms.tesis_form import TesisForm
+from gestion_tesis.forms.resumen_form import ResumenFormSet
 from ..models.autor import Autor
 from ..models.facultad import Facultad
 from ..models.tipo_tesis import TipoTesis
@@ -69,12 +72,36 @@ class TesisCreateView(BaseMixin, CreateView):
         context['title'] = 'Nueva Tesis'
         context['button_text'] = 'Guardar Tesis'
         context['is_create'] = True
+        
+        # Agregar formset de resúmenes
+        if self.request.POST:
+            context['resumen_formset'] = ResumenFormSet(self.request.POST)
+        else:
+            context['resumen_formset'] = ResumenFormSet()
+            
         return context
     
     def form_valid(self, form):
-        response = super().form_valid(form)
-        messages.success(self.request, 'Tesis registrada correctamente.')
-        return response
+        context = self.get_context_data()
+        resumen_formset = context['resumen_formset']
+        
+        if form.is_valid() and resumen_formset.is_valid():
+            # Guardar el formulario principal
+            self.object = form.save()
+            
+            # Establecer la tesis en el formset y guardar
+            resumen_formset.instance = self.object
+            resumen_formset.save()
+            
+            messages.success(self.request, 'Tesis registrada correctamente con sus resúmenes.')
+            return redirect(self.get_success_url())
+        else:
+            if not resumen_formset.is_valid():
+                for form_error in resumen_formset.errors:
+                    for field, error in form_error.items():
+                        messages.error(self.request, f"Error en resumen - {field}: {error}")
+            
+            return self.form_invalid(form)
         
     def form_invalid(self, form):
         messages.error(self.request, 'Error al registrar la tesis. Por favor, revise los datos ingresados.')
@@ -101,12 +128,36 @@ class TesisUpdateView(BaseMixin, UpdateView):
         context['title'] = 'Editar Tesis'
         context['button_text'] = 'Actualizar Tesis'
         context['is_create'] = False
+        
+        # Agregar formset de resúmenes
+        if self.request.POST:
+            context['resumen_formset'] = ResumenFormSet(self.request.POST, instance=self.object)
+        else:
+            context['resumen_formset'] = ResumenFormSet(instance=self.object)
+            
         return context
     
     def form_valid(self, form):
-        response = super().form_valid(form)
-        messages.success(self.request, 'Tesis actualizada correctamente.')
-        return response
+        context = self.get_context_data()
+        resumen_formset = context['resumen_formset']
+        
+        if form.is_valid() and resumen_formset.is_valid():
+            # Guardar el formulario principal
+            self.object = form.save()
+            
+            # Guardar el formset de resúmenes
+            resumen_formset.instance = self.object
+            resumen_formset.save()
+            
+            messages.success(self.request, 'Tesis actualizada correctamente con sus resúmenes.')
+            return redirect(self.get_success_url())
+        else:
+            if not resumen_formset.is_valid():
+                for form_error in resumen_formset.errors:
+                    for field, error in form_error.items():
+                        messages.error(self.request, f"Error en resumen - {field}: {error}")
+            
+            return self.form_invalid(form)
         
     def form_invalid(self, form):
         messages.error(self.request, 'Error al actualizar la tesis. Por favor, revise los datos ingresados.')
@@ -126,6 +177,12 @@ class TesisDetailView(BaseMixin, DetailView):
             {'title': 'Tesis', 'url': reverse_lazy('tesis:lista'), 'icon': 'fa-book'},
             {'title': tesis.titulo, 'url': None, 'icon': 'fa-eye'}
         ]
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Agregar resúmenes
+        context['resumenes'] = Resumen.objects.filter(tesis=self.object)
+        return context
 
 
 @method_decorator(csrf_exempt, name='dispatch')

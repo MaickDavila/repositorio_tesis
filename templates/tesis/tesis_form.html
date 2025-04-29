@@ -223,6 +223,77 @@
                             </div>
                         </div>
                         
+                        <!-- Antes del botón de submit, después de los demás campos del formulario -->
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-white">
+                                <h4 class="card-title mb-0">
+                                    <i class="fas fa-file-alt text-primary me-2"></i>Resúmenes
+                                </h4>
+                                <p class="text-muted small mb-0">Agregue resúmenes de la tesis en diferentes idiomas</p>
+                            </div>
+                            <div class="card-body">
+                                {{ resumen_formset.management_form }}
+                                
+                                <div id="resumen-formset">
+                                    {% for resumen_form in resumen_formset %}
+                                    <div class="resumen-form mb-4 p-3 border rounded {% if forloop.last %}last-form{% endif %}">
+                                        {{ resumen_form.id }}
+                                        
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label for="{{ resumen_form.idioma.id_for_label }}" class="form-label">
+                                                    <i class="fas fa-language text-primary me-2"></i>Idioma
+                                                </label>
+                                                {{ resumen_form.idioma }}
+                                                {% if resumen_form.idioma.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {{ resumen_form.idioma.errors }}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                            
+                                            <div class="col-md-8 mb-3">
+                                                <div class="d-flex justify-content-between">
+                                                    <label for="{{ resumen_form.contenido.id_for_label }}" class="form-label">
+                                                        <i class="fas fa-align-left text-primary me-2"></i>Contenido del Resumen
+                                                    </label>
+                                                    
+                                                    <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
+                                                    {% if not forloop.last and resumen_form.instance.pk %}
+                                                    <div class="form-check">
+                                                        {{ resumen_form.DELETE.as_hidden }}
+                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
+                                                            <i class="fas fa-trash-alt me-1"></i>Eliminar
+                                                        </button>
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                                
+                                                {{ resumen_form.contenido }}
+                                                {% if resumen_form.contenido.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {{ resumen_form.contenido.errors }}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Campos ocultos -->
+                                        {% for hidden in resumen_form.hidden_fields %}
+                                        {{ hidden }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button type="button" id="add-resumen" class="btn btn-outline-primary">
+                                        <i class="fas fa-plus me-1"></i>Agregar otro resumen
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <div class="d-flex justify-content-between mt-4">
                             <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
                                 <i class="fas fa-arrow-left me-1"></i>Volver
@@ -298,6 +369,67 @@
         
         // Configurar botones para agregar nuevos registros
         setupAddNewButtons();
+        
+        // Contador para nuevos formularios de resumen
+        let formCount = $('#resumen-formset .resumen-form').length;
+        
+        // Botón para agregar nuevos resúmenes
+        $('#add-resumen').on('click', function() {
+            let forms = $('#resumen-formset .resumen-form');
+            let lastForm = forms.last();
+            
+            // Clonar el último formulario
+            let newForm = lastForm.clone(true);
+            
+            // Actualizar los atributos del nuevo formulario
+            newForm.find('input, select, textarea').each(function() {
+                let name = $(this).attr('name');
+                if (name) {
+                    // Actualizar el número de formulario en el nombre
+                    let newName = name.replace(/-(\d+)-/, '-' + formCount + '-');
+                    $(this).attr('name', newName);
+                    $(this).attr('id', 'id_' + newName);
+                    
+                    // Limpiar valores
+                    if (!$(this).is(':checkbox')) {
+                        $(this).val('');
+                    }
+                }
+            });
+            
+            // Limpiar errores en el nuevo formulario
+            newForm.find('.invalid-feedback').remove();
+            
+            // Asegurarse de que no tenga DELETE marcado
+            newForm.find('input[name$="-DELETE"]').prop('checked', false);
+            
+            // Agregar el nuevo formulario al DOM
+            $('#resumen-formset').append(newForm);
+            
+            // Inicializar Select2 en el nuevo formulario
+            newForm.find('.select2').select2({
+                theme: 'bootstrap4',
+                width: '100%'
+            });
+            
+            // Actualizar el contador de formularios
+            formCount++;
+            
+            // Actualizar el formulario de gestión
+            $('#id_resumen_set-TOTAL_FORMS').val(formCount);
+        });
+        
+        // Manejo del botón eliminar
+        $('.delete-resumen').on('click', function() {
+            let formRow = $(this).closest('.resumen-form');
+            let deleteCheckbox = formRow.find('input[name$="-DELETE"]');
+            
+            // Marcar como eliminado
+            deleteCheckbox.prop('checked', true);
+            
+            // Ocultar el formulario
+            formRow.hide();
+        });
     });
     
     // Configuración de botones para agregar nuevos registros
