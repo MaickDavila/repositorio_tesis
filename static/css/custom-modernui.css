@@ -110,6 +110,10 @@ h1, h2, h3, h4, h5, h6 {
     color: #455a64 !important;
 }
 
+.nav-link.active {
+    color: #38b48b !important;
+}
+
 /* Tabs modernizados */
 .nav-tabs {
     border-bottom: none !important;
@@ -203,9 +207,8 @@ a, button, .btn {
 
 .breadcrumb {
     background-color: white !important;
-    border-radius: var(--border-radius-lg) !important;
     padding: 10px 20px !important;
-    box-shadow: none !important;
+    border: none !important;
 }
 
 /* Ajustes específicos para Poppins */

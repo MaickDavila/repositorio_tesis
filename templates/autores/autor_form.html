@@ -85,17 +85,6 @@
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Añadir animaciones a los campos cuando se enfocan
-        const inputs = document.querySelectorAll('.form-control');
-        inputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('animate__animated', 'animate__pulse');
-                setTimeout(() => {
-                    this.parentElement.classList.remove('animate__animated', 'animate__pulse');
-                }, 1000);
-            });
-        });
-        
         // Validación de DNI (solo números)
         const dniInput = document.getElementById('{{ form.dni.id_for_label }}');
         dniInput.addEventListener('input', function() {

@@ -114,18 +114,7 @@
             gradoSelect.classList.add('form-control');
             gradoSelect.classList.add('form-select');
         }
-        
-        // Añadir animaciones a los campos cuando se enfocan
-        const inputs = document.querySelectorAll('.form-control');
-        inputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('animate__animated', 'animate__pulse');
-                setTimeout(() => {
-                    this.parentElement.classList.remove('animate__animated', 'animate__pulse');
-                }, 1000);
-            });
-        });
-        
+      
         // Formatear el código para que siempre esté en mayúsculas
         if (codigoInput) {
             codigoInput.addEventListener('input', function() {

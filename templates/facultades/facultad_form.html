@@ -47,26 +47,3 @@
     </div>
 </div>
 {% endblock %}
-
-{% block extra_js %}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Añadir clases de Bootstrap a los campos del formulario
-        const nombreInput = document.getElementById('{{ form.nombre.id_for_label }}');
-        if (nombreInput && !nombreInput.classList.contains('form-control')) {
-            nombreInput.classList.add('form-control');
-        }
-        
-        // Añadir animaciones a los campos cuando se enfocan
-        const inputs = document.querySelectorAll('.form-control');
-        inputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.classList.add('animate__animated', 'animate__pulse');
-                setTimeout(() => {
-                    this.parentElement.classList.remove('animate__animated', 'animate__pulse');
-                }, 1000);
-            });
-        });
-    });
-</script>
-{% endblock %}
