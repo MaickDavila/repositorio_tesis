@@ -232,7 +232,7 @@ class ExportacionListView(BaseMixin, ListView):
         return context
 
 
-class ExportarTesisPendientesView(LoginRequiredMixin, BaseMixin, View):
+class ExportarTesisPendientesView(BaseMixin, View):
     """Vista para exportar todas las tesis pendientes de exportación"""
     
     def post(self, request, *args, **kwargs):
