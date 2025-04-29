@@ -525,6 +525,71 @@ def main():
         except Exception as e:
             print(f"  - Error al crear tesis {i+1}: {e}")
     
+    # Crear resúmenes para cada tesis
+    print("Creando resúmenes para cada tesis...")
+    
+    # Resúmenes en español para todas las tesis
+    resumenes_es = [
+        "Este trabajo presenta el desarrollo de un sistema de gestión de repositorio de tesis universitarias utilizando Django y Bootstrap. Se implementa una plataforma web que permite almacenar, organizar y consultar tesis académicas, facilitando el acceso a la producción intelectual de la universidad. El sistema incluye funcionalidades de búsqueda avanzada, gestión de metadatos y control de acceso para diferentes tipos de usuarios.",
+        
+        "Esta investigación implementa un algoritmo de aprendizaje profundo para la detección temprana de enfermedades cardíacas. Se utilizaron redes neuronales convolucionales para analizar electrocardiogramas y otros biomarcadores de pacientes, logrando una precisión del 94% en la identificación de patrones anómalos. Los resultados muestran que el sistema podría ser una herramienta valiosa para el diagnóstico preventivo en entornos clínicos.",
+        
+        "El presente estudio analiza la efectividad de los protocolos de cuidados intensivos aplicados a pacientes con COVID-19. Se evaluaron diferentes estrategias de manejo clínico en una muestra de 150 pacientes, comparando tasas de recuperación, tiempo de hospitalización y complicaciones. Los hallazgos sugieren que los protocolos que incluyen monitoreo temprano de la saturación de oxígeno y anticoagulación preventiva muestran mejores resultados.",
+        
+        "Esta investigación evalúa el impacto de las técnicas de ortodoncia moderna en el tratamiento de maloclusiones severas. Se realizó un seguimiento de 45 pacientes tratados con diferentes métodos (brackets convencionales, autoligables y alineadores transparentes), documentando los resultados a lo largo de 24 meses. Los resultados indican que los sistemas autoligables ofrecen ventajas significativas en términos de tiempo de tratamiento y confort del paciente.",
+        
+        "Este estudio realiza un análisis comparativo de los frameworks de desarrollo web React, Angular y Vue. Se implementaron aplicaciones equivalentes utilizando los tres frameworks y se evaluaron aspectos como rendimiento, curva de aprendizaje, mantenibilidad y escalabilidad. Los resultados demuestran que React ofrece el mejor equilibrio entre flexibilidad y rendimiento para la mayoría de los casos de uso analizados.",
+        
+        "Esta investigación evalúa diversas estrategias de marketing digital aplicadas en pequeñas y medianas empresas del sector minorista. Se analizó el retorno de inversión de campañas en redes sociales, email marketing y SEO en una muestra de 30 empresas durante 6 meses. Los resultados indican que las estrategias combinadas de contenido y SEO generan los mejores resultados a largo plazo.",
+        
+        "Este trabajo analiza la jurisprudencia constitucional peruana sobre derechos fundamentales entre 2010 y 2023. Se revisaron 235 sentencias del Tribunal Constitucional, identificando tendencias en la interpretación de derechos como la libertad de expresión, debido proceso y protección de datos personales. El estudio concluye que existe una evolución progresiva hacia una mayor protección de derechos digitales y colectivos.",
+        
+        "Esta investigación estudia las propiedades bioquímicas de plantas medicinales amazónicas y su potencial farmacológico. Se analizaron compuestos bioactivos de 12 especies vegetales mediante técnicas cromatográficas y espectroscópicas. Los resultados revelan la presencia de alcaloides y flavonoides con significativa actividad antimicrobiana y antiinflamatoria, sugiriendo posibles aplicaciones en el desarrollo de nuevos fármacos.",
+        
+        "Este estudio evalúa comparativamente la calidad del suelo en cultivos orgánicos y convencionales. Se analizaron parámetros fisicoquímicos y microbiológicos en 20 parcelas agrícolas durante tres temporadas de cultivo. Los resultados muestran que los suelos bajo manejo orgánico presentan mayor biodiversidad microbiana y mejores índices de materia orgánica, aunque con variaciones según el tipo de cultivo.",
+        
+        "Esta investigación examina la relación entre prácticas de desarrollo sostenible y rendimiento empresarial. Se analizaron 40 empresas de diferentes sectores que implementaron políticas de sostenibilidad durante un período de 5 años. Los hallazgos indican una correlación positiva entre la adopción de prácticas sostenibles y la rentabilidad a largo plazo, especialmente en empresas con alta visibilidad pública.",
+        
+        "Este estudio analiza los efectos del cambio climático en la agricultura andina. Se recopilaron datos de precipitación, temperatura y rendimiento de cultivos en 15 comunidades agrícolas durante 10 años. Los resultados evidencian alteraciones en los patrones de lluvia y un ascenso de la frontera agrícola, con impactos significativos en cultivos tradicionales como la papa y la quinua."
+    ]
+    
+    # Resúmenes en inglés para algunas tesis
+    resumenes_en = [
+        "This work presents the development of a management system for university thesis repositories using Django and Bootstrap. A web platform is implemented that allows storing, organizing, and consulting academic theses, facilitating access to the university's intellectual production. The system includes advanced search features, metadata management, and access control for different types of users.",
+        
+        "This research implements a deep learning algorithm for the early detection of heart disease. Convolutional neural networks were used to analyze electrocardiograms and other biomarkers from patients, achieving 94% accuracy in identifying abnormal patterns. The results show that the system could be a valuable tool for preventive diagnosis in clinical settings.",
+        
+        "This study analyzes the effectiveness of intensive care protocols applied to COVID-19 patients. Different clinical management strategies were evaluated in a sample of 150 patients, comparing recovery rates, hospitalization time, and complications. The findings suggest that protocols including early monitoring of oxygen saturation and preventive anticoagulation show better results.",
+        
+        "This research evaluates the impact of modern orthodontic techniques in the treatment of severe malocclusions. A follow-up of 45 patients treated with different methods (conventional brackets, self-ligating, and clear aligners) was conducted, documenting the results over 24 months. The results indicate that self-ligating systems offer significant advantages in terms of treatment time and patient comfort.",
+        
+        "This study conducts a comparative analysis of the web development frameworks React, Angular, and Vue. Equivalent applications were implemented using the three frameworks and aspects such as performance, learning curve, maintainability, and scalability were evaluated. The results demonstrate that React offers the best balance between flexibility and performance for most of the analyzed use cases."
+    ]
+    
+    # Crear resúmenes en español para todas las tesis
+    for i, tesis in enumerate(tesis_objs):
+        try:
+            Resumen.objects.create(
+                tesis=tesis,
+                idioma="español",
+                contenido=resumenes_es[i]
+            )
+            print(f"  - Creado resumen en español para tesis: {tesis.titulo}")
+        except Exception as e:
+            print(f"  - Error al crear resumen en español para tesis {i+1}: {e}")
+    
+    # Crear resúmenes en inglés solo para algunas tesis (las primeras 5)
+    for i, tesis in enumerate(tesis_objs[:5]):
+        try:
+            Resumen.objects.create(
+                tesis=tesis,
+                idioma="inglés",
+                contenido=resumenes_en[i]
+            )
+            print(f"  - Creado resumen en inglés para tesis: {tesis.titulo}")
+        except Exception as e:
+            print(f"  - Error al crear resumen en inglés para tesis {i+1}: {e}")
+    
     print("Carga de datos iniciales completada con éxito.")
     
 if __name__ == '__main__':
