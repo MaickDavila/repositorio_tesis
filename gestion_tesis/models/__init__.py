@@ -9,6 +9,7 @@ from .facultad import Facultad
 from .grado import Grado
 from .tesis import Tesis
 from .resumen import Resumen
+from .exportacion import Exportacion, TesisExportada
 
 __all__ = [
     'Autor',
@@ -22,4 +23,6 @@ __all__ = [
     'Grado',
     'Tesis',
     'Resumen',
+    'Exportacion',
+    'TesisExportada',
 ]

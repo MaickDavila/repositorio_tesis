@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Jurados | Repositorio de Tesis{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Encabezado y botón de agregar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">Jurados Registrados</h1>
+        <a href="{% url 'jurados:crear' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Nuevo Jurado
+        </a>
+    </div>
+    
+    <!-- Tarjeta de búsqueda -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-search me-2"></i>Buscar Jurados</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" action="{% url 'jurados:lista' %}">
+                <div class="row align-items-end">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <label for="search" class="form-label">Nombre o Apellido</label>
+                        <input type="text" id="search" name="q" class="form-control" 
+                               placeholder="Buscar por nombre o apellido" value="{{ request.GET.q|default:'' }}">
+                    </div>
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <label for="dni" class="form-label">DNI</label>
+                        <input type="text" id="dni" name="dni" class="form-control" 
+                               placeholder="Buscar por DNI" value="{{ request.GET.dni|default:'' }}">
+                    </div>
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <label for="email" class="form-label">Correo Electrónico</label>
+                        <input type="text" id="email" name="email" class="form-control" 
+                               placeholder="Buscar por correo" value="{{ request.GET.email|default:'' }}">
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-1"></i>Buscar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Listado de jurados -->
+    {% if jurados %}
+        <div class="row">
+            {% for jurado in jurados %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                 style="width: 50px; height: 50px; font-size: 1.25rem;">
+                                {{ jurado.nombres|slice:":1"|upper }}{{ jurado.apellidos|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-0">{{ jurado.apellidos }}, {{ jurado.nombres }}</h5>
+                                <span class="badge bg-info">Jurado</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {% if jurado.dni %}
+                            <p class="mb-1 text-muted small">
+                                <i class="fas fa-id-card me-1"></i>DNI: {{ jurado.dni }}
+                            </p>
+                            {% endif %}
+                            
+                            {% if jurado.correo_electronico %}
+                            <p class="mb-1 text-muted small text-truncate">
+                                <i class="fas fa-envelope me-1"></i>{{ jurado.correo_electronico }}
+                            </p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mt-auto">
+                            <a href="{% url 'jurados:detalle' jurado.id %}" class="btn btn-sm btn-outline-primary me-2">
+                                <i class="fas fa-eye me-1"></i>Ver
+                            </a>
+                            <a href="{% url 'jurados:editar' jurado.id %}" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-edit me-1"></i>Editar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación -->
+        {% include 'components/pagination.html' %}
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>No se encontraron jurados registrados.
+            {% if request.GET %}
+                <a href="{% url 'jurados:lista' %}" class="alert-link">Limpiar filtros</a>
+            {% else %}
+                <a href="{% url 'jurados:crear' %}" class="alert-link">Crear nuevo jurado</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %} 

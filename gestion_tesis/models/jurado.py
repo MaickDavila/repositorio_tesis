@@ -5,6 +5,7 @@ class Jurado(models.Model):
     """Modelo para representar miembros del jurado de tesis"""
     nombres = models.CharField(max_length=100)
     apellidos = models.CharField(max_length=100)
+    dni = models.CharField(max_length=8, unique=True, null=True, blank=True, verbose_name="DNI")
     correo_electronico = models.EmailField(verbose_name="Correo Electrónico", blank=True, null=True)
     
     class Meta:

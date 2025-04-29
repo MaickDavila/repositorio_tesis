@@ -155,30 +155,30 @@ def main():
     
     # Crear Asesores
     asesores = [
-        {"nombres": "Luis Alberto", "apellidos": "Sánchez Mendoza", "dni": "34567891"},
-        {"nombres": "Ana María", "apellidos": "Fernández Castro", "dni": "45678912"},
-        {"nombres": "Jorge Eduardo", "apellidos": "Ramírez Prado", "dni": "56789123"},
-        {"nombres": "Claudia Beatriz", "apellidos": "Ortiz Medina", "dni": "67891234"},
-        {"nombres": "Ricardo Antonio", "apellidos": "Valenzuela Rojas", "dni": "78912345"},
-        {"nombres": "Patricia Elena", "apellidos": "Luna Miranda", "dni": "89123456"},
-        {"nombres": "Fernando José", "apellidos": "Huamán Chávez", "dni": "91234567"},
-        {"nombres": "Mónica Alessandra", "apellidos": "Paredes Núñez", "dni": "01234568"},
-        {"nombres": "César Augusto", "apellidos": "Benites Rivas", "dni": "12345690"},
-        {"nombres": "Verónica Isabel", "apellidos": "Castillo Zegarra", "dni": "23456701"},
+        {"nombres": "Luis Alberto", "apellidos": "Sánchez Mendoza", "dni": "34567891", "orcid": "0000-0002-1234-5678"},
+        {"nombres": "Ana María", "apellidos": "Fernández Castro", "dni": "45678912", "orcid": "0000-0002-3456-7890"},
+        {"nombres": "Jorge Eduardo", "apellidos": "Ramírez Prado", "dni": "56789123", "orcid": "0000-0003-4567-8901"},
+        {"nombres": "Claudia Beatriz", "apellidos": "Ortiz Medina", "dni": "67891234", "orcid": "0000-0003-5678-9012"},
+        {"nombres": "Ricardo Antonio", "apellidos": "Valenzuela Rojas", "dni": "78912345", "orcid": "0000-0001-6789-0123"},
+        {"nombres": "Patricia Elena", "apellidos": "Luna Miranda", "dni": "89123456", "orcid": ""},
+        {"nombres": "Fernando José", "apellidos": "Huamán Chávez", "dni": "91234567", "orcid": "0000-0004-7890-1234"},
+        {"nombres": "Mónica Alessandra", "apellidos": "Paredes Núñez", "dni": "01234568", "orcid": "0000-0004-8901-2345"},
+        {"nombres": "César Augusto", "apellidos": "Benites Rivas", "dni": "12345690", "orcid": ""},
+        {"nombres": "Verónica Isabel", "apellidos": "Castillo Zegarra", "dni": "23456701", "orcid": "0000-0001-9012-3456"},
     ]
     
-    # Crear Jurados (No tienen campo dni)
+    # Crear Jurados
     jurados = [
-        {"nombres": "Roberto José", "apellidos": "Martínez Silva"},
-        {"nombres": "Carmen Rosa", "apellidos": "Díaz Vargas"},
-        {"nombres": "Miguel Ángel", "apellidos": "Flores Pinto"},
-        {"nombres": "Silvia Mariana", "apellidos": "Vásquez León"},
-        {"nombres": "Javier Eduardo", "apellidos": "Castro Guerra"},
-        {"nombres": "Diana Carolina", "apellidos": "Zúñiga Vera"},
-        {"nombres": "Héctor Manuel", "apellidos": "Herrera Soto"},
-        {"nombres": "Isabel Cristina", "apellidos": "Mendoza Farfán"},
-        {"nombres": "Sebastián Andrés", "apellidos": "Navarro Campos"},
-        {"nombres": "Gabriela Paola", "apellidos": "Quiroz Tapia"},
+        {"nombres": "Roberto José", "apellidos": "Martínez Silva", "dni": "32654987"},
+        {"nombres": "Carmen Rosa", "apellidos": "Díaz Vargas", "dni": "45698721"},
+        {"nombres": "Miguel Ángel", "apellidos": "Flores Pinto", "dni": "56987412"},
+        {"nombres": "Silvia Mariana", "apellidos": "Vásquez León", "dni": "65478932"},
+        {"nombres": "Javier Eduardo", "apellidos": "Castro Guerra", "dni": "12536478"},
+        {"nombres": "Diana Carolina", "apellidos": "Zúñiga Vera", "dni": "78945612"},
+        {"nombres": "Héctor Manuel", "apellidos": "Herrera Soto", "dni": "96325874"},
+        {"nombres": "Isabel Cristina", "apellidos": "Mendoza Farfán", "dni": "36985214"},
+        {"nombres": "Sebastián Andrés", "apellidos": "Navarro Campos", "dni": None},
+        {"nombres": "Gabriela Paola", "apellidos": "Quiroz Tapia", "dni": None},
     ]
     
     # Insertar datos básicos

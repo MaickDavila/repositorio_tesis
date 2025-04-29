@@ -51,6 +51,16 @@
                             <li><a class="dropdown-item py-2" href="{% url 'disciplinas:lista' %}"><i class="fas fa-sitemap me-2"></i>Disciplinas</a></li>
                         </ul>
                     </li>
+                    <!-- Dropdown de Jurados -->
+                    <li class="nav-item dropdown mx-1">
+                        <a class="nav-link dropdown-toggle {% if '/jurados/' in request.path %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-gavel me-1"></i>Jurados
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item py-2" href="{% url 'jurados:lista' %}"><i class="fas fa-list me-2"></i>Listar Jurados</a></li>
+                            <li><a class="dropdown-item py-2" href="{% url 'jurados:crear' %}"><i class="fas fa-user-plus me-2"></i>Nuevo Jurado</a></li>
+                        </ul>
+                    </li>
                     <!-- Exportación -->
                     <li class="nav-item mx-1">
                         <a class="nav-link {% if '/exportacion/' in request.path %}active{% endif %}" href="{% url 'exportacion:lista' %}">

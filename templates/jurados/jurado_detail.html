@@ -41,6 +41,16 @@
                                 <label class="text-muted">Apellidos:</label>
                                 <p class="fw-bold">{{ jurado.apellidos }}</p>
                             </div>
+                            <div class="mb-3">
+                                <label class="text-muted">DNI:</label>
+                                <p class="fw-bold">
+                                    {% if jurado.dni %}
+                                        {{ jurado.dni }}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">No registrado</span>
+                                    {% endif %}
+                                </p>
+                            </div>
                         </div>
                     </div>
                     

@@ -42,6 +42,19 @@
                     </div>
                     
                     <div class="mb-3">
+                        <label for="{{ form.dni.id_for_label }}" class="form-label">DNI</label>
+                        {{ form.dni }}
+                        {% if form.dni.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.dni.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="form-text">El DNI debe contener 8 dígitos numéricos (opcional).</div>
+                    </div>
+                    
+                    <div class="mb-3">
                         <label for="{{ form.correo_electronico.id_for_label }}" class="form-label">Correo Electrónico</label>
                         {{ form.correo_electronico }}
                         {% if form.correo_electronico.errors %}
@@ -82,6 +95,30 @@
                 }, 1000);
             });
         });
+        
+        // Validación de DNI (solo números)
+        const dniInput = document.getElementById('{{ form.dni.id_for_label }}');
+        if (dniInput) {
+            dniInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Validar longitud mientras se escribe
+                if (this.value.length > 8) {
+                    this.value = this.value.slice(0, 8);
+                }
+                
+                // Cambiar clase visual según la longitud
+                if (this.value.length === 8) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else if (this.value.length > 0) {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                } else {
+                    this.classList.remove('is-valid', 'is-invalid');
+                }
+            });
+        }
     });
 </script>
 {% endblock %}

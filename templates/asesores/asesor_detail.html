@@ -53,7 +53,27 @@
                             <h5 class="border-bottom pb-2">Contacto</h5>
                             <div class="mb-3">
                                 <label class="text-muted">Correo Electrónico:</label>
-                                <p class="fw-bold">{{ asesor.correo_electronico }}</p>
+                                <p class="fw-bold">
+                                    {% if asesor.correo_electronico %}
+                                        <a href="mailto:{{ asesor.correo_electronico }}">{{ asesor.correo_electronico }}</a>
+                                    {% else %}
+                                        <span class="text-muted fst-italic">No registrado</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted">ORCID:</label>
+                                <p class="fw-bold">
+                                    {% if asesor.orcid %}
+                                        <a href="https://orcid.org/{{ asesor.orcid }}" target="_blank" class="d-flex align-items-center">
+                                            <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="me-1" />
+                                            {{ asesor.orcid }}
+                                            <i class="fas fa-external-link-alt ms-1 small text-muted"></i>
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted fst-italic">No registrado</span>
+                                    {% endif %}
+                                </p>
                             </div>
                             {% if asesor.especialidad %}
                             <div class="mb-3">

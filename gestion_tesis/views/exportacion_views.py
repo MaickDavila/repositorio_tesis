@@ -2,7 +2,7 @@ import os
 import uuid
 from datetime import datetime
 import pandas as pd
-from django.views.generic import FormView, ListView, View
+from django.views.generic import FormView, ListView, View, DetailView
 from django.urls import reverse_lazy
 from django.contrib import messages
 from django.http import HttpResponse, HttpResponseRedirect
@@ -146,8 +146,12 @@ class ExportacionTesisView(BaseMixin, FormView):
                 dnis_asesores.append(asesor.dni)
             row['renati.advisor.dni'] = "|".join(dnis_asesores)
             
-            # ORCID de asesores (se podría agregar al modelo Asesor en el futuro)
-            row['renati.advisor.orcid'] = ""
+            # ORCID de asesores
+            orcids_asesores = []
+            for asesor in tesis.asesores.all():
+                if asesor.orcid:
+                    orcids_asesores.append(asesor.orcid)
+            row['renati.advisor.orcid'] = "|".join(orcids_asesores)
             
             # DNI de autores
             dnis_autores = []
@@ -236,17 +240,52 @@ class ExportarTesisPendientesView(BaseMixin, View):
     """Vista para exportar todas las tesis pendientes de exportación"""
     
     def post(self, request, *args, **kwargs):
-        # Obtener tesis pendientes de exportación
-        tesis_exportadas_ids = TesisExportada.objects.values_list('tesis_id', flat=True).distinct()
-        tesis_pendientes = Tesis.objects.filter(
-            estado='aprobada'
-        ).exclude(
-            id__in=tesis_exportadas_ids
-        )
+        # Verificar si hay una selección específica de tesis
+        selected_tesis_str = request.POST.get('selected_tesis', '')
+        
+        if selected_tesis_str:
+            # Obtener las tesis seleccionadas por el usuario
+            selected_tesis_ids = [int(id) for id in selected_tesis_str.split(',') if id.isdigit()]
+            
+            if not selected_tesis_ids:
+                if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                    return HttpResponse(
+                        status=400,
+                        content='No se seleccionaron tesis para exportar.',
+                        content_type='text/plain'
+                    )
+                else:
+                    messages.warning(request, 'No se seleccionaron tesis para exportar.')
+                    return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
+                
+            # Obtener las tesis seleccionadas que estén aprobadas y no exportadas
+            tesis_exportadas_ids = TesisExportada.objects.values_list('tesis_id', flat=True).distinct()
+            tesis_pendientes = Tesis.objects.filter(
+                id__in=selected_tesis_ids,
+                estado='aprobada'
+            ).exclude(
+                id__in=tesis_exportadas_ids
+            )
+        else:
+            # Obtener todas las tesis pendientes de exportación
+            tesis_exportadas_ids = TesisExportada.objects.values_list('tesis_id', flat=True).distinct()
+            tesis_pendientes = Tesis.objects.filter(
+                estado='aprobada'
+            ).exclude(
+                id__in=tesis_exportadas_ids
+            )
         
         if not tesis_pendientes.exists():
-            messages.warning(request, 'No hay tesis pendientes para exportar.')
-            return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                # Si es una solicitud AJAX, devolver un error en formato JSON
+                return HttpResponse(
+                    status=400,
+                    content='No hay tesis pendientes para exportar.',
+                    content_type='text/plain'
+                )
+            else:
+                messages.warning(request, 'No hay tesis pendientes para exportar.')
+                return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
         
         try:
             # Reutilizar el método para generar Excel desde ExportacionTesisView
@@ -277,5 +316,68 @@ class ExportarTesisPendientesView(BaseMixin, View):
             return response
             
         except Exception as e:
-            messages.error(request, f'Error al exportar tesis pendientes: {str(e)}')
-            return HttpResponseRedirect(reverse_lazy('exportacion:lista')) 
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                # Si es una solicitud AJAX, devolver un error en formato JSON
+                return HttpResponse(
+                    status=500,
+                    content=f'Error al exportar tesis pendientes: {str(e)}',
+                    content_type='text/plain'
+                )
+            else:
+                messages.error(request, f'Error al exportar tesis pendientes: {str(e)}')
+                return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
+
+
+class ExportacionDescargarView(BaseMixin, View):
+    """Vista para descargar una exportación existente"""
+    
+    def get(self, request, *args, **kwargs):
+        try:
+            # Obtener la exportación
+            exportacion = Exportacion.objects.get(id=kwargs['pk'])
+            
+            # Obtener las tesis de esta exportación
+            tesis_ids = TesisExportada.objects.filter(exportacion=exportacion).values_list('tesis_id', flat=True)
+            tesis_exportadas = Tesis.objects.filter(id__in=tesis_ids)
+            
+            # Regenerar el archivo Excel
+            exportacion_view = ExportacionTesisView()
+            exportacion_view.request = request
+            excel_file = exportacion_view.generar_excel(tesis_exportadas)
+            
+            # Preparar la respuesta HTTP
+            response = HttpResponse(
+                excel_file['content'],
+                content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            )
+            response['Content-Disposition'] = f'attachment; filename="{exportacion.nombre_archivo}"'
+            return response
+            
+        except Exportacion.DoesNotExist:
+            messages.error(request, 'La exportación solicitada no existe.')
+            return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
+        except Exception as e:
+            messages.error(request, f'Error al descargar la exportación: {str(e)}')
+            return HttpResponseRedirect(reverse_lazy('exportacion:lista'))
+
+
+class ExportacionDetalleView(BaseMixin, DetailView):
+    """Vista para ver detalles de una exportación"""
+    model = Exportacion
+    template_name = 'exportacion/exportacion_detail.html'
+    context_object_name = 'exportacion'
+    
+    breadcrumbs = [
+        {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
+        {'title': 'Exportaciones', 'url': reverse_lazy('exportacion:lista'), 'icon': 'fa-file-export'},
+        {'title': 'Detalle', 'url': None, 'icon': 'fa-info-circle'}
+    ]
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        # Obtener las tesis de esta exportación
+        tesis_exportadas = TesisExportada.objects.filter(exportacion=self.object).select_related('tesis')
+        context['tesis_exportadas'] = tesis_exportadas
+        
+        return context 

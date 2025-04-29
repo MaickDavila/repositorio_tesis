@@ -7,6 +7,7 @@ class Asesor(models.Model):
     apellidos = models.CharField(max_length=100)
     dni = models.CharField(max_length=8, unique=True)
     correo_electronico = models.EmailField(verbose_name="Correo Electrónico", blank=True, null=True)
+    orcid = models.CharField(max_length=19, verbose_name="ORCID", blank=True, null=True, help_text="Formato: 0000-0000-0000-0000")
     
     class Meta:
         verbose_name = "Asesor"

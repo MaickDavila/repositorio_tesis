@@ -67,6 +67,22 @@
                         <div class="form-text">Ingrese un correo electrónico válido (opcional).</div>
                     </div>
                     
+                    <div class="mb-3">
+                        <label for="{{ form.orcid.id_for_label }}" class="form-label">ORCID</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                            {{ form.orcid }}
+                        </div>
+                        {% if form.orcid.errors %}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.orcid.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="form-text">Identificador ORCID (formato: 0000-0000-0000-0000). Opcional.</div>
+                    </div>
+                    
                     <div class="d-flex justify-content-between mt-4">
                         <a href="{% url 'asesores:lista' %}" class="btn btn-outline-secondary">
                             <i class="fas fa-arrow-left me-1"></i>Volver
@@ -118,6 +134,53 @@
                     this.classList.remove('is-valid', 'is-invalid');
                 }
             });
+        }
+        
+        // Formateo automático de ORCID mientras se escribe
+        const orcidInput = document.getElementById('{{ form.orcid.id_for_label }}');
+        if (orcidInput) {
+            orcidInput.addEventListener('input', function() {
+                // Eliminar caracteres no numéricos excepto guiones
+                let value = this.value.replace(/[^0-9-]/g, '');
+                
+                // Si el usuario está eliminando un guión, no intentar formatearlo
+                if (this.value.length < this._lastLength && this.value.endsWith('-')) {
+                    this._lastLength = this.value.length;
+                    return;
+                }
+                
+                // Eliminar guiones existentes para reformatear
+                let digitsOnly = value.replace(/-/g, '');
+                
+                // Limitar a 16 dígitos
+                digitsOnly = digitsOnly.substring(0, 16);
+                
+                // Reformatear con guiones cada 4 dígitos
+                let formatted = '';
+                for (let i = 0; i < digitsOnly.length; i++) {
+                    if (i > 0 && i % 4 === 0 && i < 16) {
+                        formatted += '-';
+                    }
+                    formatted += digitsOnly[i];
+                }
+                
+                this.value = formatted;
+                this._lastLength = this.value.length;
+                
+                // Validación visual
+                if (digitsOnly.length === 16) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else if (digitsOnly.length > 0) {
+                    this.classList.remove('is-valid');
+                    this.classList.add('is-invalid');
+                } else {
+                    this.classList.remove('is-valid', 'is-invalid');
+                }
+            });
+            
+            // Inicializar la propiedad para el seguimiento de longitud
+            orcidInput._lastLength = 0;
         }
     });
 </script>

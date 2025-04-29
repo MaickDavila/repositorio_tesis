@@ -18,7 +18,7 @@ class JuradoListView(BaseMixin, ListView):
     model = Jurado
     template_name = 'jurados/jurado_list.html'
     context_object_name = 'jurados'
-    paginate_by = 10
+    paginate_by = 12
     
     breadcrumbs = [
         {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
@@ -27,19 +27,34 @@ class JuradoListView(BaseMixin, ListView):
     
     def get_queryset(self):
         queryset = super().get_queryset()
-        # Filtrar por búsqueda si existe
-        search_query = self.request.GET.get('search', '')
-        if search_query:
+        
+        # Filtrar por búsqueda general (nombre o apellido)
+        q = self.request.GET.get('q', '')
+        if q:
             queryset = queryset.filter(
-                nombres__icontains=search_query
+                nombres__icontains=q
             ) | queryset.filter(
-                apellidos__icontains=search_query
+                apellidos__icontains=q
             )
-        return queryset
+        
+        # Filtrar por DNI
+        dni = self.request.GET.get('dni', '')
+        if dni:
+            queryset = queryset.filter(dni__icontains=dni)
+        
+        # Filtrar por correo electrónico
+        email = self.request.GET.get('email', '')
+        if email:
+            queryset = queryset.filter(correo_electronico__icontains=email)
+            
+        return queryset.order_by('apellidos', 'nombres')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['search_query'] = self.request.GET.get('search', '')
+        # Pasar los parámetros de búsqueda al contexto
+        context['q'] = self.request.GET.get('q', '')
+        context['dni'] = self.request.GET.get('dni', '')
+        context['email'] = self.request.GET.get('email', '')
         return context
 
 

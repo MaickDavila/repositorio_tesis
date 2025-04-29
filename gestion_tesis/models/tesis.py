@@ -50,3 +50,14 @@ class Tesis(models.Model):
     
     def __str__(self):
         return self.titulo
+        
+    def fue_exportada(self):
+        """Verifica si la tesis ya ha sido exportada al menos una vez"""
+        from .exportacion import TesisExportada
+        return TesisExportada.objects.filter(tesis=self).exists()
+        
+    def ultima_exportacion(self):
+        """Retorna la fecha de la última exportación de esta tesis"""
+        from .exportacion import TesisExportada
+        ultima = TesisExportada.objects.filter(tesis=self).order_by('-fecha_exportacion').first()
+        return ultima.fecha_exportacion if ultima else None

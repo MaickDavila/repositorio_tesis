@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Detalle de Exportación{% endblock %}
+
+{% block extra_css %}
+<style>
+    .card-header-tabs {
+        margin-right: -1rem;
+        margin-bottom: -0.5rem;
+        margin-left: -1rem;
+        border-bottom: 0;
+    }
+    .text-muted {
+        color: #6c757d!important;
+    }
+    .badge-pendiente {
+        background-color: #ffedd5;
+        color: #ff8c00;
+    }
+    .badge-exportada {
+        background-color: #e6f4ea;
+        color: #34a853;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Detalle de Exportación #{{ exportacion.id }}</h5>
+            <a href="{% url 'exportacion:descargar' exportacion.id %}" class="btn btn-sm btn-light">
+                <i class="fas fa-download me-1"></i>Descargar Excel
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <div class="mb-2">
+                                <span class="fas fa-file-excel fa-3x text-success"></span>
+                            </div>
+                            <h5 class="font-weight-bold">{{ exportacion.nombre_archivo }}</h5>
+                            <p class="text-muted mb-0">{{ exportacion.cantidad_tesis }} tesis exportadas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <table class="table table-borderless">
+                        <tbody>
+                            <tr>
+                                <th style="width: 150px"><i class="fas fa-calendar-alt me-2"></i>Fecha:</th>
+                                <td>{{ exportacion.fecha_exportacion|date:"d/m/Y H:i" }}</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fas fa-user me-2"></i>Usuario:</th>
+                                <td>{{ exportacion.usuario.username }}</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fas fa-book me-2"></i>Tesis:</th>
+                                <td>{{ exportacion.cantidad_tesis }} tesis</td>
+                            </tr>
+                            <tr>
+                                <th><i class="fas fa-download me-2"></i>Archivo:</th>
+                                <td>
+                                    <a href="{% url 'exportacion:descargar' exportacion.id %}" class="text-primary">
+                                        {{ exportacion.nombre_archivo }}
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mb-0">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#"><i class="fas fa-list me-1"></i>Tesis Exportadas</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Autor(es)</th>
+                                    <th>Facultad</th>
+                                    <th>Año</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tesisexportada in tesis_exportadas %}
+                                <tr>
+                                    <td>{{ tesisexportada.tesis.id }}</td>
+                                    <td>{{ tesisexportada.tesis.titulo }}</td>
+                                    <td>
+                                        {% for autor in tesisexportada.tesis.autores.all %}
+                                            {{ autor.nombre_completo }}{% if not forloop.last %}, {% endif %}
+                                        {% endfor %}
+                                    </td>
+                                    <td>{{ tesisexportada.tesis.facultad.nombre }}</td>
+                                    <td>{{ tesisexportada.tesis.anio_emision }}</td>
+                                    <td>
+                                        <a href="{% url 'tesis:detalle' tesisexportada.tesis.id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

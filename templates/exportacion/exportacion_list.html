@@ -49,7 +49,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h2">Historial de Exportaciones</h1>
         <div>
-            <button id="btnExportarPendientes" class="btn btn-success me-2">
+            <button id="btnExportarPendientes" class="btn btn-success me-2" {% if tesis_pendientes_count == 0 %}disabled{% endif %}>
                 <i class="fas fa-file-export me-1"></i>Exportar Pendientes ({{ tesis_pendientes_count }})
             </button>
             <a href="{% url 'exportacion:crear' %}" class="btn btn-primary">
@@ -116,6 +116,11 @@
                     <table class="table table-hover table-preview">
                         <thead>
                             <tr>
+                                <th>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="checkAll" checked>
+                                    </div>
+                                </th>
                                 <th>ID</th>
                                 <th>Título</th>
                                 <th>Autor(es)</th>
@@ -127,6 +132,11 @@
                         <tbody>
                             {% for tesis in tesis_pendientes %}
                             <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <input class="form-check-input tesis-check" type="checkbox" name="tesis_ids" value="{{ tesis.id }}" checked>
+                                    </div>
+                                </td>
                                 <td>{{ tesis.id }}</td>
                                 <td>{{ tesis.titulo }}</td>
                                 <td>
@@ -152,6 +162,7 @@
                 <div class="d-flex justify-content-end mt-3">
                     <form id="exportarPendientesForm" method="post" action="{% url 'exportacion:exportar_pendientes' %}">
                         {% csrf_token %}
+                        <input type="hidden" name="selected_tesis" id="selected_tesis" value="">
                         <button type="submit" class="btn btn-success">
                             <i class="fas fa-file-excel me-1"></i>Confirmar Exportación
                         </button>
@@ -188,12 +199,12 @@
                                 </small>
                             </div>
                             <div>
-                                <a href="#" class="btn btn-sm btn-outline-success me-2">
+                                <a href="{% url 'exportacion:descargar' exportacion.id %}" class="btn btn-sm btn-outline-success me-2">
                                     <i class="fas fa-download me-1"></i>Descargar
                                 </a>
-                                <button class="btn btn-sm btn-outline-info ver-detalle" data-id="{{ exportacion.id }}">
+                                <a href="{% url 'exportacion:detalle' exportacion.id %}" class="btn btn-sm btn-outline-info">
                                     <i class="fas fa-eye me-1"></i>Detalles
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -216,26 +227,44 @@
 {% block extra_js %}
 <script>
     $(document).ready(function() {
-        // Manejar clic en botón de detalles
-        $('.ver-detalle').on('click', function() {
-            const id = $(this).data('id');
-            
-            // Aquí se podría implementar una ventana modal para mostrar más detalles
-            // o realizar una solicitud AJAX para obtener más información
-            
-            Swal.fire({
-                title: 'Detalles de la Exportación #' + id,
-                text: 'Funcionalidad en desarrollo',
-                icon: 'info'
-            });
-        });
-        
+        console.log('Exportar pendientes');
         // Mostrar vista previa de exportación
         $('#btnExportarPendientes').on('click', function() {
+            // Verificar si hay tesis pendientes
+            const tesisPendientes = {{ tesis_pendientes_count }};
+            
+            if (tesisPendientes === 0) {
+                Swal.fire({
+                    title: 'No hay tesis pendientes',
+                    text: 'Todas las tesis aprobadas ya han sido exportadas.',
+                    icon: 'info'
+                });
+                return;
+            }
+            
             $('#previewCard').slideDown();
             $('html, body').animate({
                 scrollTop: $('#previewCard').offset().top - 20
             }, 500);
+        });
+        
+        // Marcar y desmarcar todas las casillas
+        $('#checkAll').on('change', function() {
+            const isChecked = $(this).prop('checked');
+            $('.tesis-check').prop('checked', isChecked);
+        });
+        
+        // Manejar cambio en checkbox individual
+        $('.tesis-check').on('change', function() {
+            // Si alguno se desmarca, el "checkAll" también se desmarca
+            if (!$(this).prop('checked')) {
+                $('#checkAll').prop('checked', false);
+            }
+            
+            // Si todos están marcados, marcar también el "checkAll"
+            if ($('.tesis-check:checked').length === $('.tesis-check').length) {
+                $('#checkAll').prop('checked', true);
+            }
         });
         
         // Cerrar vista previa
@@ -247,9 +276,28 @@
         $('#exportarPendientesForm').on('submit', function(e) {
             e.preventDefault();
             
+            // Obtener los IDs de tesis seleccionadas
+            const selectedTesisIds = [];
+            $('.tesis-check:checked').each(function() {
+                selectedTesisIds.push($(this).val());
+            });
+            
+            // Si no hay tesis seleccionadas, mostrar mensaje y cancelar
+            if (selectedTesisIds.length === 0) {
+                Swal.fire({
+                    title: 'Ninguna tesis seleccionada',
+                    text: 'Debes seleccionar al menos una tesis para exportar.',
+                    icon: 'warning'
+                });
+                return;
+            }
+            
+            // Guardar IDs seleccionados en el campo oculto
+            $('#selected_tesis').val(selectedTesisIds.join(','));
+            
             Swal.fire({
                 title: '¿Estás seguro?',
-                text: 'Se exportarán todas las tesis pendientes',
+                text: `Se exportarán ${selectedTesisIds.length} tesis seleccionadas`,
                 icon: 'question',
                 showCancelButton: true,
                 confirmButtonText: 'Sí, exportar',
@@ -257,7 +305,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     // Mostrar mensaje de carga
-                    Swal.fire({
+                    const loadingSwal = Swal.fire({
                         title: 'Generando Excel',
                         html: 'Por favor espere mientras se genera el archivo...',
                         allowOutsideClick: false,
@@ -266,8 +314,76 @@
                         }
                     });
                     
-                    // Enviar formulario
-                    this.submit();
+                    // Obtener el token CSRF
+                    const csrfToken = $('input[name="csrfmiddlewaretoken"]').val();
+                    
+                    // Enviar solicitud AJAX
+                    $.ajax({
+                        url: '{% url "exportacion:exportar_pendientes" %}',
+                        type: 'POST',
+                        data: {
+                            csrfmiddlewaretoken: csrfToken,
+                            selected_tesis: selectedTesisIds.join(',')
+                        },
+                        xhrFields: {
+                            responseType: 'blob' // Para manejar la descarga de archivos
+                        },
+                        success: function(data, status, xhr) {
+                            // Cerrar el mensaje de carga
+                            loadingSwal.close();
+                            
+                            // Crear un objeto URL para el blob
+                            const blob = new Blob([data], {
+                                type: xhr.getResponseHeader('Content-Type') || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                            });
+                            
+                            // Obtener el nombre del archivo del header Content-Disposition
+                            let filename = 'tesis_exportadas.xlsx';
+                            const disposition = xhr.getResponseHeader('Content-Disposition');
+                            if (disposition && disposition.indexOf('filename') !== -1) {
+                                const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                                const matches = filenameRegex.exec(disposition);
+                                if (matches != null && matches[1]) {
+                                    filename = matches[1].replace(/['"]/g, '');
+                                }
+                            }
+                            
+                            // Crear un enlace para descargar el archivo
+                            const url = window.URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.style.display = 'none';
+                            a.href = url;
+                            a.download = filename;
+                            document.body.appendChild(a);
+                            a.click();
+                            
+                            // Limpiar
+                            window.URL.revokeObjectURL(url);
+                            
+                            // Mostrar mensaje de éxito
+                            Swal.fire({
+                                title: 'Exportación Exitosa',
+                                text: 'Las tesis han sido exportadas correctamente',
+                                icon: 'success',
+                                confirmButtonText: 'Aceptar'
+                            }).then(() => {
+                                // Recargar la página para actualizar la lista de exportaciones
+                                window.location.reload();
+                            });
+                        },
+                        error: function(xhr, status, error) {
+                            // Cerrar el mensaje de carga
+                            loadingSwal.close();
+                            
+                            // Mostrar mensaje de error
+                            Swal.fire({
+                                title: 'Error',
+                                text: 'Ha ocurrido un error al exportar las tesis: ' + error,
+                                icon: 'error',
+                                confirmButtonText: 'Aceptar'
+                            });
+                        }
+                    });
                 }
             });
         });

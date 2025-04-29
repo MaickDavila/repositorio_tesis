@@ -31,6 +31,7 @@ urlpatterns = [
     path('tesis/', include('gestion_tesis.urls.tesis_urls')),
     path('asesores/', include('gestion_tesis.urls.asesor_urls')),
     path('jurados/', include('gestion_tesis.urls.jurado_urls')),
+    path('exportacion/', include('gestion_tesis.urls.exportacion_urls')),
 ]
 
 # Configuración para servir archivos estáticos y media durante desarrollo

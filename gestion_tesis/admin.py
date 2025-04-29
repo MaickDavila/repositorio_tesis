@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import (
     Autor, Asesor, Jurado, Disciplina, Nivel,
-    TipoTesis, Carrera, Facultad, Grado, Tesis, Resumen
+    TipoTesis, Carrera, Facultad, Grado, Tesis, Resumen, Exportacion, TesisExportada
 )
 
 
@@ -96,3 +96,17 @@ class ResumenAdmin(admin.ModelAdmin):
     list_display = ('tesis', 'idioma')
     list_filter = ('idioma',)
     search_fields = ('tesis__titulo', 'contenido')
+
+
+@admin.register(Exportacion)
+class ExportacionAdmin(admin.ModelAdmin):
+    list_display = ('nombre_archivo', 'fecha_exportacion', 'cantidad_tesis')
+    list_filter = ('fecha_exportacion',)
+    search_fields = ('nombre_archivo',)
+
+
+@admin.register(TesisExportada)
+class TesisExportadaAdmin(admin.ModelAdmin):
+    list_display = ('tesis', 'exportacion', 'fecha_exportacion')
+    list_filter = ('exportacion__fecha_exportacion',)
+    search_fields = ('tesis__titulo', 'exportacion__nombre_archivo')
