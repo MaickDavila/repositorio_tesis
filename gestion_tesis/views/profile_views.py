@@ -4,17 +4,27 @@ from django.views import View
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
 from django.urls import reverse_lazy
-from django.views.generic import TemplateView
 
 from gestion_tesis.forms import UserProfileForm, CustomPasswordChangeForm
-from gestion_tesis.mixins import BaseMixin
+from gestion_tesis.mixins import BreadcrumbMixin
 
 
-class ProfileView(LoginRequiredMixin, BaseMixin, View):
+class ProfileView(LoginRequiredMixin, BreadcrumbMixin, View):
     """
     Vista para mostrar y editar el perfil del usuario.
     """
     template_name = 'auth/profile.html'
+    login_url = '/auth/login/'
+    
+    breadcrumbs = [
+        {'title': 'Inicio', 'url': reverse_lazy('home')},
+        {'title': 'Mi Perfil', 'url': None}
+    ]
+    
+    def get_context_data(self):
+        return {
+            'breadcrumbs': self.get_breadcrumbs()
+        }
     
     def get(self, request):
         profile_form = UserProfileForm(instance=request.user)
