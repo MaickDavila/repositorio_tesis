@@ -152,7 +152,7 @@
                                     <td>{{ tesis.titulo }}</td>
                                     <td>
                                         {% for autor in tesis.autores.all %}
-                                            {{ autor.nombre }} {{ autor.apellido }}{% if not forloop.last %}, {% endif %}
+                                            {{ autor.nombre_completo }}{% if not forloop.last %}, {% endif %}
                                         {% endfor %}
                                     </td>
                                     <td>{{ tesis.facultad.nombre }}</td>
