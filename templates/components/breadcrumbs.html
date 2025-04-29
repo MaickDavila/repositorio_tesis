@@ -1,0 +1,21 @@
+{% if breadcrumbs %}
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb p-3 bg-white rounded shadow-sm">
+        {% for breadcrumb in breadcrumbs %}
+            {% if forloop.last %}
+                <li class="breadcrumb-item active" aria-current="page">
+                    <i class="fas {% if breadcrumb.icon %}{{ breadcrumb.icon }}{% else %}fa-file-alt{% endif %} text-primary me-1"></i>
+                    {{ breadcrumb.title }}
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ breadcrumb.url }}" class="text-decoration-none">
+                        <i class="fas {% if breadcrumb.icon %}{{ breadcrumb.icon }}{% else %}fa-link{% endif %} text-primary me-1"></i>
+                        {{ breadcrumb.title }}
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ol>
+</nav>
+{% endif %}

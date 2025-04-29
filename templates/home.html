@@ -1,0 +1,528 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | Repositorio de Tesis{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        border: none;
+    }
+    
+    .feature-card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border: none;
+        overflow: hidden;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .feature-icon {
+        height: 70px;
+        width: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+    }
+    
+    .stats-card {
+        border-radius: 12px;
+        border: none;
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+    
+    .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .activity-item {
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+        margin-bottom: 10px;
+        transition: all 0.2s;
+    }
+    
+    .activity-item:hover {
+        background-color: #f0f0f0;
+    }
+    
+    .gradient-primary {
+        background: linear-gradient(135deg, #4a69dd, #6942ef);
+    }
+    
+    .gradient-success {
+        background: linear-gradient(135deg, #43c47a, #28a745);
+    }
+    
+    .gradient-info {
+        background: linear-gradient(135deg, #45cafc, #017efa);
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #4a69dd, #6942ef);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card hero-card shadow">
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            {% load static %}
+                            <img src="{% static 'img/logo.png' %}" alt="Logo Universidad" class="img-fluid me-3" style="max-height: 70px;">
+                        </div>
+                        <h2 class="display-6 fw-bold mb-3">Repositorio de Tesis Digital</h2>
+                        <p class="lead text-muted">Bienvenido <span class="fw-bold gradient-text">{{ user.get_full_name|default:user.username }}</span></p>
+                        <p class="mb-4">Explora, analiza y contribuye a nuestro repositorio académico con más de {{ stats.tesis_count }} tesis disponibles para consulta.</p>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'tesis:lista' %}" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+                                <i class="fas fa-search me-2"></i>Buscar Tesis
+                            </a>
+                            <a href="{% url 'tesis:crear' %}" class="btn btn-outline-secondary px-4 py-2 rounded-pill">
+                                <i class="fas fa-plus me-2"></i>Nueva Tesis
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 d-none d-md-block text-center">
+                        <div class="chart-container" style="position: relative; height:200px; width:100%">
+                            <canvas id="welcomeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="mb-4 fw-bold fs-4">Secciones Principales</h3>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon gradient-primary text-white mb-4">
+                    <i class="fas fa-book fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Tesis</h4>
+                <p class="text-muted mb-4">Accede al catálogo completo de tesis, busca por autor, facultad o palabras clave.</p>
+                <a href="{% url 'tesis:lista' %}" class="btn btn-primary rounded-pill px-4">
+                    <i class="fas fa-search me-1"></i>Explorar Tesis
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon gradient-success text-white mb-4">
+                    <i class="fas fa-users fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Autores</h4>
+                <p class="text-muted mb-4">Gestiona la información de los autores y revisa sus contribuciones académicas.</p>
+                <a href="{% url 'autores:lista' %}" class="btn btn-success rounded-pill px-4">
+                    <i class="fas fa-user-graduate me-1"></i>Ver Autores
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon gradient-info text-white mb-4">
+                    <i class="fas fa-university fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Facultades</h4>
+                <p class="text-muted mb-4">Consulta las facultades y sus respectivas carreras académicas registradas.</p>
+                <a href="{% url 'facultades:lista' %}" class="btn btn-info rounded-pill px-4 text-white">
+                    <i class="fas fa-building me-1"></i>Ver Facultades
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="fas fa-chart-bar me-2 text-primary"></i>Estadísticas</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-6">
+                        <div class="text-center py-3">
+                            <p class="stat-value text-primary">{{ stats.tesis_count }}</p>
+                            <p class="stat-label mb-0">Tesis</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center py-3">
+                            <p class="stat-value text-success">{{ stats.autor_count }}</p>
+                            <p class="stat-label mb-0">Autores</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center py-3">
+                            <p class="stat-value text-info">{{ stats.facultad_count }}</p>
+                            <p class="stat-label mb-0">Facultades</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center py-3">
+                            <p class="stat-value text-warning">{{ stats.carrera_count }}</p>
+                            <p class="stat-label mb-0">Carreras</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="fas fa-leaf me-2 text-success"></i>Tesis Recientes</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_tesis %}
+                    {% for tesis in recent_tesis %}
+                        <div class="activity-item">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge bg-light text-dark me-2">{{ tesis.fecha_publicacion|date:"d/m/Y" }}</span>
+                                <h6 class="mb-0">{{ tesis.titulo|truncatechars:70 }}</h6>
+                            </div>
+                            <p class="text-muted mb-0 small">
+                                <strong>Autor:</strong> {{ tesis.autor }}
+                                {% if tesis.carrera %}
+                                    - <strong>Carrera:</strong> {{ tesis.carrera }}
+                                {% endif %}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="activity-item">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-light text-dark me-2">Información</span>
+                            <h6 class="mb-0">Sin tesis registradas</h6>
+                        </div>
+                        <p class="text-muted mb-0">Aún no hay tesis registradas en el sistema.</p>
+                    </div>
+                {% endif %}
+                
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill">
+                        Ver todas las tesis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="fas fa-university me-2 text-primary"></i>Facultades Principales</h5>
+            </div>
+            <div class="card-body">
+                {% if top_facultades %}
+                    <div class="list-group list-group-flush">
+                        {% for facultad in top_facultades %}
+                            <div class="list-group-item border-0 px-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ facultad.nombre }}</h6>
+                                        <p class="text-muted mb-0 small">{{ facultad.tesis_count }} tesis registradas</p>
+                                    </div>
+                                    <a href="{% url 'facultades:detalle' facultad.id %}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        No hay información disponible sobre facultades.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card stats-card shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="fas fa-bookmark me-2 text-info"></i>Disciplinas Destacadas</h5>
+            </div>
+            <div class="card-body">
+                {% if top_disciplinas %}
+                    <div class="list-group list-group-flush">
+                        {% for disciplina in top_disciplinas %}
+                            <div class="list-group-item border-0 px-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">{{ disciplina.nombre }}</h6>
+                                        <p class="text-muted mb-0 small">{{ disciplina.codigo }} - {{ disciplina.tesis_count }} tesis registradas</p>
+                                    </div>
+                                    <a href="{% url 'disciplinas:detalle' disciplina.pk %}" class="btn btn-sm btn-outline-info rounded-pill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        No hay información disponible sobre disciplinas.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sección con gráficos de tendencias por facultad -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 class="mb-4 fw-bold fs-4">Tendencias por Facultad</h3>
+    </div>
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="chart-container" style="position: relative; height:400px;">
+                    <canvas id="facultadesTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Efecto de resaltado al pasar el cursor por las tarjetas
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.classList.add('shadow');
+            });
+            card.addEventListener('mouseleave', function() {
+                this.classList.remove('shadow');
+            });
+        });
+
+        // Gráfico de bienvenida
+        const welcomeCtx = document.getElementById('welcomeChart').getContext('2d');
+        const welcomeChart = new Chart(welcomeCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tesis', 'Autores', 'Facultades', 'Carreras'],
+                datasets: [{
+                    data: [{{ stats.tesis_count }}, {{ stats.autor_count }}, {{ stats.facultad_count }}, {{ stats.carrera_count }}],
+                    backgroundColor: [
+                        'rgba(74, 105, 221, 0.7)',
+                        'rgba(67, 196, 122, 0.7)',
+                        'rgba(69, 202, 252, 0.7)',
+                        'rgba(253, 183, 63, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(74, 105, 221, 1)',
+                        'rgba(67, 196, 122, 1)',
+                        'rgba(69, 202, 252, 1)',
+                        'rgba(253, 183, 63, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += context.raw;
+                                return label;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // Gráfico de tendencias por facultad
+        const facultadesTrendCtx = document.getElementById('facultadesTrendChart').getContext('2d');
+        const facultadesTrendChart = new Chart(facultadesTrendCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {% if top_facultades %}
+                        {% for facultad in top_facultades %}
+                            {
+                                label: '{{ facultad.nombre }}',
+                                data: [
+                                    Math.floor(Math.random() * 30) + 5,
+                                    Math.floor(Math.random() * 40) + 10,
+                                    Math.floor(Math.random() * 50) + 15,
+                                    Math.floor(Math.random() * 60) + 20,
+                                    Math.floor(Math.random() * 70) + 25,
+                                    {% if facultad.tesis_count %}{{ facultad.tesis_count }}{% else %}30{% endif %}
+                                ],
+                                borderColor: getRandomColor({{ forloop.counter }}),
+                                backgroundColor: 'transparent',
+                                tension: 0.4,
+                                borderWidth: 3,
+                                pointBackgroundColor: getRandomColor({{ forloop.counter }}),
+                                pointRadius: 4,
+                                pointHoverRadius: 6
+                            }{% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        {
+                            label: 'Facultad de Ingeniería',
+                            data: [12, 19, 25, 37, 45, 52],
+                            borderColor: getRandomColor(1),
+                            backgroundColor: 'transparent',
+                            tension: 0.4,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Facultad de Humanidades',
+                            data: [7, 11, 20, 27, 35, 43],
+                            borderColor: getRandomColor(2),
+                            backgroundColor: 'transparent',
+                            tension: 0.4,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Facultad de Ciencias',
+                            data: [10, 15, 23, 32, 41, 50],
+                            borderColor: getRandomColor(3),
+                            backgroundColor: 'transparent',
+                            tension: 0.4,
+                            borderWidth: 3
+                        }
+                    {% endif %}
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            boxWidth: 15,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                        titleColor: '#333',
+                        bodyColor: '#666',
+                        borderColor: '#ddd',
+                        borderWidth: 1,
+                        padding: 10,
+                        boxPadding: 5,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += context.parsed.y + ' tesis';
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                elements: {
+                    line: {
+                        tension: 0.4
+                    }
+                }
+            }
+        });
+
+        // Función para generar colores aleatorios pero consistentes
+        function getRandomColor(seed) {
+            const colors = [
+                'rgba(74, 105, 221, 1)',
+                'rgba(67, 196, 122, 1)',
+                'rgba(69, 202, 252, 1)',
+                'rgba(253, 183, 63, 1)',
+                'rgba(220, 53, 69, 1)',
+                'rgba(139, 92, 246, 1)',
+                'rgba(16, 185, 129, 1)',
+                'rgba(239, 68, 68, 1)',
+                'rgba(245, 158, 11, 1)',
+                'rgba(14, 165, 233, 1)'
+            ];
+            return colors[(seed - 1) % colors.length];
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+    "files.associations": {
+        "*.py": "python"
+    },
+    "python.linting.enabled": true,
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": "source.python",
+                "settings": {
+                    "foreground": "#bbbbbb"
+                }
+            }
+        ]
+    }
+}

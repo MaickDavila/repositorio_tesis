@@ -1,0 +1,64 @@
+from django import forms
+from gestion_tesis.models.tesis import Tesis
+from gestion_tesis.models.autor import Autor
+from gestion_tesis.models.asesor import Asesor
+from gestion_tesis.models.jurado import Jurado
+from gestion_tesis.models.disciplina import Disciplina
+from gestion_tesis.models.nivel import Nivel
+from gestion_tesis.models.tipo_tesis import TipoTesis
+from gestion_tesis.models.carrera import Carrera
+from gestion_tesis.models.facultad import Facultad
+from gestion_tesis.models.grado import Grado
+
+
+class TesisForm(forms.ModelForm):
+    class Meta:
+        model = Tesis
+        fields = [
+            'titulo', 
+            'anio_emision', 
+            'autores', 
+            'asesores', 
+            'jurados', 
+            'disciplina', 
+            'nivel', 
+            'tipo', 
+            'carrera', 
+            'facultad', 
+            'grado', 
+            'tesis_pdf', 
+            'formulario_autorizacion_pdf', 
+            'constancia_similitud_pdf', 
+            'acta_conformidad_pdf',
+            'estado'
+        ]
+        widgets = {
+            'titulo': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Título de la tesis'}),
+            'anio_emision': forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Año de emisión'}),
+            'autores': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los autores'}),
+            'asesores': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los asesores'}),
+            'jurados': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los jurados'}),
+            'disciplina': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una disciplina'}),
+            'nivel': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un nivel'}),
+            'tipo': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un tipo de tesis'}),
+            'carrera': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una carrera'}),
+            'facultad': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una facultad'}),
+            'grado': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un grado'}),
+            'tesis_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
+            'formulario_autorizacion_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
+            'constancia_similitud_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
+            'acta_conformidad_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
+            'estado': forms.Select(attrs={'class': 'form-control select2'}),
+        }
+        
+    def __init__(self, *args, **kwargs):
+        super(TesisForm, self).__init__(*args, **kwargs)
+        # Hacer algunos campos opcionales
+        self.fields['estado'].required = False
+        
+        # Añadir clases adicionales para los campos de archivo
+        for field_name in ['tesis_pdf', 'formulario_autorizacion_pdf', 'constancia_similitud_pdf', 'acta_conformidad_pdf']:
+            self.fields[field_name].widget.attrs.update({
+                'class': 'form-control file-upload-input',
+                'data-preview': 'true'
+            })

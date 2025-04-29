@@ -1,0 +1,98 @@
+.file-upload-container {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.file-preview {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+.file-preview.has-file {
+    display: flex;
+    align-items: center;
+}
+
+.file-preview i {
+    font-size: 24px;
+    margin-right: 10px;
+    color: #dc3545;
+}
+
+.file-preview .file-name {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-preview .file-actions {
+    display: flex;
+    align-items: center;
+}
+
+.file-preview .file-actions button {
+    margin-left: 10px;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.form-section h3 {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.select2-container--bootstrap-5 .select2-selection {
+    min-height: 38px;
+}
+
+/* Estilos para botones de agregar nuevo */
+.select-container {
+    display: flex;
+    align-items: flex-end;
+}
+
+.select-container .select-wrapper {
+    flex-grow: 1;
+}
+
+.select-container .btn-add-new {
+    margin-left: 10px;
+    white-space: nowrap;
+    height: 38px;
+    display: flex;
+    align-items: center;
+}
+
+/* Estilos para SweetAlert */
+.swal2-input, .swal2-textarea {
+    margin-bottom: 10px !important;
+}
+
+.swal2-validation-message {
+    margin-top: 0 !important;
+}
+
+.select2 {
+    padding: 0 5px !important;
+}
+.select2--selection {
+    border: var(--bs-border-width) solid var(--bs-border-color) !important;
+    border-radius: 8px !important;
+}
+
+.select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection{
+    border: var(--bs-border-width) solid var(--color-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(42, 157, 143, 0.25) !important;
+}

@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Disciplinas | Repositorio de Tesis{% endblock %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-book-open text-primary me-2"></i>Gestión de Disciplinas</h4>
+        <a href="{% url 'disciplinas:crear' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Nueva Disciplina
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Barra de búsqueda -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <form method="get" class="d-flex">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" 
+                               placeholder="Buscar por código o nombre..." 
+                               value="{{ search_query }}">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    {% if search_query %}
+                    <a href="{% url 'disciplinas:lista' %}" class="btn btn-outline-secondary ms-2">
+                        <i class="fas fa-times"></i>
+                    </a>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <span class="text-muted mt-2 d-inline-block">
+                    Total: <strong>{{ paginator.count }}</strong> disciplinas
+                </span>
+            </div>
+        </div>
+
+        <!-- Tabla de disciplinas -->
+        {% if disciplinas %}
+        <div class="table-responsive">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Facultad</th>
+                        <th>Grado Académico</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for disciplina in disciplinas %}
+                    <tr>
+                        <td>{{ disciplina.codigo }}</td>
+                        <td>{{ disciplina.nombre }}</td>
+                        <td>
+                            <a href="{% url 'facultades:detalle' disciplina.facultad.id %}" class="text-decoration-none">
+                                {{ disciplina.facultad.nombre }}
+                            </a>
+                        </td>
+                        <td>{{ disciplina.grado.nombre }}</td>
+                        <td class="text-center">
+                            <div class="btn-group">
+                                <a href="{% url 'disciplinas:detalle' disciplina.id %}" class="btn btn-sm btn-outline-primary" title="Ver detalle">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'disciplinas:editar' disciplina.id %}" class="btn btn-sm btn-outline-success" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-disciplina" 
+                                       title="Eliminar" data-id="{{ disciplina.id }}" 
+                                       data-nombre="{{ disciplina.nombre }}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <nav aria-label="Paginación" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Primera">
+                        <span aria-hidden="true">&laquo;&laquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Anterior">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Primera">
+                        <span aria-hidden="true">&laquo;&laquo;</span>
+                    </a>
+                </li>
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Anterior">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Siguiente">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Última">
+                        <span aria-hidden="true">&raquo;&raquo;</span>
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Siguiente">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Última">
+                        <span aria-hidden="true">&raquo;&raquo;</span>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No se encontraron disciplinas</h5>
+            {% if search_query %}
+            <p>No hay resultados para: <strong>{{ search_query }}</strong></p>
+            <a href="{% url 'disciplinas:lista' %}" class="btn btn-outline-primary mt-3">
+                <i class="fas fa-arrow-left me-1"></i>Ver todas las disciplinas
+            </a>
+            {% else %}
+            <p>No hay disciplinas registradas en el sistema</p>
+            <a href="{% url 'disciplinas:crear' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-plus me-1"></i>Crear la primera disciplina
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- CSRF Token para AJAX -->
+{% csrf_token %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Obtener el token CSRF para las peticiones AJAX
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+        // Configurar los botones de eliminación
+        const botonesEliminar = document.querySelectorAll('.btn-eliminar-disciplina');
+        
+        botonesEliminar.forEach(boton => {
+            boton.addEventListener('click', function() {
+                const disciplinaId = this.dataset.id;
+                const disciplinaNombre = this.dataset.nombre;
+                
+                // Mostrar el SweetAlert2 de confirmación
+                Swal.fire({
+                    title: '¿Está seguro?',
+                    html: `¿Desea eliminar la disciplina <strong>${disciplinaNombre}</strong>?<br><br>Esta acción no se puede deshacer.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#f44336',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar',
+                    reverseButtons: true,
+                    backdrop: true,
+                    showLoaderOnConfirm: true,
+                    preConfirm: () => {
+                        // Hacer la solicitud AJAX para eliminar
+                        return fetch(`/disciplinas/eliminar/${disciplinaId}/`, {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': csrfToken,
+                                'Content-Type': 'application/json',
+                            }
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.json().then(error => Promise.reject(error));
+                            }
+                            return response.json();
+                        })
+                        .catch(error => {
+                            Swal.showValidationMessage(
+                                `Error: ${error.message || 'Ocurrió un error al eliminar la disciplina'}`
+                            );
+                        });
+                    },
+                    allowOutsideClick: () => !Swal.isLoading()
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Mostrar mensaje de éxito
+                        Swal.fire({
+                            title: '¡Eliminado!',
+                            text: result.value.message,
+                            icon: 'success',
+                            confirmButtonColor: '#38b48b'
+                        }).then(() => {
+                            // Recargar la página para actualizar la lista
+                            window.location.reload();
+                        });
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

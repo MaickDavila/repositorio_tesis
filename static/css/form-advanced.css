@@ -1,0 +1,349 @@
+/* Estilos avanzados para formularios */
+
+/* Efecto mejorado en foco para inputs */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    /* Eliminar la transformación que causa el problema */
+    transform: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2; /* Asegurar que el input con foco esté por encima */
+}
+
+/* Animación de etiquetas flotantes para formularios */
+.form-floating > .form-control,
+.form-floating > .form-select {
+    height: calc(3.5rem + 2px);
+    padding: 1.625rem 1rem 0.625rem;
+    border-radius: 10px; /* Bordes redondeados consistentes */
+}
+
+.form-floating > label {
+    padding: 1rem 1rem;
+    color: var(--color-neutral-dark);
+    opacity: 0.8;
+    transition: all 0.2s ease-in-out;
+    z-index: 2; /* Asegurar que la etiqueta esté por encima */
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+    opacity: 0.8;
+    transform: scale(0.85) translateY(-0.75rem) translateX(-0.15rem);
+    color: var(--color-primary);
+}
+
+/* Input con etiqueta deslizante */
+.slide-input-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+    overflow: visible; /* Permitir que la etiqueta salga del contenedor */
+}
+
+.slide-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-neutral-medium);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fff; /* Asegurar que el fondo sea blanco */
+}
+
+.slide-input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+    transform: none; /* Asegurar que no haya transformación */
+}
+
+.slide-label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: white;
+    padding: 0 5px;
+    color: #6c757d;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 3; /* Asegurar que la etiqueta esté por encima del input */
+}
+
+.slide-input:focus ~ .slide-label,
+.slide-input:not(:placeholder-shown) ~ .slide-label,
+.slide-input.has-value ~ .slide-label {
+    top: 0;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    transform: translateY(-50%);
+}
+
+.slide-input:focus::placeholder {
+    opacity: 0.7;
+}
+
+/* Efecto de ondulación en botones */
+.btn-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ripple:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.btn-ripple:active:after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}
+
+/* Switches personalizados */
+.form-switch .form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+    margin-left: -2.5em;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    background-position: left center;
+    border-radius: 2em;
+    transition: background-position 0.25s ease-in-out;
+}
+
+.form-switch .form-check-input:checked {
+    background-position: right center;
+    background-color: var(--color-primary);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+}
+
+/* Efectos para botones específicos */
+.btn-hover-slide {
+    position: relative;
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.btn-hover-slide::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: var(--color-primary);
+    transition: height 0.3s ease;
+    z-index: -1;
+}
+
+.btn-hover-slide:hover {
+    color: white;
+}
+
+.btn-hover-slide:hover::before {
+    height: 100%;
+}
+
+/* Efecto shake para validación de error */
+@keyframes shake {
+    0%, 100% {transform: translateX(0);}
+    10%, 30%, 50%, 70%, 90% {transform: translateX(-5px);}
+    20%, 40%, 60%, 80% {transform: translateX(5px);}
+}
+
+.form-control.is-invalid, 
+.was-validated .form-control:invalid {
+    animation: shake 0.6s;
+}
+
+/* Barra de progreso para pasos de formulario */
+.form-progress-container {
+    margin-bottom: 2rem;
+}
+
+.form-progress {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 30px;
+    max-width: 100%;
+}
+
+.form-progress::before {
+    content: '';
+    background-color: var(--color-neutral-medium);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 4px;
+    width: 100%;
+    z-index: 1;
+}
+
+.progress-step {
+    position: relative;
+    z-index: 5;
+}
+
+.step-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    border: 4px solid var(--color-neutral-medium);
+    transition: all 0.3s ease;
+}
+
+.step-circle.active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.step-circle.complete {
+    border-color: var(--color-success);
+    background-color: var(--color-success);
+    color: white;
+}
+
+.step-text {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: var(--color-neutral-dark);
+    margin-top: 0.5rem;
+    white-space: nowrap;
+}
+
+/* Input con conteo de caracteres */
+.character-count-container {
+    position: relative;
+}
+
+.character-count {
+    position: absolute;
+    right: 10px;
+    bottom: -22px;
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.character-count.warning {
+    color: var(--color-warning);
+}
+
+.character-count.danger {
+    color: var(--color-danger);
+}
+
+/* Selector de archivos personalizado */
+.custom-file-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.custom-file-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+.custom-file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--color-neutral-medium);
+    border-radius: 10px;
+    padding: 1.5rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.custom-file-label:hover {
+    border-color: var(--color-primary);
+}
+
+.custom-file-label i {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+    color: var(--color-primary);
+}
+
+.custom-file-input:focus ~ .custom-file-label {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+}
+
+.custom-file-name {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Estilo para autocomplete personalizado */
+.autocomplete-container {
+    position: relative;
+}
+
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: white;
+    border: 2px solid var(--color-neutral-medium);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 0.25rem;
+    display: none;
+}
+
+.autocomplete-results.show {
+    display: block;
+}
+
+.autocomplete-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.autocomplete-item:hover, 
+.autocomplete-item.selected {
+    background-color: rgba(42, 157, 143, 0.1);
+}

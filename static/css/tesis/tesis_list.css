@@ -1,0 +1,139 @@
+/* Estilos para tarjetas */
+.tesis-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+.tesis-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.card-footer {
+    background-color: transparent;
+    border-top: none;
+}
+
+/* Estilos para badges */
+.badge-disciplina {
+    background-color: #e9f5ff;
+    color: #0066cc;
+}
+.badge-estado-pendiente {
+    background-color: #fff4e5;
+    color: #ff8800;
+}
+.badge-estado-aprobada {
+    background-color: #e6f7e6;
+    color: #28a745;
+}
+.badge-estado-observada {
+    background-color: #ffe5e5;
+    color: #dc3545;
+}
+
+/* Estilos para el formulario de búsqueda */
+.search-form {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.search-input {
+    border-radius: 8px 0 0 8px !important;
+    border: 1px solid #ced4da;
+    padding: 10px 15px;
+    height: 46px;
+}
+
+.search-input:focus {
+    box-shadow: none;
+    border-color: #4a69dd;
+}
+
+.search-icon {
+    border-radius: 0 8px 8px 0 !important;
+    background: #4a69dd;
+    color: white;
+    border: 1px solid #4a69dd;
+}
+
+.filter-select {
+    height: 46px;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+.filter-btn {
+    height: 46px;
+    border-radius: 8px;
+}
+
+/* Estilos para el modo lista */
+.view-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+    margin-left: 5px;
+    transition: all 0.2s;
+}
+
+.view-toggle-btn.active {
+    background-color: #4a69dd;
+    color: white;
+    border-color: #4a69dd;
+}
+
+.tesis-list-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.tesis-list-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.list-view {
+    display: none;
+}
+
+.grid-view {
+    display: block;
+}
+
+body.list-mode .list-view {
+    display: block;
+}
+
+body.list-mode .grid-view {
+    display: none;
+}
+
+.list-title {
+    font-weight: 600;
+    color: #212529;
+    font-size: 1.1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.list-info {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.list-state {
+    width: 100px;
+}
+
+.list-actions {
+    width: 120px;
+}

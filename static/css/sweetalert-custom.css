@@ -1,0 +1,166 @@
+/* Personalización de SweetAlert2 */
+
+/* Bordes redondeados para todas las alertas */
+.swal2-popup {
+    border-radius: 15px !important;
+    padding: 2em !important;
+    z-index: 9999 !important; /* Mayor valor de z-index para asegurar visibilidad */
+}
+
+/* Estilo para el backdrop */
+.swal2-container {
+    z-index: 9998 !important; /* Menor que el popup pero mayor que otros elementos */
+}
+
+/* Bordes redondeados para los botones */
+.swal2-confirm,
+.swal2-cancel,
+.swal2-deny {
+    border-radius: 10px !important;
+    padding: 0.75em 1.5em !important;
+    font-weight: 500 !important;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Personalización del botón de confirmar */
+.swal2-confirm {
+    background-color: #2a9d8f !important; /* Verde primario */
+    transition: background-color 0.3s ease !important;
+}
+
+.swal2-confirm:hover {
+    background-color: #1f7268 !important; /* Verde oscuro */
+}
+
+/* Personalización del botón de cancelar */
+.swal2-cancel {
+    background-color: #e76f51 !important; /* Peligro */
+    transition: background-color 0.3s ease !important;
+}
+
+.swal2-cancel:hover {
+    background-color: #dd5c3c !important; /* Peligro oscuro */
+}
+
+/* Estilos para el título */
+.swal2-title {
+    font-size: 1.6em !important;
+    font-weight: 600 !important;
+    color: #264653 !important; /* Azul oscuro */
+}
+
+/* Estilos para el texto */
+.swal2-html-container {
+    font-size: 1.1em !important;
+    color: #555b6e !important;
+}
+
+/* Personalización de iconos */
+.swal2-icon {
+    margin: 1.5em auto 1em auto !important;
+}
+
+/* Reducir duraciones de animación */
+.swal2-show {
+    animation-duration: 0.2s !important;
+}
+
+.swal2-hide {
+    animation-duration: 0.1s !important;
+}
+
+/* ===== PERSONALIZACIÓN ESPECÍFICA PARA TOASTS ===== */
+/* Hacer los toasts más pequeños y compactos */
+.swal2-toast {
+    max-width: 350px !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+    margin: 0.5rem !important;
+}
+
+/* Ajustar el tamaño del título en toasts */
+.swal2-toast .swal2-title {
+    font-size: 0.95rem !important;
+    margin: 0 0 0 10px !important;
+    padding: 0 !important;
+    font-weight: 500 !important;
+}
+
+/* Resetear estilos de los iconos para toasts */
+.swal2-toast .swal2-icon {
+    margin: 0 !important;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    border-width: 2px !important;
+    margin-right: 6px !important;
+    line-height: 1 !important;
+}
+
+/* Ajustar tamaño del contenido del icono */
+.swal2-toast .swal2-icon .swal2-icon-content {
+    font-size: 14px !important;
+    line-height: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+}
+
+/* Ajustar específicamente los iconos de éxito y error */
+.swal2-toast .swal2-success-ring {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.swal2-toast .swal2-success-line-tip,
+.swal2-toast .swal2-success-line-long,
+.swal2-toast .swal2-error-x {
+    height: 2px !important;
+}
+
+/* Ajustar el contenedor principal del toast */
+.swal2-toast.swal2-icon-show {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.6rem 1rem !important;
+}
+
+/* Eliminar espacio entre el icono y el texto */
+.swal2-toast .swal2-html-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.85rem !important;
+}
+
+/* Efectos de sombra para todas las alertas */
+.swal2-popup {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Personalización para cada tipo de alerta */
+.swal2-icon.swal2-success {
+    border-color: #2d936c !important; /* Verde éxito */
+    color: #2d936c !important;
+}
+
+.swal2-icon.swal2-error {
+    border-color: #e76f51 !important; /* Peligro */
+    color: #e76f51 !important;
+}
+
+.swal2-icon.swal2-warning {
+    border-color: #e9c46a !important; /* Amarillo advertencia */
+    color: #e9c46a !important;
+}
+
+.swal2-icon.swal2-info {
+    border-color: #4d908e !important; /* Verde azulado información */
+    color: #4d908e !important;
+}
+
+.swal2-icon.swal2-question {
+    border-color: #264653 !important; /* Azul oscuro */
+    color: #264653 !important;
+}

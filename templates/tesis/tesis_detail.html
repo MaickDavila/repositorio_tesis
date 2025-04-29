@@ -1,0 +1,423 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ tesis.titulo }} | Repositorio de Tesis{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tesis-header {
+        background-color: #f8f9fa;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .tesis-meta {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        gap: 0.5rem;
+    }
+    
+    .tesis-meta .badge {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .document-card {
+        transition: transform 0.2s;
+    }
+    
+    .document-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .badge-estado-pendiente {
+        background-color: #fff4e5;
+        color: #ff8800;
+    }
+    
+    .badge-estado-aprobada {
+        background-color: #e6f7e6;
+        color: #28a745;
+    }
+    
+    .badge-estado-observada {
+        background-color: #ffe5e5;
+        color: #dc3545;
+    }
+    
+    .pdf-icon {
+        font-size: 2.5rem;
+        color: #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Encabezado con título y acciones -->
+    <div class="tesis-header shadow-sm">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 class="h3 mb-0">{{ tesis.titulo }}</h1>
+            <div>
+                <a href="{% url 'tesis:editar' tesis.id %}" class="btn btn-sm btn-outline-primary me-2">
+                    <i class="fas fa-edit me-1"></i>Editar
+                </a>
+                <button id="btnEliminarTesis" class="btn btn-sm btn-outline-danger">
+                    <i class="fas fa-trash-alt me-1"></i>Eliminar
+                </button>
+            </div>
+        </div>
+        
+        <p class="text-muted mb-2">Año de emisión: {{ tesis.anio_emision }}</p>
+        
+        <div class="tesis-meta">
+            <!-- Estado de la tesis -->
+            {% if tesis.estado == 'pendiente' %}
+            <span class="badge badge-estado-pendiente">
+                <i class="fas fa-hourglass-half me-1"></i>Pendiente
+            </span>
+            {% elif tesis.estado == 'aprobada' %}
+            <span class="badge badge-estado-aprobada">
+                <i class="fas fa-check-circle me-1"></i>Aprobada
+            </span>
+            {% elif tesis.estado == 'observada' %}
+            <span class="badge badge-estado-observada">
+                <i class="fas fa-exclamation-circle me-1"></i>Observada
+            </span>
+            {% endif %}
+            
+            <!-- Meta información -->
+            <span class="badge bg-info text-white">
+                <i class="fas fa-graduation-cap me-1"></i>{{ tesis.tipo.nombre }}
+            </span>
+            <span class="badge bg-secondary">
+                <i class="fas fa-university me-1"></i>{{ tesis.facultad.nombre }}
+            </span>
+            <span class="badge bg-primary">
+                <i class="fas fa-book me-1"></i>{{ tesis.disciplina.nombre }}
+            </span>
+            <span class="badge bg-dark">
+                <i class="fas fa-award me-1"></i>{{ tesis.grado.nombre }}
+            </span>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Columna izquierda - Información principal -->
+        <div class="col-lg-8">
+            <!-- Sección de Autores -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="section-title mb-0">
+                        <i class="fas fa-user-graduate me-2"></i>Autores
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for autor in tesis.autores.all %}
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                        {{ autor.nombres|slice:":1" }}{{ autor.apellidos|slice:":1" }}
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5 class="mb-0">
+                                        <a href="{% url 'autores:detalle' autor.id %}" class="text-decoration-none link-primary">
+                                            {{ autor.nombre_completo }}
+                                        </a>
+                                    </h5>
+                                    <p class="text-muted mb-0">{{ autor.email }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Información Académica -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="section-title mb-0">
+                        <i class="fas fa-university me-2"></i>Información Académica
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Facultad:</p>
+                            <p>{{ tesis.facultad.nombre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Carrera:</p>
+                            <p>{{ tesis.carrera.nombre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Nivel:</p>
+                            <p>{{ tesis.nivel.nombre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Tipo de Tesis:</p>
+                            <p>{{ tesis.tipo.nombre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Disciplina:</p>
+                            <p>{{ tesis.disciplina.nombre }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <p class="fw-bold mb-1">Grado Académico:</p>
+                            <p>{{ tesis.grado.nombre }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Asesores y Jurados -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="section-title mb-0">
+                        <i class="fas fa-users me-2"></i>Asesores y Jurados
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h4 class="h5 mb-3">Asesores</h4>
+                        <div class="row">
+                            {% for asesor in tesis.asesores.all %}
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-user-tie me-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-0">
+                                            <a href="{% url 'asesores:detalle' asesor.id %}" class="text-decoration-none link-primary">
+                                                {{ asesor.nombre_completo }}
+                                            </a>
+                                        </h6>
+                                        <p class="text-muted mb-0">{{ asesor.especialidad }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="col-12">
+                                <p class="text-muted">No hay asesores registrados para esta tesis.</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="h5 mb-3">Jurados</h4>
+                        <div class="row">
+                            {% for jurado in tesis.jurados.all %}
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-gavel me-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-0">
+                                            <a href="{% url 'jurados:detalle' jurado.id %}" class="text-decoration-none link-primary">
+                                                {{ jurado.nombre_completo }}
+                                            </a>
+                                        </h6>
+                                        <p class="text-muted mb-0">{{ jurado.cargo }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="col-12">
+                                <p class="text-muted">No hay jurados registrados para esta tesis.</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Columna derecha - Documentos y metadatos -->
+        <div class="col-lg-4">
+            <!-- Documentos -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="section-title mb-0">
+                        <i class="fas fa-file-pdf me-2"></i>Documentos
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4 document-card p-3 border rounded">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-file-pdf pdf-icon"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Documento de Tesis</h5>
+                                <p class="text-muted mb-2 small">{{ tesis.tesis_pdf.name }}</p>
+                                <a href="{{ tesis.tesis_pdf.url }}" class="btn btn-sm btn-primary" target="_blank">
+                                    <i class="fas fa-download me-1"></i>Descargar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4 document-card p-3 border rounded">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-file-pdf pdf-icon"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Formulario de Autorización</h5>
+                                <p class="text-muted mb-2 small">{{ tesis.formulario_autorizacion_pdf.name }}</p>
+                                <a href="{{ tesis.formulario_autorizacion_pdf.url }}" class="btn btn-sm btn-primary" target="_blank">
+                                    <i class="fas fa-download me-1"></i>Descargar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4 document-card p-3 border rounded">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-file-pdf pdf-icon"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Constancia de Similitud</h5>
+                                <p class="text-muted mb-2 small">{{ tesis.constancia_similitud_pdf.name }}</p>
+                                <a href="{{ tesis.constancia_similitud_pdf.url }}" class="btn btn-sm btn-primary" target="_blank">
+                                    <i class="fas fa-download me-1"></i>Descargar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="document-card p-3 border rounded">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-file-pdf pdf-icon"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">Acta de Conformidad</h5>
+                                <p class="text-muted mb-2 small">{{ tesis.acta_conformidad_pdf.name }}</p>
+                                <a href="{{ tesis.acta_conformidad_pdf.url }}" class="btn btn-sm btn-primary" target="_blank">
+                                    <i class="fas fa-download me-1"></i>Descargar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metadatos -->
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-white">
+                    <h3 class="section-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Metadatos
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Fecha de registro:</p>
+                        <p class="fw-bold">{{ tesis.fecha_creacion|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-muted mb-1">Estado actual:</p>
+                        <p class="fw-bold">
+                            {% if tesis.estado == 'pendiente' %}
+                            <span class="text-warning">Pendiente</span>
+                            {% elif tesis.estado == 'aprobada' %}
+                            <span class="text-success">Aprobada</span>
+                            {% elif tesis.estado == 'observada' %}
+                            <span class="text-danger">Observada</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botón volver -->
+    <div class="text-center mt-4 mb-5">
+        <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Volver al listado
+        </a>
+    </div>
+</div>
+
+<!-- CSRF Token para AJAX -->
+{% csrf_token %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Obtener el token CSRF para las peticiones AJAX
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        
+        // Configurar el botón de eliminación
+        const btnEliminar = document.getElementById('btnEliminarTesis');
+        
+        btnEliminar.addEventListener('click', function() {
+            // Mostrar el SweetAlert2 de confirmación
+            Swal.fire({
+                title: '¿Está seguro?',
+                html: `¿Desea eliminar la tesis <strong>{{ tesis.titulo }}</strong>?<br><br>Esta acción no se puede deshacer.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f44336',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true,
+                backdrop: true,
+                showLoaderOnConfirm: true,
+                preConfirm: () => {
+                    // Hacer la solicitud AJAX para eliminar
+                    return fetch(`/tesis/{{ tesis.id }}/eliminar/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrfToken,
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(error => Promise.reject(error));
+                        }
+                        return response.json();
+                    })
+                    .catch(error => {
+                        Swal.showValidationMessage(
+                            `Error: ${error.message || 'Ocurrió un error al eliminar la tesis'}`
+                        );
+                    });
+                },
+                allowOutsideClick: () => !Swal.isLoading()
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Mostrar mensaje de éxito
+                    Swal.fire({
+                        title: '¡Eliminado!',
+                        text: result.value.message,
+                        icon: 'success',
+                        confirmButtonColor: '#38b48b'
+                    }).then(() => {
+                        // Redirigir a la lista de tesis
+                        window.location.href = "{% url 'tesis:lista' %}";
+                    });
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
