@@ -106,7 +106,7 @@ function showToast(message, icon = 'info') {
         title: message
     });
 }
-
+ 
 // Función para obtener el color adecuado según el tipo de ícono
 function getColorForIcon(icon) {
     switch (icon) {

@@ -5,27 +5,27 @@ from gestion_tesis.utils.pdf_extractor import create_pdf_extractor
 class PDFExtractorSerializer(serializers.Serializer):
     """Serializer para el extractor de PDF"""
 
-    pdf_file = serializers.FileField(required=True)
-    document_type = serializers.ChoiceField(
-        choices=["thesis", "authorization"],
-        required=True,
-        help_text="Tipo de documento a procesar: 'thesis' para tesis o 'authorization' para formulario de autorización",
-    )
+    tesis_pdf = serializers.FileField(required=False, allow_null=True)
+    autorizacion_pdf = serializers.FileField(required=False, allow_null=True)
 
-    def validate_document_type(self, value):
-        """Valida que el tipo de documento sea válido"""
-        if value not in ["thesis", "authorization"]:
+    def validate(self, attrs):
+        """
+        Valida que al menos uno de los archivos esté presente
+        """
+        if not attrs.get("tesis_pdf") and not attrs.get("autorizacion_pdf"):
             raise serializers.ValidationError(
-                "El tipo de documento debe ser 'thesis' o 'authorization'"
+                {
+                    "non_field_errors": [
+                        "Debe proporcionar al menos un archivo PDF (tesis o autorización)"
+                    ]
+                }
             )
-        return value
+        return attrs
 
     def extract_data(self):
         """Extrae los datos del PDF usando el extractor apropiado"""
         try:
-            extractor = create_pdf_extractor(
-                self.validated_data["pdf_file"], self.validated_data["document_type"]
-            )
+            extractor = create_pdf_extractor(self.validated_data["tesis_pdf"], "thesis")
             return extractor.extract_data()
         except Exception as e:
             raise serializers.ValidationError(f"Error al procesar el PDF: {str(e)}")

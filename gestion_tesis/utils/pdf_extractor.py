@@ -287,8 +287,10 @@ class ThesisExtractor(PDFExtractorBase):
             except Exception as e:
                 print("Error al extraer resúmenes:", str(e))
 
-            # Construir resultado
+            # Construir resultado estandarizado
             self.extracted_data = {
+                "title": data.get("title"),
+                "year": data.get("year"),
                 "faculty": (
                     {"id": faculty.id, "name": faculty.nombre} if faculty else None
                 ),
@@ -299,36 +301,12 @@ class ThesisExtractor(PDFExtractorBase):
                 ),
                 "authors": author_list,
                 "advisors": advisor_list,
-                "title": data.get("title"),
-                "year": data.get("year"),
+                "jury": [],
                 "abstracts": abstracts,
-                "author_names": ", ".join(authors) if authors else None,
-                "advisor_names": ", ".join(advisors) if advisors else None,
                 "new_values": data["new_values"],
             }
 
-            # Generar advertencias
-            warnings = []
-            if not self.extracted_data["faculty"]:
-                warnings.append("No se encontró faculty")
-            if not self.extracted_data["work_type"]:
-                warnings.append("No se encontró work_type")
-            if not self.extracted_data["authors"]:
-                warnings.append("No se encontró authors")
-            if not self.extracted_data["advisors"]:
-                warnings.append("No se encontró advisors")
-            if not self.extracted_data["title"]:
-                warnings.append("No se encontró title")
-            if not self.extracted_data["year"]:
-                warnings.append("No se encontró year")
-            if not self.extracted_data["abstracts"]:
-                warnings.append("No se encontró abstracts")
-
-            return {
-                "status": "success",
-                "data": self.extracted_data,
-                "warnings": warnings,
-            }
+            return {"status": "success", "data": self.extracted_data}
 
         except Exception as e:
             import traceback
@@ -449,11 +427,33 @@ class AuthorizationExtractor(PDFExtractorBase):
                 last_page = self.clean_text(pdf.pages[-1].extract_text())
                 conformity_data = self.extract_conformity(last_page)
 
+                # Construir resultado estandarizado
                 self.extracted_data = {
-                    "authors": author_data,
+                    "title": conformity_data.get("title"),
+                    "year": conformity_data.get("year"),
+                    "faculty": None,
+                    "work_type": None,
+                    "authors": [
+                        {"id": author["id"], "full_name": author["full_name"]}
+                        for author in author_data.get("authors", [])
+                    ],
                     "advisors": advisor_data,
                     "jury": jury_data,
-                    "conformity": conformity_data,
+                    "abstracts": [],
+                    "new_values": {
+                        "faculty": None,
+                        "work_type": None,
+                        "authors": [
+                            name
+                            for name in author_data["names"]
+                            if not any(
+                                a["full_name"] == name
+                                for a in author_data.get("authors", [])
+                            )
+                        ],
+                        "advisors": [],
+                        "jury": [],
+                    },
                 }
 
                 return {"status": "success", "data": self.extracted_data}

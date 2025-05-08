@@ -12,6 +12,11 @@
 {% endblock extra_css %}
 
 {% block content %}
+<!-- Template oculto para las opciones de idioma -->
+<div id="idioma-template" style="display: none;">
+    {{ resumen_formset.0.idioma }}
+</div>
+
 <!-- Modal para datos extraídos -->
 <div class="modal fade" id="extractedDataModal" tabindex="-1" aria-labelledby="extractedDataModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
@@ -326,16 +331,19 @@
 {% endblock content %}
 
 {% block extra_js %}
-<!-- jQuery (necesario para Select2) -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <!-- Select2 -->
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<!-- SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
-<!-- Bootstrap Bundle (incluye Popper) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+    // Almacenar las opciones de idioma al cargar la página
+    let idiomaOptions = '';
+    $('#id_resumenes-0-idioma option').each(function() {
+        let value = $(this).val();
+        let text = $(this).text();
+        idiomaOptions += `<option value="${value}">${text}</option>`;
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
         // Inicializar Select2
         $('.select2').select2({
@@ -393,48 +401,95 @@
         
         // Botón para agregar nuevos resúmenes
         $('#add-resumen').on('click', function() {
-            let forms = $('#resumen-formset .resumen-form');
-            let lastForm = forms.last();
+            // Obtener el template del select de idioma
+            let idiomaTemplate = $('#idioma-template select').clone();
             
-            // Clonar el último formulario
-            let newForm = lastForm.clone(true);
-            
-            // Actualizar los atributos del nuevo formulario
-            newForm.find('input, select, textarea').each(function() {
-                let name = $(this).attr('name');
-                if (name) {
-                    // Actualizar el número de formulario en el nombre
-                    let newName = name.replace(/-(\d+)-/, '-' + formCount + '-');
-                    $(this).attr('name', newName);
-                    $(this).attr('id', 'id_' + newName);
-                    
-                    // Limpiar valores
-                    if (!$(this).is(':checkbox')) {
-                        $(this).val('');
-                    }
+            // Obtener los idiomas ya seleccionados
+            let idiomasSeleccionados = [];
+            $('.resumen-form select').each(function() {
+                let valor = $(this).val();
+                if (valor) {
+                    idiomasSeleccionados.push(valor);
                 }
             });
             
-            // Limpiar errores en el nuevo formulario
-            newForm.find('.invalid-feedback').remove();
+            // Filtrar las opciones del select para excluir los idiomas ya seleccionados
+            idiomaTemplate.find('option').each(function() {
+                let valor = $(this).val();
+                if (valor && idiomasSeleccionados.includes(valor)) {
+                    $(this).remove();
+                }
+            });
             
-            // Asegurarse de que no tenga DELETE marcado
-            newForm.find('input[name$="-DELETE"]').prop('checked', false);
+            // Crear un nuevo formulario desde cero
+            let newForm = $(`
+                <div class="resumen-form mb-4 p-3 border rounded">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="id_resumenes-${formCount}-idioma" class="form-label">
+                                <i class="fas fa-language text-primary me-2"></i>Idioma
+                            </label>
+                        </div>
+                        <div class="col-md-8 mb-3">
+                            <div class="d-flex justify-content-between">
+                                <label for="id_resumenes-${formCount}-contenido" class="form-label">
+                                    <i class="fas fa-align-left text-primary me-2"></i>Contenido del Resumen
+                                </label>
+                                <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
+                                    <i class="fas fa-trash-alt me-1"></i>Eliminar
+                                </button>
+                            </div>
+                            <textarea name="resumenes-${formCount}-contenido" id="id_resumenes-${formCount}-contenido" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" name="resumenes-${formCount}-id" id="id_resumenes-${formCount}-id">
+                    <input type="hidden" name="resumenes-${formCount}-tesis" id="id_resumenes-${formCount}-tesis">
+                    <input type="hidden" name="resumenes-${formCount}-DELETE" id="id_resumenes-${formCount}-DELETE">
+                </div>
+            `);
+            
+            // Actualizar los atributos del select de idioma
+            idiomaTemplate.attr({
+                'name': `resumenes-${formCount}-idioma`,
+                'id': `id_resumenes-${formCount}-idioma`
+            });
+            
+            // Insertar el select de idioma en el formulario
+            newForm.find('.col-md-4.mb-3').append(idiomaTemplate);
             
             // Agregar el nuevo formulario al DOM
             $('#resumen-formset').append(newForm);
             
             // Inicializar Select2 en el nuevo formulario
-            newForm.find('.select2').select2({
-                theme: 'bootstrap4',
-                width: '100%'
+            newForm.find('select').select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                dropdownParent: $('body'),
+                placeholder: 'Seleccione un idioma'
+            });
+            
+            // Configurar el botón de eliminar
+            newForm.find('.delete-resumen').on('click', function() {
+                let formRow = $(this).closest('.resumen-form');
+                let deleteCheckbox = formRow.find('input[name$="-DELETE"]');
+                deleteCheckbox.prop('checked', true);
+                formRow.hide();
             });
             
             // Actualizar el contador de formularios
             formCount++;
             
             // Actualizar el formulario de gestión
-            $('#id_resumen_set-TOTAL_FORMS').val(formCount);
+            $('#id_resumenes-TOTAL_FORMS').val(formCount);
+        });
+        
+        // Inicializar Select2 en todos los formularios existentes al cargar la página
+        $('.resumen-form select').each(function() {
+            $(this).select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                dropdownParent: $('body')
+            });
         });
         
         // Manejo del botón eliminar
@@ -556,16 +611,8 @@
                 })
                 .then(data => {
                     // Actualizar el select con el nuevo autor
-                    console.log(data);
                     $('#id_autores').append(new Option(data.autor.nombre_completo, data.autor.id, true, true));
-
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Éxito',
-                        text: 'Autor guardado correctamente',
-                        timer: 2000,
-                        showConfirmButton: false
-                    });
+                    showToast('Autor guardado correctamente', 'success');
                 })
                 .catch(error => {
                     let errorMsg = 'Ha ocurrido un error al guardar el autor';
@@ -574,11 +621,7 @@
                         errorMsg = error.responseJSON.error;
                     }
                     
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: errorMsg
-                    });
+                    showToast(errorMsg, 'error');
                 });                
             }
         });
@@ -648,7 +691,6 @@
                     }
                 });
                 
-                // Enviar datos al servidor mediante Fetch
                 fetch('{% url "asesores:crear_ajax" %}', {
                     method: 'POST',
                     headers: {
@@ -670,16 +712,8 @@
                 })
                 .then(data => {
                     // Actualizar el select con el nuevo asesor
-                    console.log(data);
                     $('#id_asesores').append(new Option(data.asesor.nombre_completo, data.asesor.id, true, true));
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Éxito',
-                        text: 'Asesor guardado correctamente',
-                        timer: 2000,
-                        showConfirmButton: false
-                    });
+                    showToast('Asesor guardado correctamente', 'success');
                 })
                 .catch(error => {
                     let errorMsg = 'Ha ocurrido un error al guardar el asesor';
@@ -688,11 +722,7 @@
                         errorMsg = error.responseJSON.error;
                     }
                     
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: errorMsg
-                    });
+                    showToast(errorMsg, 'error');
                 });
             }
         });
@@ -781,7 +811,6 @@
                     }
                 });
                 
-                // Enviar datos al servidor mediante Fetch
                 fetch('{% url "jurados:crear_ajax" %}', {
                     method: 'POST',
                     headers: {
@@ -806,16 +835,8 @@
                 })
                 .then(data => {
                     // Actualizar el select con el nuevo jurado
-                    console.log(data);
                     $('#id_jurados').append(new Option(data.jurado.nombre_completo, data.jurado.id, true, true));
-                    
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Éxito',
-                        text: 'Jurado guardado correctamente',
-                        timer: 2000,
-                        showConfirmButton: false
-                    });
+                    showToast('Jurado guardado correctamente', 'success');
                 })
                 .catch(error => {
                     let errorMsg = 'Ha ocurrido un error al guardar el jurado';
@@ -824,11 +845,7 @@
                         errorMsg = error.responseJSON.error;
                     }
                     
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: errorMsg
-                    });
+                    showToast(errorMsg, 'error');
                 });
             }
         });
@@ -911,12 +928,36 @@
         viewBtn.href = url;
     }
     
-    function processFile(file, documentType) {
-        const formData = new FormData();
-        formData.append('pdf_file', file);
-        formData.append('document_type', documentType);
+    function processFiles() {
+        const tesisFile = $('#swal-tesis-pdf')[0].files[0];
+        const autorizacionFile = $('#swal-autorizacion-pdf')[0].files[0];
         
-        return $.ajax({
+        if (!tesisFile && !autorizacionFile) {
+            Swal.showValidationMessage('Por favor, seleccione al menos un archivo PDF');
+            return false;
+        }
+
+        // Crear FormData para enviar los archivos
+        const formData = new FormData();
+        if (tesisFile) {
+            formData.append('tesis_pdf', tesisFile);
+        }
+        if (autorizacionFile) {
+            formData.append('autorizacion_pdf', autorizacionFile);
+        }
+
+        // Mostrar indicador de carga
+        Swal.fire({
+            title: 'Procesando...',
+            html: 'Extrayendo datos de los PDFs',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        // Enviar archivos al backend
+        $.ajax({
             url: '/api/extract-pdf/',
             method: 'POST',
             data: formData,
@@ -924,28 +965,168 @@
             contentType: false,
             headers: {
                 'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(response) {
+                if (response.status === 'success') {
+                    // Mostrar modal con datos extraídos
+                    showExtractedDataModal(response.data);
+                    
+                    // Actualizar los campos de archivo si se proporcionaron
+                    if (tesisFile) {
+                        const tesisInput = $('#id_tesis_pdf')[0];
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(tesisFile);
+                        tesisInput.files = dataTransfer.files;
+                        updateFilePreview('tesis_pdf', tesisFile);
+                    }
+                    
+                    if (autorizacionFile) {
+                        const autorizacionInput = $('#id_formulario_autorizacion_pdf')[0];
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(autorizacionFile);
+                        autorizacionInput.files = dataTransfer.files;
+                        updateFilePreview('formulario_autorizacion_pdf', autorizacionFile);
+                    }
+                    
+                    showToast('Proceso completado', 'success');
+                } else {
+                    showToast(response.message || 'Error al extraer datos', 'error');
+                }
+            },
+            error: function(xhr) {
+                let errorMsg = 'Error al procesar los archivos';
+                if (xhr.responseJSON && xhr.responseJSON.non_field_errors) {
+                    errorMsg = xhr.responseJSON.non_field_errors[0];
+                } else if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMsg = xhr.responseJSON.error;
+                }
+                showToast(errorMsg, 'error');
             }
-        }).then(function(response) {
-            // Si la respuesta ya tiene la estructura esperada, la devolvemos tal cual
-            if (response && response.status) {
-                return response;
-            }
-            
-            // Si la respuesta es directamente los datos, la envolvemos en la estructura esperada
-            return {
-                status: 'success',
-                data: response
-            };
         });
     }
-    
-    function showExtractedDataModal(data, documentType) {
+
+    function setupExtractDataButton() {
+        $('#btn-extract-data').on('click', function() {
+            Swal.fire({
+                title: 'Extraer Datos de PDFs',
+                html: `
+                    <div class="mb-4">
+                        <label class="form-label text-start d-block">Documento de Tesis (PDF)</label>
+                        <input type="file" id="swal-tesis-pdf" class="form-control" accept=".pdf">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-start d-block">Formulario de Autorización (PDF)</label>
+                        <input type="file" id="swal-autorizacion-pdf" class="form-control" accept=".pdf">
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Extraer Datos',
+                cancelButtonText: 'Cancelar',
+                focusConfirm: false,
+                preConfirm: () => {
+                    return processFiles();
+                }
+            });
+        });
+    }
+
+    function updateFilePreview(fieldId, file) {
+        const previewDiv = $(`#${fieldId}_preview`);
+        const fileNameSpan = previewDiv.find('.file-name');
+        const viewBtn = previewDiv.find('.view-btn');
+        
+        fileNameSpan.text(file.name);
+        previewDiv.addClass('has-file');
+        
+        const objectURL = URL.createObjectURL(file);
+        viewBtn.attr('href', objectURL);
+    }
+
+    function updateFormFields(data, documentType) {
+        
+        if (documentType === 'thesis') {
+            // Actualizar campos de tesis
+            if (data.title) {
+                $('#id_titulo').val(data.title);
+            }
+            if (data.year) {
+                $('#id_anio_emision').val(data.year);
+            }
+            if (data.faculty && data.faculty.id) {
+                $('#id_facultad').val(data.faculty.id).trigger('change');
+            }
+            if (data.work_type && data.work_type.id) {
+                $('#id_tipo').val(data.work_type.id).trigger('change');
+            }
+            
+            // Actualizar autores
+            if (data.authors && data.authors.length > 0) {
+                const autorIds = data.authors.map(autor => autor.id);
+                $('#id_autores').val(autorIds).trigger('change');
+            }
+            
+            // Actualizar asesores
+            if (data.advisors && data.advisors.length > 0) {
+                const asesorIds = data.advisors.map(asesor => asesor.id);
+                $('#id_asesores').val(asesorIds).trigger('change');
+            }
+            
+            // Actualizar resúmenes
+            if (data.abstracts && data.abstracts.length > 0) {
+                // Primero, eliminar todos los resúmenes existentes excepto el primero
+                $('.resumen-form:not(:first)').each(function() {
+                    $(this).find('.delete-resumen').click();
+                });
+                
+                // Actualizar el primer resumen
+                $('#id_resumenes-0-contenido').val(data.abstracts[0]);
+                $('#id_resumenes-0-idioma').val('RESUMEN').trigger('change');
+                
+                // Agregar los resúmenes adicionales
+                for (let i = 1; i < data.abstracts.length; i++) {
+                    $('#add-resumen').click();
+                    const lastIndex = $('.resumen-form').length - 1;
+                    $(`#id_resumenes-${lastIndex}-contenido`).val(data.abstracts[i]);
+                    $(`#id_resumenes-${lastIndex}-idioma`).val('RESUMEN').trigger('change');
+                }
+                
+                // Actualizar el contador de formularios
+                $('#id_resumenes-TOTAL_FORMS').val(data.abstracts.length);
+            }
+        } else if (documentType === 'authorization') {
+            // Actualizar campos de autorización
+            if (data.authors && data.authors.length > 0) {
+                const autorIds = data.authors.map(autor => autor.id);
+                $('#id_autores').val(autorIds).trigger('change');
+            }
+            
+            if (data.advisors && data.advisors.length > 0) {
+                const asesorIds = data.advisors.map(asesor => asesor.id);
+                $('#id_asesores').val(asesorIds).trigger('change');
+            }
+            
+            if (data.jury && data.jury.length > 0) {
+                const juradoIds = data.jury.map(jurado => jurado.id);
+                $('#id_jurados').val(juradoIds).trigger('change');
+            }
+            
+            // Si hay datos de conformidad, actualizar título y año
+            if (data.conformity) {
+                if (data.conformity.title) {
+                    $('#id_titulo').val(data.conformity.title);
+                }
+                if (data.conformity.year) {
+                    $('#id_anio_emision').val(data.conformity.year);
+                }
+            }
+        }
+    }
+
+    function showExtractedDataModal(data) {
         if (!data) {
             console.error('No se recibieron datos para mostrar en el modal');
             return;
         }
-
-        console.log('Datos recibidos en el modal:', data);
 
         // Crear el contenido del modal
         let modalContent = `
@@ -1017,15 +1198,30 @@
                     ` : ''}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Resúmenes:</label>
-                    <div class="resumenes-container">
-                        ${data.abstracts ? data.abstracts.map((abstract, index) => `
-                            <div class="mb-2">
-                                <textarea class="form-control" rows="3" readonly>${abstract}</textarea>
-                            </div>
-                        `).join('') : ''}
+                    <label class="form-label">Jurados:</label>
+                    <div class="input-group">
+                        <select class="form-select" id="extractedJury" multiple>
+                            ${data.jury ? data.jury.map(jurado => `<option value="${jurado.id}" selected>${jurado.full_name}</option>`).join('') : ''}
+                        </select>
                     </div>
+                    ${data.new_values && data.new_values.jury && data.new_values.jury.length > 0 ? `
+                        <div class="alert alert-info mt-2">
+                            <small><i class="fas fa-info-circle"></i> Jurados no encontrados: ${data.new_values.jury.join(', ')}</small>
+                        </div>
+                    ` : ''}
                 </div>
+                ${data.abstracts && data.abstracts.length > 0 ? `
+                    <div class="mb-3">
+                        <label class="form-label">Resúmenes:</label>
+                        <div class="resumenes-container">
+                            ${data.abstracts.map((abstract, index) => `
+                                <div class="mb-2">
+                                    <textarea class="form-control" rows="3" readonly>${abstract}</textarea>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -1037,248 +1233,73 @@
         const modalElement = document.getElementById('extractedDataModal');
         modalElement.querySelector('.modal-content').innerHTML = modalContent;
 
+        // Inicializar Select2 en los selects
+        $('#extractedAuthors, #extractedAdvisors, #extractedJury').select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            dropdownParent: $('body')
+        });
+
         // Inicializar el modal
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
     }
-    
+
     function applyExtractedData() {
         // Obtener los datos del modal
-        const title = document.getElementById('extractedTitle').value;
-        const year = document.getElementById('extractedYear').value;
-        const faculty = document.getElementById('extractedFaculty').value;
-        const workType = document.getElementById('extractedWorkType').value;
-        const authors = Array.from(document.getElementById('extractedAuthors').selectedOptions).map(option => option.value);
-        const advisors = Array.from(document.getElementById('extractedAdvisors').selectedOptions).map(option => option.value);
+        const title = document.getElementById('extractedTitle')?.value;
+        const year = document.getElementById('extractedYear')?.value;
+        const faculty = document.getElementById('extractedFaculty')?.value;
+        const workType = document.getElementById('extractedWorkType')?.value;
+        const authors = Array.from(document.getElementById('extractedAuthors')?.selectedOptions || []).map(option => option.value);
+        const advisors = Array.from(document.getElementById('extractedAdvisors')?.selectedOptions || []).map(option => option.value);
+        const jury = Array.from(document.getElementById('extractedJury')?.selectedOptions || []).map(option => option.value);
+        const abstracts = Array.from(document.querySelectorAll('.modal-body textarea')).map(textarea => textarea.value);
 
         // Actualizar los campos del formulario
-        $('#id_titulo').val(title);
-        $('#id_anio_emision').val(year);
+        if (title) $('#id_titulo').val(title);
+        if (year) $('#id_anio_emision').val(year);
         if (faculty) $('#id_facultad').val(faculty).trigger('change');
         if (workType) $('#id_tipo').val(workType).trigger('change');
         if (authors.length > 0) $('#id_autores').val(authors).trigger('change');
         if (advisors.length > 0) $('#id_asesores').val(advisors).trigger('change');
+        if (jury.length > 0) $('#id_jurados').val(jury).trigger('change');
+
+        // Actualizar resúmenes solo si hay abstracts
+        if (abstracts && abstracts.length > 0) {
+            // Primero, eliminar todos los resúmenes adicionales (excepto el primero)
+            $('.resumen-form:not(:first)').each(function() {
+                $(this).find('.delete-resumen').click();
+            });
+            
+            // Limpiar el contenido del primer resumen
+            $('#id_resumenes-0-contenido').val('');
+            
+            // Esperar un momento para asegurar que los resúmenes se hayan eliminado
+            setTimeout(() => {
+                // Establecer el contenido del primer resumen
+                $('#id_resumenes-0-contenido').val(abstracts[0]);
+                
+                // Agregar los resúmenes adicionales
+                for (let i = 1; i < abstracts.length; i++) {
+                    $('#add-resumen').click();
+                    const currentIndex = i;
+                    // Esperar a que el formulario se haya agregado
+                    setTimeout(() => {
+                        $(`#id_resumenes-${currentIndex}-contenido`).val(abstracts[currentIndex]);
+                    }, 100);
+                }
+                
+                // Actualizar el contador de formularios
+                $('#id_resumenes-TOTAL_FORMS').val(abstracts.length);
+            }, 100);
+        }
 
         // Cerrar el modal
         bootstrap.Modal.getInstance(document.getElementById('extractedDataModal')).hide();
 
         // Mostrar mensaje de éxito
-        Swal.fire({
-            icon: 'success',
-            title: 'Datos aplicados correctamente',
-            timer: 2000,
-            showConfirmButton: false
-        });
-    }
-
-    function setupExtractDataButton() {
-        $('#btn-extract-data').on('click', function() {
-            Swal.fire({
-                title: 'Extraer Datos de PDFs',
-                html: `
-                    <div class="mb-4">
-                        <label class="form-label text-start d-block">Documento de Tesis (PDF)</label>
-                        <input type="file" id="swal-tesis-pdf" class="form-control" accept=".pdf">
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label text-start d-block">Formulario de Autorización (PDF)</label>
-                        <input type="file" id="swal-autorizacion-pdf" class="form-control" accept=".pdf">
-                    </div>
-                `,
-                showCancelButton: true,
-                confirmButtonText: 'Extraer Datos',
-                cancelButtonText: 'Cancelar',
-                focusConfirm: false,
-                preConfirm: () => {
-                    const tesisFile = $('#swal-tesis-pdf')[0].files[0];
-                    const autorizacionFile = $('#swal-autorizacion-pdf')[0].files[0];
-                    
-                    if (!tesisFile && !autorizacionFile) {
-                        Swal.showValidationMessage('Por favor, seleccione al menos un archivo PDF');
-                        return false;
-                    }
-                    
-                    return { tesisFile, autorizacionFile };
-                }
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // Mostrar indicador de carga
-                    Swal.fire({
-                        title: 'Procesando...',
-                        html: 'Extrayendo datos de los PDFs',
-                        allowOutsideClick: false,
-                        didOpen: () => {
-                            Swal.showLoading();
-                        }
-                    });
-                    
-                    // Procesar archivos en secuencia
-                    const processFiles = async () => {
-                        try {
-                            let tesisData = null;
-                            let autorizacionData = null;
-                            
-                            // Procesar tesis si existe
-                            if (result.value.tesisFile) {
-                                const response = await processFile(result.value.tesisFile, 'thesis');
-                                console.log('Respuesta de tesis:', response);
-                                
-                                if (response && response.status === 'success' && response.data) {
-                                    tesisData = response.data;
-                                    console.log('Datos de tesis a mostrar:', tesisData);
-                                    // Mostrar modal con datos extraídos
-                                    showExtractedDataModal(tesisData, 'thesis');
-                                    
-                                    // Actualizar el campo de archivo de tesis
-                                    const tesisInput = $('#id_tesis_pdf')[0];
-                                    const dataTransfer = new DataTransfer();
-                                    dataTransfer.items.add(result.value.tesisFile);
-                                    tesisInput.files = dataTransfer.files;
-                                    updateFilePreview('tesis_pdf', result.value.tesisFile);
-                                } else {
-                                    console.error('Error en la respuesta de tesis:', response);
-                                    throw new Error('Error al procesar el archivo de tesis: ' + (response.error || 'Respuesta inválida del servidor'));
-                                }
-                            }
-                            
-                            // Procesar autorización si existe
-                            if (result.value.autorizacionFile) {
-                                const response = await processFile(result.value.autorizacionFile, 'authorization');
-                                console.log('Respuesta de autorización:', response);
-                                
-                                if (response && response.status === 'success' && response.data) {
-                                    autorizacionData = response.data;
-                                    console.log('Datos de autorización a mostrar:', autorizacionData);
-                                    // Mostrar modal con datos extraídos
-                                    showExtractedDataModal(autorizacionData, 'authorization');
-                                    
-                                    // Actualizar el campo de archivo de autorización
-                                    const autorizacionInput = $('#id_formulario_autorizacion_pdf')[0];
-                                    const dataTransfer = new DataTransfer();
-                                    dataTransfer.items.add(result.value.autorizacionFile);
-                                    autorizacionInput.files = dataTransfer.files;
-                                    updateFilePreview('formulario_autorizacion_pdf', result.value.autorizacionFile);
-                                } else {
-                                    console.error('Error en la respuesta de autorización:', response);
-                                    throw new Error('Error al procesar el archivo de autorización: ' + (response.error || 'Respuesta inválida del servidor'));
-                                }
-                            }
-                            
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Éxito',
-                                text: 'Proceso completado',
-                                timer: 2000,
-                                showConfirmButton: false
-                            });
-                            
-                        } catch (error) {
-                            console.error('Error en processFiles:', error);
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: error.message || 'Error al extraer datos'
-                            });
-                        }
-                    };
-                    
-                    processFiles();
-                }
-            });
-        });
-    }
-
-    function updateFilePreview(fieldId, file) {
-        const previewDiv = $(`#${fieldId}_preview`);
-        const fileNameSpan = previewDiv.find('.file-name');
-        const viewBtn = previewDiv.find('.view-btn');
-        
-        fileNameSpan.text(file.name);
-        previewDiv.addClass('has-file');
-        
-        const objectURL = URL.createObjectURL(file);
-        viewBtn.attr('href', objectURL);
-    }
-
-    function updateFormFields(data, documentType) {
-        console.log('Actualizando campos con:', data, 'tipo:', documentType);
-        
-        if (documentType === 'thesis') {
-            // Actualizar campos de tesis
-            if (data.title) {
-                $('#id_titulo').val(data.title);
-            }
-            if (data.year) {
-                $('#id_anio_emision').val(data.year);
-            }
-            if (data.faculty && data.faculty.id) {
-                $('#id_facultad').val(data.faculty.id).trigger('change');
-            }
-            if (data.work_type && data.work_type.id) {
-                $('#id_tipo').val(data.work_type.id).trigger('change');
-            }
-            
-            // Actualizar autores
-            if (data.authors && data.authors.length > 0) {
-                const autorIds = data.authors.map(autor => autor.id);
-                $('#id_autores').val(autorIds).trigger('change');
-            }
-            
-            // Actualizar asesores
-            if (data.advisors && data.advisors.length > 0) {
-                const asesorIds = data.advisors.map(asesor => asesor.id);
-                $('#id_asesores').val(asesorIds).trigger('change');
-            }
-            
-            // Actualizar resúmenes
-            if (data.abstracts && data.abstracts.length > 0) {
-                // Primero, eliminar todos los resúmenes existentes excepto el primero
-                $('.resumen-form:not(:first)').each(function() {
-                    $(this).find('.delete-resumen').click();
-                });
-                
-                // Actualizar el primer resumen
-                $('#id_resumen_set-0-contenido').val(data.abstracts[0]);
-                $('#id_resumen_set-0-idioma').val('RESUMEN').trigger('change');
-                
-                // Agregar los resúmenes adicionales
-                for (let i = 1; i < data.abstracts.length; i++) {
-                    $('#add-resumen').click();
-                    const lastIndex = $('.resumen-form').length - 1;
-                    $(`#id_resumen_set-${lastIndex}-contenido`).val(data.abstracts[i]);
-                    $(`#id_resumen_set-${lastIndex}-idioma`).val('RESUMEN').trigger('change');
-                }
-                
-                // Actualizar el contador de formularios
-                $('#id_resumen_set-TOTAL_FORMS').val(data.abstracts.length);
-            }
-        } else if (documentType === 'authorization') {
-            // Actualizar campos de autorización
-            if (data.authors && data.authors.length > 0) {
-                const autorIds = data.authors.map(autor => autor.id);
-                $('#id_autores').val(autorIds).trigger('change');
-            }
-            
-            if (data.advisors && data.advisors.length > 0) {
-                const asesorIds = data.advisors.map(asesor => asesor.id);
-                $('#id_asesores').val(asesorIds).trigger('change');
-            }
-            
-            if (data.jury && data.jury.length > 0) {
-                const juradoIds = data.jury.map(jurado => jurado.id);
-                $('#id_jurados').val(juradoIds).trigger('change');
-            }
-            
-            // Si hay datos de conformidad, actualizar título y año
-            if (data.conformity) {
-                if (data.conformity.title) {
-                    $('#id_titulo').val(data.conformity.title);
-                }
-                if (data.conformity.year) {
-                    $('#id_anio_emision').val(data.conformity.year);
-                }
-            }
-        }
+        showToast('Datos aplicados correctamente', 'success');
     }
 </script>
 {% endblock extra_js %}

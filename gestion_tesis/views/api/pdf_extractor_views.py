@@ -6,25 +6,113 @@ from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 
 from gestion_tesis.serializers.pdf_extractor_serializer import PDFExtractorSerializer
+from gestion_tesis.utils.pdf_extractor import create_pdf_extractor
 
 
 class PDFExtractorAPIView(APIView):
     """
     API para extraer datos de documentos PDF.
-    Soporta dos tipos de documentos:
-    - thesis: Para extraer datos de tesis
-    - authorization: Para extraer datos de formularios de autorización
+    Procesa tanto el documento de tesis como el formulario de autorización
+    y unifica los resultados.
     """
 
     permission_classes = [IsAuthenticated]
 
+    def merge_results(self, thesis_data, auth_data):
+        """
+        Une los resultados de ambos documentos, priorizando los datos de la tesis
+        cuando hay conflictos.
+        """
+        if not thesis_data and not auth_data:
+            return None
+
+        # Si solo hay datos de un tipo, devolver esos datos
+        if not thesis_data:
+            return auth_data
+        if not auth_data:
+            return thesis_data
+
+        # Unificar datos
+        merged_data = {
+            "title": thesis_data.get("title") or auth_data.get("title"),
+            "year": thesis_data.get("year") or auth_data.get("year"),
+            "faculty": thesis_data.get("faculty") or auth_data.get("faculty"),
+            "work_type": thesis_data.get("work_type") or auth_data.get("work_type"),
+            "authors": [],
+            "advisors": [],
+            "jury": [],
+            "abstracts": thesis_data.get("abstracts", []),
+            "new_values": {
+                "faculty": thesis_data.get("new_values", {}).get("faculty")
+                or auth_data.get("new_values", {}).get("faculty"),
+                "work_type": thesis_data.get("new_values", {}).get("work_type")
+                or auth_data.get("new_values", {}).get("work_type"),
+                "authors": [],
+                "advisors": [],
+                "jury": [],
+            },
+        }
+
+        # Unificar autores
+        author_ids = set()
+        for author in thesis_data.get("authors", []):
+            if author["id"] not in author_ids:
+                merged_data["authors"].append(author)
+                author_ids.add(author["id"])
+
+        for author in auth_data.get("authors", []):
+            if author["id"] not in author_ids:
+                merged_data["authors"].append(author)
+                author_ids.add(author["id"])
+
+        # Unificar asesores
+        advisor_ids = set()
+        for advisor in thesis_data.get("advisors", []):
+            if advisor["id"] not in advisor_ids:
+                merged_data["advisors"].append(advisor)
+                advisor_ids.add(advisor["id"])
+
+        for advisor in auth_data.get("advisors", []):
+            if advisor["id"] not in advisor_ids:
+                merged_data["advisors"].append(advisor)
+                advisor_ids.add(advisor["id"])
+
+        # Unificar jurados (solo del formulario de autorización)
+        jury_ids = set()
+        for jury in auth_data.get("jury", []):
+            if jury["id"] not in jury_ids:
+                merged_data["jury"].append(jury)
+                jury_ids.add(jury["id"])
+
+        # Unificar valores no encontrados
+        merged_data["new_values"]["authors"] = list(
+            set(
+                thesis_data.get("new_values", {}).get("authors", [])
+                + auth_data.get("new_values", {}).get("authors", [])
+            )
+        )
+        merged_data["new_values"]["advisors"] = list(
+            set(
+                thesis_data.get("new_values", {}).get("advisors", [])
+                + auth_data.get("new_values", {}).get("advisors", [])
+            )
+        )
+        merged_data["new_values"]["jury"] = list(
+            set(
+                thesis_data.get("new_values", {}).get("jury", [])
+                + auth_data.get("new_values", {}).get("jury", [])
+            )
+        )
+
+        return merged_data
+
     def post(self, request, *args, **kwargs):
         """
-        Procesa un archivo PDF y extrae su información.
+        Procesa los archivos PDF y extrae su información.
 
         Parámetros:
-        - pdf_file: Archivo PDF a procesar
-        - document_type: Tipo de documento ('thesis' o 'authorization')
+        - tesis_pdf: Archivo PDF de la tesis
+        - autorizacion_pdf: Archivo PDF del formulario de autorización
 
         Returns:
         - 200: Datos extraídos exitosamente
@@ -35,21 +123,65 @@ class PDFExtractorAPIView(APIView):
 
         if serializer.is_valid():
             try:
-                # Guardar el archivo temporalmente
-                pdf_file = request.FILES["pdf_file"]
-                path = default_storage.save(
-                    f"temp/{pdf_file.name}", ContentFile(pdf_file.read())
-                )
+                thesis_data = None
+                auth_data = None
+                temp_files = []
 
-                # Procesar el archivo
-                result = serializer.extract_data()
+                # Procesar tesis si existe
+                if "tesis_pdf" in request.FILES:
+                    tesis_file = request.FILES["tesis_pdf"]
+                    tesis_path = default_storage.save(
+                        f"temp/{tesis_file.name}", ContentFile(tesis_file.read())
+                    )
+                    temp_files.append(tesis_path)
 
-                # Eliminar el archivo temporal
-                default_storage.delete(path)
+                    extractor = create_pdf_extractor(tesis_file, "thesis")
+                    result = extractor.extract_data()
+                    if result["status"] == "success":
+                        thesis_data = result["data"]
 
-                return Response(result, status=status.HTTP_200_OK)
+                # Procesar autorización si existe
+                if "autorizacion_pdf" in request.FILES:
+                    auth_file = request.FILES["autorizacion_pdf"]
+                    auth_path = default_storage.save(
+                        f"temp/{auth_file.name}", ContentFile(auth_file.read())
+                    )
+                    temp_files.append(auth_path)
+
+                    extractor = create_pdf_extractor(auth_file, "authorization")
+                    result = extractor.extract_data()
+                    if result["status"] == "success":
+                        auth_data = result["data"]
+
+                # Eliminar archivos temporales
+                for path in temp_files:
+                    default_storage.delete(path)
+
+                # Unificar resultados
+                merged_data = self.merge_results(thesis_data, auth_data)
+
+                if merged_data:
+                    return Response(
+                        {"status": "success", "data": merged_data},
+                        status=status.HTTP_200_OK,
+                    )
+                else:
+                    return Response(
+                        {
+                            "status": "error",
+                            "message": "No se pudieron extraer datos de los archivos",
+                        },
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
 
             except Exception as e:
-                return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                return Response(
+                    {
+                        "status": "error",
+                        "message": "Error al procesar los archivos",
+                        "error": str(e),
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
