@@ -1,17 +1,26 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}
 {% if object %}Editar Tesis{% else %}Nueva Tesis{% endif %} | Repositorio de Tesis
-{% endblock %}
+{% endblock title %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
 <link rel="stylesheet" href="{% static 'css/tesis/tesis_form.css' %}">
-{% endblock %}
+{% endblock extra_css %}
 
 {% block content %}
+<!-- Modal para datos extraídos -->
+<div class="modal fade" id="extractedDataModal" tabindex="-1" aria-labelledby="extractedDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <!-- El contenido se llenará dinámicamente -->
+        </div>
+    </div>
+</div>
+
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-lg-10">
@@ -157,6 +166,12 @@
                         <div class="form-section">
                             <h3><i class="fas fa-file-pdf me-2"></i>Documentación</h3>
                             <div class="row g-3">
+                                <div class="col-12 mb-3">
+                                    <button type="button" class="btn btn-primary" id="btn-extract-data">
+                                        <i class="fas fa-magic me-2"></i>Extraer Datos de PDFs
+                                    </button>
+                                </div>
+                                
                                 <div class="col-md-6 mb-3">
                                     <label for="{{ form.tesis_pdf.id_for_label }}" class="form-label">Documento de Tesis (PDF) <span class="text-danger">*</span></label>
                                     <div class="file-upload-container">
@@ -308,7 +323,7 @@
         </div>
     </div>
 </div>
-{% endblock %}
+{% endblock content %}
 
 {% block extra_js %}
 <!-- jQuery (necesario para Select2) -->
@@ -317,6 +332,9 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+<!-- Bootstrap Bundle (incluye Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Inicializar Select2
@@ -430,6 +448,9 @@
             // Ocultar el formulario
             formRow.hide();
         });
+        
+        // Configurar botón de extracción de datos
+        setupExtractDataButton();
     });
     
     // Configuración de botones para agregar nuevos registros
@@ -691,8 +712,24 @@
                     <input id="swal-jurado-apellidos" class="swal2-input" placeholder="Apellidos">
                 </div>
                 <div class="mb-3">
-                    <label for="swal-jurado-email" class="form-label text-start d-block">Correo Electrónico <span class="text-danger">*</span></label>
+                    <label for="swal-jurado-dni" class="form-label text-start d-block">DNI</label>
+                    <input id="swal-jurado-dni" class="swal2-input" placeholder="DNI">
+                </div>
+                <div class="mb-3">
+                    <label for="swal-jurado-email" class="form-label text-start d-block">Correo Electrónico</label>
                     <input id="swal-jurado-email" class="swal2-input" placeholder="correo@ejemplo.com" type="email">
+                </div>
+                <div class="mb-3">
+                    <label for="swal-jurado-especialidad" class="form-label text-start d-block">Especialidad <span class="text-danger">*</span></label>
+                    <input id="swal-jurado-especialidad" class="swal2-input" placeholder="Especialidad">
+                </div>
+                <div class="mb-3">
+                    <label for="swal-jurado-grado" class="form-label text-start d-block">Grado Académico <span class="text-danger">*</span></label>
+                    <input id="swal-jurado-grado" class="swal2-input" placeholder="Grado Académico">
+                </div>
+                <div class="mb-3">
+                    <label for="swal-jurado-institucion" class="form-label text-start d-block">Institución <span class="text-danger">*</span></label>
+                    <input id="swal-jurado-institucion" class="swal2-input" placeholder="Institución">
                 </div>
             `,
             showCancelButton: true,
@@ -703,7 +740,11 @@
                 // Validar campos
                 const nombres = document.getElementById('swal-jurado-nombres').value;
                 const apellidos = document.getElementById('swal-jurado-apellidos').value;
+                const dni = document.getElementById('swal-jurado-dni').value;
                 const email = document.getElementById('swal-jurado-email').value;
+                const especialidad = document.getElementById('swal-jurado-especialidad').value;
+                const grado = document.getElementById('swal-jurado-grado').value;
+                const institucion = document.getElementById('swal-jurado-institucion').value;
                 
                 if (!nombres) {
                     Swal.showValidationMessage('Por favor ingrese los nombres');
@@ -713,12 +754,20 @@
                     Swal.showValidationMessage('Por favor ingrese los apellidos');
                     return false;
                 }
-                if (!email) {
-                    Swal.showValidationMessage('Por favor ingrese el correo electrónico');
+                if (!especialidad) {
+                    Swal.showValidationMessage('Por favor ingrese la especialidad');
+                    return false;
+                }
+                if (!grado) {
+                    Swal.showValidationMessage('Por favor ingrese el grado académico');
+                    return false;
+                }
+                if (!institucion) {
+                    Swal.showValidationMessage('Por favor ingrese la institución');
                     return false;
                 }
                 
-                return { nombres, apellidos, email };
+                return { nombres, apellidos, dni, email, especialidad, grado, institucion };
             }
         }).then((result) => {
             if (result.isConfirmed) {
@@ -742,7 +791,11 @@
                     body: JSON.stringify({
                         nombres: result.value.nombres,
                         apellidos: result.value.apellidos,
-                        correo_electronico: result.value.email
+                        dni: result.value.dni || null,
+                        correo_electronico: result.value.email || null,
+                        especialidad: result.value.especialidad,
+                        grado_academico: result.value.grado,
+                        institucion: result.value.institucion
                     })
                 })
                 .then(response => {
@@ -857,5 +910,375 @@
         previewDiv.classList.add('has-file');
         viewBtn.href = url;
     }
+    
+    function processFile(file, documentType) {
+        const formData = new FormData();
+        formData.append('pdf_file', file);
+        formData.append('document_type', documentType);
+        
+        return $.ajax({
+            url: '/api/extract-pdf/',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            headers: {
+                'X-CSRFToken': $('[name=csrfmiddlewaretoken]').val()
+            }
+        }).then(function(response) {
+            // Si la respuesta ya tiene la estructura esperada, la devolvemos tal cual
+            if (response && response.status) {
+                return response;
+            }
+            
+            // Si la respuesta es directamente los datos, la envolvemos en la estructura esperada
+            return {
+                status: 'success',
+                data: response
+            };
+        });
+    }
+    
+    function showExtractedDataModal(data, documentType) {
+        if (!data) {
+            console.error('No se recibieron datos para mostrar en el modal');
+            return;
+        }
+
+        console.log('Datos recibidos en el modal:', data);
+
+        // Crear el contenido del modal
+        let modalContent = `
+            <div class="modal-header">
+                <h5 class="modal-title">Datos Extraídos del PDF</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Título de la Tesis:</label>
+                    <input type="text" class="form-control" id="extractedTitle" value="${data.title || ''}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Año:</label>
+                    <input type="text" class="form-control" id="extractedYear" value="${data.year || ''}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Facultad:</label>
+                    <div class="input-group">
+                        <select class="form-select" id="extractedFaculty">
+                            <option value="">Seleccione una facultad</option>
+                            ${data.faculty ? `<option value="${data.faculty.id}" selected>${data.faculty.name}</option>` : ''}
+                        </select>
+                    </div>
+                    ${data.new_values && data.new_values.faculty ? `
+                        <div class="alert alert-info mt-2">
+                            <small><i class="fas fa-info-circle"></i> Facultad no encontrada: ${data.new_values.faculty}</small>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Tipo de Tesis:</label>
+                    <div class="input-group">
+                        <select class="form-select" id="extractedWorkType">
+                            <option value="">Seleccione un tipo</option>
+                            ${data.work_type ? `<option value="${data.work_type.id}" selected>${data.work_type.name}</option>` : ''}
+                        </select>
+                    </div>
+                    ${data.new_values && data.new_values.work_type ? `
+                        <div class="alert alert-info mt-2">
+                            <small><i class="fas fa-info-circle"></i> Tipo de tesis no encontrado: ${data.new_values.work_type}</small>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Autores:</label>
+                    <div class="input-group">
+                        <select class="form-select" id="extractedAuthors" multiple>
+                            ${data.authors ? data.authors.map(author => `<option value="${author.id}" selected>${author.full_name}</option>`).join('') : ''}
+                        </select>
+                    </div>
+                    ${data.new_values && data.new_values.authors && data.new_values.authors.length > 0 ? `
+                        <div class="alert alert-info mt-2">
+                            <small><i class="fas fa-info-circle"></i> Autores no encontrados: ${data.new_values.authors.join(', ')}</small>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Asesores:</label>
+                    <div class="input-group">
+                        <select class="form-select" id="extractedAdvisors" multiple>
+                            ${data.advisors ? data.advisors.map(advisor => `<option value="${advisor.id}" selected>${advisor.full_name}</option>`).join('') : ''}
+                        </select>
+                    </div>
+                    ${data.new_values && data.new_values.advisors && data.new_values.advisors.length > 0 ? `
+                        <div class="alert alert-info mt-2">
+                            <small><i class="fas fa-info-circle"></i> Asesores no encontrados: ${data.new_values.advisors.join(', ')}</small>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Resúmenes:</label>
+                    <div class="resumenes-container">
+                        ${data.abstracts ? data.abstracts.map((abstract, index) => `
+                            <div class="mb-2">
+                                <textarea class="form-control" rows="3" readonly>${abstract}</textarea>
+                            </div>
+                        `).join('') : ''}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" onclick="applyExtractedData()">Aplicar Datos</button>
+            </div>
+        `;
+
+        // Actualizar el contenido del modal
+        const modalElement = document.getElementById('extractedDataModal');
+        modalElement.querySelector('.modal-content').innerHTML = modalContent;
+
+        // Inicializar el modal
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+    }
+    
+    function applyExtractedData() {
+        // Obtener los datos del modal
+        const title = document.getElementById('extractedTitle').value;
+        const year = document.getElementById('extractedYear').value;
+        const faculty = document.getElementById('extractedFaculty').value;
+        const workType = document.getElementById('extractedWorkType').value;
+        const authors = Array.from(document.getElementById('extractedAuthors').selectedOptions).map(option => option.value);
+        const advisors = Array.from(document.getElementById('extractedAdvisors').selectedOptions).map(option => option.value);
+
+        // Actualizar los campos del formulario
+        $('#id_titulo').val(title);
+        $('#id_anio_emision').val(year);
+        if (faculty) $('#id_facultad').val(faculty).trigger('change');
+        if (workType) $('#id_tipo').val(workType).trigger('change');
+        if (authors.length > 0) $('#id_autores').val(authors).trigger('change');
+        if (advisors.length > 0) $('#id_asesores').val(advisors).trigger('change');
+
+        // Cerrar el modal
+        bootstrap.Modal.getInstance(document.getElementById('extractedDataModal')).hide();
+
+        // Mostrar mensaje de éxito
+        Swal.fire({
+            icon: 'success',
+            title: 'Datos aplicados correctamente',
+            timer: 2000,
+            showConfirmButton: false
+        });
+    }
+
+    function setupExtractDataButton() {
+        $('#btn-extract-data').on('click', function() {
+            Swal.fire({
+                title: 'Extraer Datos de PDFs',
+                html: `
+                    <div class="mb-4">
+                        <label class="form-label text-start d-block">Documento de Tesis (PDF)</label>
+                        <input type="file" id="swal-tesis-pdf" class="form-control" accept=".pdf">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-start d-block">Formulario de Autorización (PDF)</label>
+                        <input type="file" id="swal-autorizacion-pdf" class="form-control" accept=".pdf">
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Extraer Datos',
+                cancelButtonText: 'Cancelar',
+                focusConfirm: false,
+                preConfirm: () => {
+                    const tesisFile = $('#swal-tesis-pdf')[0].files[0];
+                    const autorizacionFile = $('#swal-autorizacion-pdf')[0].files[0];
+                    
+                    if (!tesisFile && !autorizacionFile) {
+                        Swal.showValidationMessage('Por favor, seleccione al menos un archivo PDF');
+                        return false;
+                    }
+                    
+                    return { tesisFile, autorizacionFile };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Mostrar indicador de carga
+                    Swal.fire({
+                        title: 'Procesando...',
+                        html: 'Extrayendo datos de los PDFs',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // Procesar archivos en secuencia
+                    const processFiles = async () => {
+                        try {
+                            let tesisData = null;
+                            let autorizacionData = null;
+                            
+                            // Procesar tesis si existe
+                            if (result.value.tesisFile) {
+                                const response = await processFile(result.value.tesisFile, 'thesis');
+                                console.log('Respuesta de tesis:', response);
+                                
+                                if (response && response.status === 'success' && response.data) {
+                                    tesisData = response.data;
+                                    console.log('Datos de tesis a mostrar:', tesisData);
+                                    // Mostrar modal con datos extraídos
+                                    showExtractedDataModal(tesisData, 'thesis');
+                                    
+                                    // Actualizar el campo de archivo de tesis
+                                    const tesisInput = $('#id_tesis_pdf')[0];
+                                    const dataTransfer = new DataTransfer();
+                                    dataTransfer.items.add(result.value.tesisFile);
+                                    tesisInput.files = dataTransfer.files;
+                                    updateFilePreview('tesis_pdf', result.value.tesisFile);
+                                } else {
+                                    console.error('Error en la respuesta de tesis:', response);
+                                    throw new Error('Error al procesar el archivo de tesis: ' + (response.error || 'Respuesta inválida del servidor'));
+                                }
+                            }
+                            
+                            // Procesar autorización si existe
+                            if (result.value.autorizacionFile) {
+                                const response = await processFile(result.value.autorizacionFile, 'authorization');
+                                console.log('Respuesta de autorización:', response);
+                                
+                                if (response && response.status === 'success' && response.data) {
+                                    autorizacionData = response.data;
+                                    console.log('Datos de autorización a mostrar:', autorizacionData);
+                                    // Mostrar modal con datos extraídos
+                                    showExtractedDataModal(autorizacionData, 'authorization');
+                                    
+                                    // Actualizar el campo de archivo de autorización
+                                    const autorizacionInput = $('#id_formulario_autorizacion_pdf')[0];
+                                    const dataTransfer = new DataTransfer();
+                                    dataTransfer.items.add(result.value.autorizacionFile);
+                                    autorizacionInput.files = dataTransfer.files;
+                                    updateFilePreview('formulario_autorizacion_pdf', result.value.autorizacionFile);
+                                } else {
+                                    console.error('Error en la respuesta de autorización:', response);
+                                    throw new Error('Error al procesar el archivo de autorización: ' + (response.error || 'Respuesta inválida del servidor'));
+                                }
+                            }
+                            
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Éxito',
+                                text: 'Proceso completado',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                            
+                        } catch (error) {
+                            console.error('Error en processFiles:', error);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: error.message || 'Error al extraer datos'
+                            });
+                        }
+                    };
+                    
+                    processFiles();
+                }
+            });
+        });
+    }
+
+    function updateFilePreview(fieldId, file) {
+        const previewDiv = $(`#${fieldId}_preview`);
+        const fileNameSpan = previewDiv.find('.file-name');
+        const viewBtn = previewDiv.find('.view-btn');
+        
+        fileNameSpan.text(file.name);
+        previewDiv.addClass('has-file');
+        
+        const objectURL = URL.createObjectURL(file);
+        viewBtn.attr('href', objectURL);
+    }
+
+    function updateFormFields(data, documentType) {
+        console.log('Actualizando campos con:', data, 'tipo:', documentType);
+        
+        if (documentType === 'thesis') {
+            // Actualizar campos de tesis
+            if (data.title) {
+                $('#id_titulo').val(data.title);
+            }
+            if (data.year) {
+                $('#id_anio_emision').val(data.year);
+            }
+            if (data.faculty && data.faculty.id) {
+                $('#id_facultad').val(data.faculty.id).trigger('change');
+            }
+            if (data.work_type && data.work_type.id) {
+                $('#id_tipo').val(data.work_type.id).trigger('change');
+            }
+            
+            // Actualizar autores
+            if (data.authors && data.authors.length > 0) {
+                const autorIds = data.authors.map(autor => autor.id);
+                $('#id_autores').val(autorIds).trigger('change');
+            }
+            
+            // Actualizar asesores
+            if (data.advisors && data.advisors.length > 0) {
+                const asesorIds = data.advisors.map(asesor => asesor.id);
+                $('#id_asesores').val(asesorIds).trigger('change');
+            }
+            
+            // Actualizar resúmenes
+            if (data.abstracts && data.abstracts.length > 0) {
+                // Primero, eliminar todos los resúmenes existentes excepto el primero
+                $('.resumen-form:not(:first)').each(function() {
+                    $(this).find('.delete-resumen').click();
+                });
+                
+                // Actualizar el primer resumen
+                $('#id_resumen_set-0-contenido').val(data.abstracts[0]);
+                $('#id_resumen_set-0-idioma').val('RESUMEN').trigger('change');
+                
+                // Agregar los resúmenes adicionales
+                for (let i = 1; i < data.abstracts.length; i++) {
+                    $('#add-resumen').click();
+                    const lastIndex = $('.resumen-form').length - 1;
+                    $(`#id_resumen_set-${lastIndex}-contenido`).val(data.abstracts[i]);
+                    $(`#id_resumen_set-${lastIndex}-idioma`).val('RESUMEN').trigger('change');
+                }
+                
+                // Actualizar el contador de formularios
+                $('#id_resumen_set-TOTAL_FORMS').val(data.abstracts.length);
+            }
+        } else if (documentType === 'authorization') {
+            // Actualizar campos de autorización
+            if (data.authors && data.authors.length > 0) {
+                const autorIds = data.authors.map(autor => autor.id);
+                $('#id_autores').val(autorIds).trigger('change');
+            }
+            
+            if (data.advisors && data.advisors.length > 0) {
+                const asesorIds = data.advisors.map(asesor => asesor.id);
+                $('#id_asesores').val(asesorIds).trigger('change');
+            }
+            
+            if (data.jury && data.jury.length > 0) {
+                const juradoIds = data.jury.map(jurado => jurado.id);
+                $('#id_jurados').val(juradoIds).trigger('change');
+            }
+            
+            // Si hay datos de conformidad, actualizar título y año
+            if (data.conformity) {
+                if (data.conformity.title) {
+                    $('#id_titulo').val(data.conformity.title);
+                }
+                if (data.conformity.year) {
+                    $('#id_anio_emision').val(data.conformity.year);
+                }
+            }
+        }
+    }
 </script>
-{% endblock %}
+{% endblock extra_js %}
