@@ -1254,7 +1254,7 @@
         const authors = Array.from(document.getElementById('extractedAuthors')?.selectedOptions || []).map(option => option.value);
         const advisors = Array.from(document.getElementById('extractedAdvisors')?.selectedOptions || []).map(option => option.value);
         const jury = Array.from(document.getElementById('extractedJury')?.selectedOptions || []).map(option => option.value);
-        const abstracts = Array.from(document.querySelectorAll('.modal-body textarea')).map(textarea => textarea.value);
+        const abstracts = Array.from(document.querySelectorAll('.modal-body textarea')).map(textarea => textarea.value).filter(text => text.trim());
 
         // Actualizar los campos del formulario
         if (title) $('#id_titulo').val(title);
@@ -1267,26 +1267,24 @@
 
         // Actualizar resúmenes solo si hay abstracts
         if (abstracts && abstracts.length > 0) {
-            // Primero, eliminar todos los resúmenes adicionales (excepto el primero)
-            $('.resumen-form:not(:first)').each(function() {
+            // Primero, eliminar todos los resúmenes existentes
+            $('.resumen-form').each(function() {
                 $(this).find('.delete-resumen').click();
             });
             
-            // Limpiar el contenido del primer resumen
-            $('#id_resumenes-0-contenido').val('');
-            
-            // Esperar un momento para asegurar que los resúmenes se hayan eliminado
+            // Esperar a que se eliminen los resúmenes
             setTimeout(() => {
-                // Establecer el contenido del primer resumen
+                // Agregar el primer resumen
                 $('#id_resumenes-0-contenido').val(abstracts[0]);
+                $('#id_resumenes-0-idioma').val('RESUMEN').trigger('change');
                 
                 // Agregar los resúmenes adicionales
                 for (let i = 1; i < abstracts.length; i++) {
                     $('#add-resumen').click();
-                    const currentIndex = i;
-                    // Esperar a que el formulario se haya agregado
                     setTimeout(() => {
-                        $(`#id_resumenes-${currentIndex}-contenido`).val(abstracts[currentIndex]);
+                        const currentIndex = $('.resumen-form').length - 1;
+                        $(`#id_resumenes-${currentIndex}-contenido`).val(abstracts[i]);
+                        $(`#id_resumenes-${currentIndex}-idioma`).val('RESUMEN').trigger('change');
                     }, 100);
                 }
                 
