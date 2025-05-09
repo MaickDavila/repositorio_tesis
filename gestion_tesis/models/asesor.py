@@ -8,7 +8,7 @@ class Asesor(models.Model):
 
     nombres = models.CharField(max_length=100)
     apellidos = models.CharField(max_length=100)
-    dni = models.CharField(max_length=8, unique=True)
+    dni = models.CharField(max_length=8, blank=True, null=True)
     correo_electronico = models.EmailField(
         verbose_name="Correo Electrónico", blank=True, null=True
     )

@@ -1,0 +1,7262 @@
+[
+  {
+    "nombres_y_apellidos": "Abbots, Richard",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Acosta Díaz, Arturo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Acuña Reyna, Oscar Ernesto",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-1582-8487",
+    "dni": "05378530"
+  },
+  {
+    "nombres_y_apellidos": "Aguilar Rojas, Eder",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alcántara Bocanegra, Fernando Adán",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alegre Palomino, Yuri Alfonso",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Aler Gardini, Jaime Nicolás",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alva Arévalo, Alenguer Gerónimo",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-4009-2328",
+    "dni": "06517179"
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Arbildo, Gilbert Roland",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-8593-9022",
+    "dni": "05226218"
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Cora, Haydee",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-4769-5124",
+    "dni": "05216035"
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Valera, Haydee",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alván Ruíz, Jorge Elías",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-8741-3179",
+    "dni": "06444170"
+  },
+  {
+    "nombres_y_apellidos": "Aramburú Guarda, Javier",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arana Veintemilla, Fritz",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Sánchez, Billy Jackson",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Sánchez, Julio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Vargas, Freddy Abel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Armas Montes, José Nicasio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arrué Flores, Jorge Luis",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-6914-9415",
+    "dni": "41578572"
+  },
+  {
+    "nombres_y_apellidos": "Atarama Lonzoy, Aldo Nervo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Álvarez Alonso, José",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ávila Fucos, Manuel Calixto",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-5390-966X",
+    "dni": "05327621"
+  },
+  {
+    "nombres_y_apellidos": "Ávila Zavaleta, Wilson Alejandro",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Babilonia Reátegui, Celia María",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-9084-161X",
+    "dni": "10423298"
+  },
+  {
+    "nombres_y_apellidos": "Balbuena Hernández, José Ricardo",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-8483-7048",
+    "dni": "41578090"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Arévalo, Rosario del Pilar",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bardales Manrique, Jorge Enrique",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Benites Sánchez de Pereyra, Patricia de Jesús",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Braga Vela, Janeth",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Brown Acuy, Lilia Miriana",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Burga Alvarado, Ronald",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-1947-3206",
+    "dni": "01035999"
+  },
+  {
+    "nombres_y_apellidos": "Cabrera Paredes, Roger Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cabudivo Moena, Abrahan",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cachique Pinche, Mirle",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cafferata Farfán, Alfredo J.",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Calderon Vásquez, Libny de Fatima",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Calloapaza Valladares, Carlos Enrique",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-2996-938X",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Camacho Flores, Beder",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Campos Baca, Luis Exequiel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Carey Angeles, Cristiam Armando",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casanova Rojas de Casapía, Wilma Selva",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casapía Morales, Wilfredo Martín",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-5972-0948",
+    "dni": "05398249"
+  },
+  {
+    "nombres_y_apellidos": "Castillo Canani, Víctor Arturo Jesús",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castillo Córtes, Oscar Ricardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castro Gómez, Juan Carlos",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cárdenas Vda. de Reátegui, Reyna Gladys",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chávez Vásquez, Rafael",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-6517-1826",
+    "dni": "05273584"
+  },
+  {
+    "nombres_y_apellidos": "Chirinos Maruri, María Esther",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chong Vela, Rilke",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0962-2888",
+    "dni": "40975548"
+  },
+  {
+    "nombres_y_apellidos": "Choque Calisaya, Dorian Elder",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chu Koo, Fred William",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chucos Calixto, Walter Luis",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-8399-0545",
+    "dni": "05359833"
+  },
+  {
+    "nombres_y_apellidos": "Chuecas Velásquez, Eduardo Tomás",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chuquipiondo Carranza, Carmen Melida",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cobos Ruíz, Marianela",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Collazos Saldaña, Herman Bernardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guzmán Cornejo, Edgar",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-4978-0111",
+    "dni": "05348118"
+  },
+  {
+    "nombres_y_apellidos": "Cubas Guerra, Rossana",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "D'Azevedo García, Gilberto Raymundo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "D'Azevedo Reátegui, Carlos Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Munarriz, Ernesto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Panduro, Susy Karina",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-5235-532X",
+    "dni": "40200098"
+  },
+  {
+    "nombres_y_apellidos": "De la Cruz Flores, Mario Javier",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "De La Puente Gonzáles, Ynes Amanda",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-7814-6080",
+    "dni": "05230383"
+  },
+  {
+    "nombres_y_apellidos": "De los Ríos Sosa, Herminia Rosa",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Chávez, Javier",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Chávez, Rosario ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Ríos, Barry",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delgado Vásquez, César",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delicado Useros, Victoria",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Diaz Heredia, Jose Noviano",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Burga, Juan Lucas",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz De Córdova, Carmen",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Heredia, José Noviano",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Jarama, Felicia",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Rengifo, Juan Arturo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz, Mónica",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Duponchelle, Fabrice",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Espinoza Campos, Freddy Orlando",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-8433-4419",
+    "dni": "05237035"
+  },
+  {
+    "nombres_y_apellidos": "Espíritu Pezantes, Jorge Miguel",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-9967-6750",
+    "dni": "05292454"
+  },
+  {
+    "nombres_y_apellidos": "Fernández Campos, Ostin Clider",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Flores, Luis Antonio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Mendoza, Carmen",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Nunta, Saul",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-4267-0462",
+    "dni": "09671010"
+  },
+  {
+    "nombres_y_apellidos": "Flores Rojas, Norberto Alonso",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Ruíz, Alan",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Torres, Elba",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Freitas Caycho, Rosa Mercedes",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Garay Mercado, Martín Pedro",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Cortegano, Carlos Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García de Sotero, Dora Enith",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Díaz, José Edgar",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-5936-1378",
+    "dni": "41208549"
+  },
+  {
+    "nombres_y_apellidos": "García Gonzales, Luis Angel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Ruiz, Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Sandoval, Víctor Manuel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Torres de Sotero, Dora Enith",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gatelli Tuesta, Ronel Enrique",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Goicochea Espino, Julio Oswaldo",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-4689-8285",
+    "dni": "17859329"
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Aspajo, Germán",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gratelli Tuesta, Ronel Enrique",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gratelly Silva, Pedro Antonio",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-1708-7101",
+    "dni": "05220057"
+  },
+  {
+    "nombres_y_apellidos": "Grández Ruíz, Maritza",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guabloche Villaverde, Johnny",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guerra Sangama, Wilson",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guerra Vásquez, Marina",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guevara Torres, Fernando",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0466-7315",
+    "dni": "05204041"
+  },
+  {
+    "nombres_y_apellidos": "Gutiérrez Chávez, Juana Emperatriz",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guzmán Sánchez, Alberto Niño",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Hernández Grández, Anunciación",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-4318-8771",
+    "dni": "05222975"
+  },
+  {
+    "nombres_y_apellidos": "Huertas Bazalar, Wilfredo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ibarra Schambaher, José",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Iberico Vega, Erika Evanice",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Iglesias Sánchez, Marcos",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Imán Correa, Sixto Alfredo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ique Guerrero, Carlos Adolfo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Irigoin Sánchez, Luis Benjamín",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ismiño Orbe, Rosa Angélica",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "Jimenez Herrera, Juan Carlos",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Laulate Acho, Juan Teobaldo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lázaro Rubio, Elena",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Leiton Espinoza, Zolia Esperanza",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Li Loo Kung, Carlos Antonio",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-8246-5172",
+    "dni": "05414897"
+  },
+  {
+    "nombres_y_apellidos": "Llanos Cuentas, Elmer Alejandro",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Macedo, María Josefa",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Rojas, Mario André",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-9812-6696",
+    "dni": "40526097"
+  },
+  {
+    "nombres_y_apellidos": "Macedo Bardales, Luis Arturo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Macedo Ramírez, Arturo Tomás",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Magallanes Castilla, Jesús Jacinto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Malca Salas, Gustavo Adolfo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Manrique de Lara Estrada, Carlos",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Manrique Del Águila, Julio Abel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Marapara Del Águila, Jorge Luis",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Martínez Oliva, Luis Humberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Matute Panaifo, Eva Lucía",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-6100-2267",
+    "dni": "05269953"
+  },
+  {
+    "nombres_y_apellidos": "Mejía Mejía, Elias",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Meléndez Aspajo, Jaime Eduardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Menacho Rojas, Héctor Anibal",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mendoza Torres, Carlos Roberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mera Ramírez, Jorge Luis",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Meza Sánchez, Graciela Rocío",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Montreuil Frías, Víctor Hugo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mori del Águila, Teresa de Jesús",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Moura García, Ana María Joaquina",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mónica Díaz, María",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Murrieta Morey, Germán Augusto",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-6244-2654",
+    "dni": "42855767"
+  },
+  {
+    "nombres_y_apellidos": "Napoleón Martel, José",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Narrea Cango, Monica",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Navarro Torres, Darvin",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Navas Torres, Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Nonato Ramírez, Luis Domingo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Noronha García, Cinthya Yvet",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Novoa Góngora, Juana",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Nuñez Horna, Manuel Ignacio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Núñez Rodríguez, Jesús",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ocampo Yahuarcani, Isaac Ocampo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ochoa Vigo, Kattia",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Onofre Chávez, Orlando",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Oré Balbín, Isabel C.",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pacheco De La Cruz, José Luis",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro Celis, Roner",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro del Castillo, Alan Raúl",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro Tejada, Ronald Manuel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pasquel Flores, Beny",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0144-6605",
+    "dni": "05393302"
+  },
+  {
+    "nombres_y_apellidos": "Pastor Rojas, Rosalinda",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Perea Guerra, Nino Percy",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Perea Mori, Dante",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Perea Mori, Jorge Dante",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Perea Torres, Delia",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-1797-0412",
+    "dni": "05265402"
+  },
+  {
+    "nombres_y_apellidos": "Pezo Díaz, Roberto",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-3254-1963",
+    "dni": "05222246"
+  },
+  {
+    "nombres_y_apellidos": "Pezo Lozano, Etersit",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pérez Peña, Pedro Eleodoro",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pérez Santillán, Jorge",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-0934-7524",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Flores, Olga Mireya",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Manzur, Freddy Martín",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Panduro, Mario Herman",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pizango Paima, Emer Gloria",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pizango Paima, Rusel Américo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Quintana Vásquez, Saron",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Quintanilla Huamán, Rommel Erwin",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramal Asayag, Cesar Johnny",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Chung, José Francisco",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-9952-1169",
+    "dni": "05286297"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Enrique, Jesús Hermes",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Hidalgo, Carlos Eduardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramos González, Sergio Horacio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramos Rotalde, Bruno Larry Ernesto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramos Santillán, Baldomero",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Raygada Paredes, Stevs",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-7531-7510",
+    "dni": "70044659"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Del Castillo, Elva Lorena",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui García, Lita Raquel",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Noriega, Edgar",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-3583-6671",
+    "dni": "05365930"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Paredes, Víctor Raúl",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-3189-4759",
+    "dni": "05310736"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Pezo, Alejandro",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-3901-7240",
+    "dni": "06182363"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Quispe, Victoria",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Tananta, Jorge Eduardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Panduro, Ana María",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reyes Muñoz, Margarita Genoveva",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reyna Del Águila, Elsa",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-67970808",
+    "dni": "05271549"
+  },
+  {
+    "nombres_y_apellidos": "Rios Babilonia, Walter Jaime",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rios Isern, Enrique",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0009-0005-6277-6941",
+    "dni": "05203043"
+  },
+  {
+    "nombres_y_apellidos": "Rivera Cardozo, Pedro Lito",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0719-0583",
+    "dni": "41714324"
+  },
+  {
+    "nombres_y_apellidos": "Rivera Vargas, Nodi",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Del Águila, Perlita",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Pezo, Jorge Alberto",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ramírez, Jaime Eduardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ramírez, Roger Ricardo",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Reátegui, Reyles",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ríos, Jorge Manasés",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Zumaeta, Richer",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Benavides, Sergio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Gómez, Jorge Luis",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-9511-2501",
+    "dni": "05229768"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Icomena, Lloid Alex",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-6101-6266",
+    "dni": "05363722"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Mera, Nilda Manuela",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Ferreyra, Percy",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Ferreyra, Percy Antonio",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas García, Matilde",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Torres, Cinthya Irene",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Tuanama, Rildo",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0661-2780",
+    "dni": "05416062"
+  },
+  {
+    "nombres_y_apellidos": "Rojas Zamora, Rommel Roberto ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-3154-8549",
+    "dni": "45746340"
+  },
+  {
+    "nombres_y_apellidos": "Rucoba Del Castillo, Luis Ronald ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Arévalo, Tony Richard ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Lastenia ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Wilfredo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Paredes, Roger ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Rojas, José Edmundo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Vásquez, Hugo Henry ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0603-5354",
+    "dni": "05282733"
+  },
+  {
+    "nombres_y_apellidos": "Saavedra Viteri, Elmer Samuel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salas Barrera, Fernando Javier ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salazar Vega, Angel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salazar Vega, Ángel Alejandro ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Saldaña Ramírez, María Elisa ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Saldarriaga Pecherre, Miguel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sanchez Vela, Carol Margareth",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sáenz Díaz, Hendrickson Marcelino ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Arenas, José ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Rubio, Pedro Vinculación ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Vela, Carol Margareth ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Scipion Salazar, Víctor Daniel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Seminario Vilca, Juan Raúl ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sevillano Bartra, Zulema ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-2691-9678",
+    "dni": "05253683"
+  },
+  {
+    "nombres_y_apellidos": "Silva Acosta, Zoraida Rosario ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva De Souza, Amanda Karen ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Delgado, Hermann Federico ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-3875-5711",
+    "dni": "05360639"
+  },
+  {
+    "nombres_y_apellidos": "Sologuren Anchante, Rafael Fernando ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soplín Rios, Jaime Alberto ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soplín Ríos, Judith Alejandrina ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soplín Ríos, Julio Abel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sosa Amay, Frida Enriqueta ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sotero Solís, Víctor Erasmo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Suárez Rumiche, Jorge Antonio ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-6823-8734",
+    "dni": "05393774"
+  },
+  {
+    "nombres_y_apellidos": "Tafur Boullosa, Martín ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Célis, Fernando ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-1800-5366",
+    "dni": "05374789"
+  },
+  {
+    "nombres_y_apellidos": "Tello Collantes, Helen Gabi ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Espinoza, Rodil ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-9413-6037",
+    "dni": "06444169"
+  },
+  {
+    "nombres_y_apellidos": "Tello Fernández, Hernan ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Fernández, Ronald ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Torres García, Luis Enrique ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-5600-396X",
+    "dni": "05215713"
+  },
+  {
+    "nombres_y_apellidos": "Torres Silva, Rossana ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tresierra Ayala, Álvaro Benjamín ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Cárdenas, Abelardo Lener ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Chuquipiondo, Carlos Leandro ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Uribe Salinas, Jorge Luis ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Valdez Hirene, Marco Antonio ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Valencia Coral, Nelida ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Arana, Gabriel Emilio ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Fasabi, Jorge Aquiles ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-2394-9713",
+    "dni": "05216991"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Bravo, Segundo Roberto ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Chumbe, Jessy Patricia ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-4949-9159",
+    "dni": "05391577"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez De Bardales, Gloria Sadith ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Matute, Armando ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Mesía, Martha Isabel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Ramírez de Bardales, Gloria Sadith ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Vásquez, Alba Luz ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Vásquez, Javier ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Villalobos, Julia Victoria ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Meléndez, César ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Orihuela, Leonardo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Paredes, Rafael Segundo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Valles, Juana ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Velásquez Panduro, Milka ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Verdi Olivares, Absalón Lorgio ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Verme Insúa, Juan Manuel ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vértiz Alarcón, Lindomira ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vidaurre Urrelo, Jairo Rafael ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vilca Barbarán, Rafael ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vilchez Ramírez, Ruth ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Malqui, Manuel Alejandro ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0002-6666-7794",
+    "dni": "40122337"
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Vigo, Edwin ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-8949-4163",
+    "dni": "05373879"
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Vigo, Judith ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villanueva Benites, Maritza Evangelina ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villarreal Balbin, Vladymir ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vinetz, Joseph ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vizcarra Bentos, Tony ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vílchez Ramírez, Ruth ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zambrano Peña, Luis Nilo ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0003-0021-9806",
+    "dni": "05221907"
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zárate Aedo, Juan Enrique ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zevallos Egoavil, Hugo Luis ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zevallos Villegas, Karine ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-5285-4970",
+    "dni": "05390517"
+  },
+  {
+    "nombres_y_apellidos": "Zumaeta Torres, José ",
+    "id_facultad": "1",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zumaeta Vásquez, Carlos Hernán ",
+    "id_facultad": "1",
+    "orcid": "https://orcid.org/0000-0001-9719-5905",
+    "dni": "05286865"
+  },
+  {
+    "nombres_y_apellidos": "Acosta Díaz, Arturo ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-6843-2617",
+    "dni": "05200235"
+  },
+  {
+    "nombres_y_apellidos": "Adrianzen Julca, Pedro Marcelino ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-7063-0436",
+    "dni": "17931826"
+  },
+  {
+    "nombres_y_apellidos": "Ahuite Marina, David ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-7025-6138",
+    "dni": "43133934"
+  },
+  {
+    "nombres_y_apellidos": "Alava Arévalo, Freddy Franco ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alcántara Bocanegra, Fernando Adán ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alvan Aguilar de Chu, Miriam Adriana ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Garazatúa, Wilfredo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alván Aguilar, Miriam Adriana ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Andrew Pitman, Nigel Charles ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Angulo Quintanilla, Jorge ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": "05209191"
+  },
+  {
+    "nombres_y_apellidos": "Aquino Yarihuaman, Rolando Marino ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arana Flores, Norma ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arango Mora, Carlos Max ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arbildo Ortiz, Humberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Díaz, Jules Julien ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arista Flores, Katty Madeleine ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Astete Vega, Helvio ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Babilonia Medina, Jorge Guillermo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Baker, Timothy R. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Balslev, Henrik ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Barboza Chichipe, José Luis",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bardales García De Vela, Julia ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-2267-5805",
+    "dni": "05207963"
+  },
+  {
+    "nombres_y_apellidos": "Bazán Albitez, Roger ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bendayán Acosta, María Elena ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1822-8842",
+    "dni": "05223482"
+  },
+  {
+    "nombres_y_apellidos": "Bendayán Acosta, Nora ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bodmer, Richard ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Burga Cabrera, Adriana Del Pilar ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-7297-3747",
+    "dni": "05226007"
+  },
+  {
+    "nombres_y_apellidos": "Cachique Pinche, Mirle ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1561-908X",
+    "dni": "05229957"
+  },
+  {
+    "nombres_y_apellidos": "Campos Baca, Luis Exequiel ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-0460-5501",
+    "dni": "05402721"
+  },
+  {
+    "nombres_y_apellidos": "Cardama Vásquez, Italo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Carrasco Escobar, Gabriel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casado Del Castillo, Prisyla Cívil ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castelblanco Martínez, Delma Nataly ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castro Gómez, Juan Carlos ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-0794-3178",
+    "dni": "05363583"
+  },
+  {
+    "nombres_y_apellidos": "Cárdenas Callirgos, Jorge Manuel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chávez Veintemilla, Carlos Alberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chian Chacón, Judith ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chota Macuyama, Werner ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-0373-8161 ",
+    "dni": "41611005"
+  },
+  {
+    "nombres_y_apellidos": "Chu Koo, Fred William ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chuquipiondo Guardia, Carlos Tobias ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cobos Ruíz, Marianela ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Concha La Torre, Ernesto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cubas Guerra, Rossana ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-3745-4861",
+    "dni": "05260037"
+  },
+  {
+    "nombres_y_apellidos": "Cueva Piña, Enrique ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cusanani Yapuchura, Manuel M. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Flores, Carlos Roberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Chávez, Javier ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1277-5431",
+    "dni": "05319828"
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Panduro, Erick Alberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Acosta, Artuto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Alván, Juan ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Bardales, Blanca María ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-0927-5134",
+    "dni": "05200614"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Jarama, Felicia ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Panduro, Walker ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Donayre Ramírez, Marjorie Raquel ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-2620-4725",
+    "dni": "05341624"
+  },
+  {
+    "nombres_y_apellidos": "Duque Escobar, Santiago ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dylan, Maddox ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Encarnación Cajañahupa, Filomeno ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Escobedo Grández, Annie Julissa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Espinoza Campos, Freddy Orlando",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-8433-4419",
+    "dni": "05237035"
+  },
+  {
+    "nombres_y_apellidos": "Falcon Herbozo, César ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Fernandez, Ricardo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Fernández Méndez, Christian Jesús ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Fernández Rengifo, Werther Fernando ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ferreyra Vela, Freddy ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Ancajima, Manuel Jesús ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Arévalo, Manuel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Nunta, Saul ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-4267-0462",
+    "dni": "09671010"
+  },
+  {
+    "nombres_y_apellidos": "Fonseca García, Carlos Hernán ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Franco Romayna, Paul Adrián ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-5824-7300",
+    "dni": "45334143"
+  },
+  {
+    "nombres_y_apellidos": "Freitas Alvarado, Luis Ernesto ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-3357-3476",
+    "dni": "05399559"
+  },
+  {
+    "nombres_y_apellidos": "Gagliardi Urrutia, Luis Alberto Giussepe ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-6559-3615",
+    "dni": "05417728"
+  },
+  {
+    "nombres_y_apellidos": "García Dávila, Carmen Rosa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Dávila, Mildred Magdalena ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-3954-469X",
+    "dni": "05219297"
+  },
+  {
+    "nombres_y_apellidos": "García Mendoza, Gabriel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Panduro, Laura Rosa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Ruiz, Alberto ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-3827-0036",
+    "dni": "05229592"
+  },
+  {
+    "nombres_y_apellidos": "García Ruiz, Luis ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-2691-8138",
+    "dni": "05337175"
+  },
+  {
+    "nombres_y_apellidos": "García Vásquez, Aurea ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Villacorta, Roosevelt ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Graham, Devon L. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Grández Ríos, César Augusto ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-4659-5092",
+    "dni": "05295541"
+  },
+  {
+    "nombres_y_apellidos": "Grández Rios, Julio Miguel",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-9152-1167",
+    "dni": "43730360"
+  },
+  {
+    "nombres_y_apellidos": "Guevara Vásquez, Rosa Aleida ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Hamada, Neusa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Heredia Quezada, Gregorio ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Herrera Varela, Manuela ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Heymann, Eckhard W. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Huaranca Acostupa, Richard Javier ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1640-7679",
+    "dni": "05352981"
+  },
+  {
+    "nombres_y_apellidos": "Iberico Aguilar, Jorge Luis ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Inder Mazeroll, Anthony ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-5468-3252",
+    "dni": "565666297"
+  },
+  {
+    "nombres_y_apellidos": "Ismiño Orbe, Rosa Angélica ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Jarama Soto, Benjamín ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Jhonston Vela, Erik Jair ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lenhart, Audrey ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Leonardo Cabrejos, Diego Antonio ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-4264-3074 ",
+    "dni": "47040981"
+  },
+  {
+    "nombres_y_apellidos": "López Vásquez, Jorge ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lúcia Sartorato, Edi ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Maco Luján, Martha Milagros ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Maddox Joseph, Dylan ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mandujano Collantes, Jhon Raul ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Marapara del Águila, Jorge Luis ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-8798-7108",
+    "dni": "05206881"
+  },
+  {
+    "nombres_y_apellidos": "Marzal Reynolds, Alfonso ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mathews Delgado, Patrick ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mármol Burgos, Andrés ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Medina del Carpio, Nelson Delmar ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mejía Carhuanca, Kember Mateo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mendoza Yengle, Pierina Jocelyn ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Montreuil Frías, Víctor Hugo ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-8594-8647",
+    "dni": "05236147"
+  },
+  {
+    "nombres_y_apellidos": "Mora del Águila, Félix Maximiliano ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-3322-1590",
+    "dni": "05352117"
+  },
+  {
+    "nombres_y_apellidos": "Mora del Águila, Hugo Adín ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Moreno Leirana, Marta",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mori del Águila, Teresa de Jesús ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-8406-6706",
+    "dni": "05261840"
+  },
+  {
+    "nombres_y_apellidos": "Mori Pinedo, Luis Alfredo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Morrison, Amy C. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Moya Ibáñez, Luis Alberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Murrieta Morey, Germán Augusto ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-6244-2654",
+    "dni": "42855767"
+  },
+  {
+    "nombres_y_apellidos": "Navarro Torres, Darvin ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Nolasco Cárdenas, Oscar Patricio ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Núñez Rodríguez, Jesús ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ortiz, Rosa del Carmen ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ortíz Ferreto, Ricardo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro Noronha, Edgar ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pekka Salo, Matti ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Peña Hidalgo, Marx ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-0395-4734",
+    "dni": "05382495"
+  },
+  {
+    "nombres_y_apellidos": "Pezo Díaz, Roberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pezo Lozano, Etersit ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-6298-1930",
+    "dni": "05401551"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Peña, Pedro Eleodoro ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Piland Chicchón, Natalia Casandra ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Cancino, Viviana Vanessa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Freyre, Sergio Fernando ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Panduro, Mario Hernan ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pizango Paima, Emer Gloria ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Puertas Meléndez, Pablo Eloy ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Abanto, Javier ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": "05245889"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Arrarte, Pedro ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Hernández, Juan José ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Saavedra, Roberson ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1938-2972",
+    "dni": "41490250"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Bardales, Carmen Teresa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui de Kahn, Carmen Teresa ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-5636-2359 ",
+    "dni": "05256255"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Pinedo, Martha Estela ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-9147-3302",
+    "dni": "05281903"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Salgado, Elsa ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Renno, Jean-Francois ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reyes Bedriñana, Magno Rosendo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rios Isern, Enrique ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0009-0005-6277-6941",
+    "dni": "05203043"
+  },
+  {
+    "nombres_y_apellidos": "Rivera Gonzáles, Carlos Fernando ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos García, Jhony Angel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Isern, Enrique ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0009-0005-6277-6941",
+    "dni": "05203043"
+  },
+  {
+    "nombres_y_apellidos": "Ríos Isern, Felipe ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Chu, Luciano Alfredo",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Del Castillo, Ángel Martín ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Mashacuri, Hicler Napoleón ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0003-1149-6542 ",
+    "dni": "41079594"
+  },
+  {
+    "nombres_y_apellidos": "Rojas Zamora, Rommel Roberto ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Frías, Roger Angel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": "05252064"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Lastenia ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Wilfredo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Sánchez, Edith ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruokolainen, Kalle ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sandoval Chacón, Manuel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sandoval Meza, Willy Rafael ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sauvain, Michel Henri Auguste ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Babilonia, Juan Justo Edber ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Lozano, Wagner ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Perea, Nofre ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-8731-3883",
+    "dni": "06772234"
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Riveiro, Homero ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-6556-5294",
+    "dni": "05257960"
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Vela, Carol Margareth ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-7710-4615",
+    "dni": "05378922"
+  },
+  {
+    "nombres_y_apellidos": "Sebastián Masones, José Luis ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sicchar Valdez, Luis Alberto ",
+    "id_facultad": "3",
+    "orcid": "FALLECIDO",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Espejo, Javer ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Moreno, Claudia Jeannette ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sinti Hesse, Carmen ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tantaleán Vidaurre, Manuel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tarazona Ahuite, Kennedy Danilo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tirado Herrera, Emérita Rosabel ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-6459-5646",
+    "dni": "05268583"
+  },
+  {
+    "nombres_y_apellidos": "Tresierra Ayala, Álvaro Benjamín ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ushiñahua Álvarez, Meri del Pilar ",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0001-7226-6156",
+    "dni": "05261495"
+  },
+  {
+    "nombres_y_apellidos": "Valderrama Freyre, Heiter ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Arana, Gabriel Emilio ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vasquez Guizado, Stalin Juan ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Bardales, Joel ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Velásquez Varela, Luis Javier ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Verdi Olivares, Lorgio ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villa Lavy, Julio César ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vinetz, Joseph M. ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Yunis Aguinaga, Jefferson",
+    "id_facultad": "3",
+    "orcid": "https://orcid.org/0000-0002-1959-4350",
+    "dni": "43582709"
+  },
+  {
+    "nombres_y_apellidos": "Zavala Burgos, Álvaro Garitano ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zárate Gómez, Ricardo ",
+    "id_facultad": "3",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alva Arévalo, Alenguer Gerónimo",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0003-4009-2328",
+    "dni": "06517179"
+  },
+  {
+    "nombres_y_apellidos": "Arce Hidalgo, Julio",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-5806-7932",
+    "dni": "05286270"
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Torres, Carlos",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-0689-7619",
+    "dni": "05245748"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Grández, Kosseth Marianella",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-5717-8868",
+    "dni": "05412286"
+  },
+  {
+    "nombres_y_apellidos": "Cabanillas Amado, Billy Joel",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Carranza Gonzales, Jorge Luis",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Carrasco Montañez, Daniel Diomedes",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-2317-3911",
+    "dni": "05339922"
+  },
+  {
+    "nombres_y_apellidos": "Cornejo Orbe, Jorge Enrique",
+    "id_facultad": "11",
+    "orcid": "FALLECIDO",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cornelio Chujutalli, Miguel Angel",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0003-3359-7459",
+    "dni": "70092462"
+  },
+  {
+    "nombres_y_apellidos": "Dávila Guerrero, Ericka Jeannette",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delgado Céspedes, Alcides Armando",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Echevarría Ordoñez de Araujo, Maritza",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0001-6763-396X",
+    "dni": "05283077"
+  },
+  {
+    "nombres_y_apellidos": "Flores Bernuy, Hugo Emerson",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": "05201944"
+  },
+  {
+    "nombres_y_apellidos": "Flores Flores, Luis Antonio",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-1981-2012",
+    "dni": "45218431"
+  },
+  {
+    "nombres_y_apellidos": "García de Sotero, Dora Enith",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-9501-1372",
+    "dni": "05236520"
+  },
+  {
+    "nombres_y_apellidos": "García Panduro, Laura Rosa",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0001-5644-3925",
+    "dni": "05222912"
+  },
+  {
+    "nombres_y_apellidos": "García Pérez, Víctor",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-1408-6277",
+    "dni": "05277951"
+  },
+  {
+    "nombres_y_apellidos": "Gonzales Fonseca, Romel",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gómez Tuesta, Luis",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-3860-9714",
+    "dni": "05372072"
+  },
+  {
+    "nombres_y_apellidos": "Grández Ruíz, Maritza",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-1368-0565",
+    "dni": "06517177"
+  },
+  {
+    "nombres_y_apellidos": "Gutiérrez Guimaraes, Andrés Eliseo",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "León Vargas, Frank Romel",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0003-4874-743X",
+    "dni": "18123399"
+  },
+  {
+    "nombres_y_apellidos": "Malca Salas, Gustavo Adolfo",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-1272-7667",
+    "dni": "05284607"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Armas, Horacio",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": "05259590"
+  },
+  {
+    "nombres_y_apellidos": "Pastor Rojas, Rosalinda",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Álvarez, Karenth Elena",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0003-4786-7042",
+    "dni": "43712185"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Pinedo, Duma Luz",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-4253-4436",
+    "dni": "05380760"
+  },
+  {
+    "nombres_y_apellidos": "Ríos del Águila, Carlos Enrique",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ríos, Jorge Manasés",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Arévalo, Gabino",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Amasifén, Juan Manuel",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-1965-6128",
+    "dni": "06443230"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Lastenia",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-9385-5416",
+    "dni": "05274098"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Wilfredo",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-4241-0978",
+    "dni": "05394098"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Vásquez, Liliana",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salas Barrera, Fernando Javier",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-0177-3553",
+    "dni": "05415003"
+  },
+  {
+    "nombres_y_apellidos": "Sales Dávila, Francisco",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sáenz Sánchez, César Augusto",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soplin Ríos, José Antonio",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-0799-9115",
+    "dni": "05251141"
+  },
+  {
+    "nombres_y_apellidos": "Sotero Solís, Victor Erasmo",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Souza Nájar, Rosa Isabel",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-7359-3332",
+    "dni": "05231361"
+  },
+  {
+    "nombres_y_apellidos": "Suárez Rumiche, Jorge Antonio",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0001-6823-8734",
+    "dni": "05393774"
+  },
+  {
+    "nombres_y_apellidos": "Vargas Arana, Gabriel Emilio",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-0808-4283",
+    "dni": "05415351"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Gil, Oscar Alberto",
+    "id_facultad": "11",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Pinedo, Jorge Armando",
+    "id_facultad": "11",
+    "orcid": "https://orcid.org/0000-0002-8811-4832",
+    "dni": "05221769"
+  },
+  {
+    "nombres_y_apellidos": "Alegría Muñoz, Waldemar ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-9626-8236",
+    "dni": "05274168"
+  },
+  {
+    "nombres_y_apellidos": "Alván Ruíz, Jorge Elías ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-8741-3179",
+    "dni": "06444170"
+  },
+  {
+    "nombres_y_apellidos": "Angulo Ruíz, Pedro Angel ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-0182-2025",
+    "dni": "05218364"
+  },
+  {
+    "nombres_y_apellidos": "Arana Veintemilla, Fritz ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0009-0005-7128-9870",
+    "dni": "05246457"
+  },
+  {
+    "nombres_y_apellidos": "Arellano Valderrama, Jarlin ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-6203-7963",
+    "dni": "05247775"
+  },
+  {
+    "nombres_y_apellidos": "Álvarez Vásquez, Luis Fernando ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-5152-8417",
+    "dni": "05231545"
+  },
+  {
+    "nombres_y_apellidos": "Barbagelata Ramírez, Nélida ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-5683-2189",
+    "dni": "05325458"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Meléndez, Juan De La Cruz",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-5054-3175",
+    "dni": "05276692"
+  },
+  {
+    "nombres_y_apellidos": "Baselly Villanueva, Juan Rodrigo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Benites Sánchez, Abel Yafet ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-6002-8492",
+    "dni": "05400149"
+  },
+  {
+    "nombres_y_apellidos": "Burga Alvarado, Ronald ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-1947-3206",
+    "dni": "01035999"
+  },
+  {
+    "nombres_y_apellidos": "Cabudivo Escobar, Carlos Eduardo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cabudivo Moena, Abrahan ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-3012-1527",
+    "dni": "05205562"
+  },
+  {
+    "nombres_y_apellidos": "Cadillo Quiroz, Hinsby ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Campos Zumaeta, Luis Enrique",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castro Gómez, Juan Carlos ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Córdova Horna, Segundo ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-1743-7212",
+    "dni": "05340338"
+  },
+  {
+    "nombres_y_apellidos": "Dávila Cardozo, Nallarett Marina ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Pasquel, Jhon ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-2103-7390",
+    "dni": "45127723"
+  },
+  {
+    "nombres_y_apellidos": "Del Castillo Mozombite, Denilson Marcell ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-2260-1571",
+    "dni": "43595327"
+  },
+  {
+    "nombres_y_apellidos": "Escobar Díaz, José Antonio",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-5900-1831",
+    "dni": "05277789"
+  },
+  {
+    "nombres_y_apellidos": "Espíritu Pezantes, Jorge Miguel",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-9967-6750",
+    "dni": "05292454"
+  },
+  {
+    "nombres_y_apellidos": "García Dávila, Carmen Rosa ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gálvez Carrillo, Hugo Alejandro ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gronerth Escudero, Olguita",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-3209-8706",
+    "dni": "05233519"
+  },
+  {
+    "nombres_y_apellidos": "Ihuaraqui Tamani, Mario Edwar",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Macedo Bardales, Luis Arturo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Macedo Ramirez, Arturo Tomás ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Maury Laura, Ángel Eduardo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Meder Lozano, Bernardo Mario",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Noriega Montero, Víctor Raúl",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pacheco Gómez, Tedi",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-6059-6414",
+    "dni": "05229650"
+  },
+  {
+    "nombres_y_apellidos": "Padilla Castro, José Luis",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-0255-474X",
+    "dni": "05372409"
+  },
+  {
+    "nombres_y_apellidos": "Panduro Del Águila, Marlen Yara",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-4861-5082",
+    "dni": "05313097"
+  },
+  {
+    "nombres_y_apellidos": "Panduro Tejada, Ronald Manuel ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-6545-3375",
+    "dni": "05219684"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Panduro, Angel Martín ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Cruz, William ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-0354-4188",
+    "dni": "05348215"
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Jiménez, Julio ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-6784-0803",
+    "dni": "05248692"
+  },
+  {
+    "nombres_y_apellidos": "Puertas Meléndez, Pablo",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Quintana Vásquez, Saron",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-0330-8911",
+    "dni": "40237586"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Arévalo, Fredy Francisco ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-2441-9984",
+    "dni": "40212467"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Amasifuén, Ricardo ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-6152-3345",
+    "dni": "05230950"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Dávila, Victor Virgilio ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Zumaeta, Richer ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-0427-1831",
+    "dni": "05246948"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Gómez, Jorge Luis ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-9511-2501",
+    "dni": "05229768"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Gómez, Segundo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rojas Ruíz, Roberto ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-7328-0566",
+    "dni": "05285889"
+  },
+  {
+    "nombres_y_apellidos": "Rojas Tuanama, Rildo ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-0661-2780",
+    "dni": "05416062"
+  },
+  {
+    "nombres_y_apellidos": "Ronald Manuel, Panduro Tejada",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Tecco, Gilberto ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sobrevilla Vargas, Andrés ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Solignac Ruiz, Jorge ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soria Solano, Benjamín",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Espinoza, Rodil",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0001-9413-6037",
+    "dni": "06444169"
+  },
+  {
+    "nombres_y_apellidos": "Urquiza Muñoz, José David",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-0062-2278",
+    "dni": "44075559"
+  },
+  {
+    "nombres_y_apellidos": "Valderrama Freyre, Heiter ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-6177-2755",
+    "dni": "06444153"
+  },
+  {
+    "nombres_y_apellidos": "Vargas Piscoya, Julio Alfredo ",
+    "id_facultad": "6",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Bardales, Joel ",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-0584-7310",
+    "dni": "05321158"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Flores, Carlos Luis",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0002-3663-5687",
+    "dni": "05263065"
+  },
+  {
+    "nombres_y_apellidos": "Vegas Piscoya, Julio Alfredo",
+    "id_facultad": "6",
+    "orcid": "https://orcid.org/0000-0003-0562-4595",
+    "dni": "05235220"
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Arbildo, Gilbert Roland",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-8593-9022",
+    "dni": "05226218"
+  },
+  {
+    "nombres_y_apellidos": "Angulo Vela, Andrea",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-3802-7765",
+    "dni": "42341028"
+  },
+  {
+    "nombres_y_apellidos": "Arrué Flores, Jorge Luis",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-6914-9415",
+    "dni": "41578572"
+  },
+  {
+    "nombres_y_apellidos": "Ayala Namuche, Luz Magdalena",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9478-1925",
+    "dni": "17533227"
+  },
+  {
+    "nombres_y_apellidos": "Balbuena Hernández, José Ricardo ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-8483-7048",
+    "dni": "41578090"
+  },
+  {
+    "nombres_y_apellidos": "Burga Pérez, David Eduardo ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-7488-6225",
+    "dni": "05280467"
+  },
+  {
+    "nombres_y_apellidos": "Castillo Canani, Víctor Arturo Jesús ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-2311-8031",
+    "dni": "05372850"
+  },
+  {
+    "nombres_y_apellidos": "Cárdenas Gutierrez, Francisco Javier ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chong Ríos, Alexci Igor ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-3202-8337",
+    "dni": "05333333"
+  },
+  {
+    "nombres_y_apellidos": "Chong Vela, Rilke ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0962-2888",
+    "dni": "40975548"
+  },
+  {
+    "nombres_y_apellidos": "Chumbes Huillca, Pio",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-2386-1092",
+    "dni": "09290787"
+  },
+  {
+    "nombres_y_apellidos": "Dávila Mendoza, Carlos Arturo",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-7442-9932",
+    "dni": "05223782"
+  },
+  {
+    "nombres_y_apellidos": "Del Águila García, Luis Alberto ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Caballero, Mario Oblando ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gómez Barrera, Américo Navor ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0982-8843",
+    "dni": "40037943"
+  },
+  {
+    "nombres_y_apellidos": "Gratelli Tuesta, Ronel Enrique ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-1316-5547",
+    "dni": "05322225"
+  },
+  {
+    "nombres_y_apellidos": "Hernández Zúñiga, Félix Fernando ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-1615-0604",
+    "dni": "05286219"
+  },
+  {
+    "nombres_y_apellidos": "Herrera Young, Jose Carlos ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Hidalgo Mejía, Tatiana de Fátima ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-3319-7044",
+    "dni": "05372668"
+  },
+  {
+    "nombres_y_apellidos": "Iturrán Sandoval, Edgar David ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lage Del Castillo, Marisa Francisca ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Laulate Acho, Juan Teobaldo ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-5162-2470",
+    "dni": "05214915"
+  },
+  {
+    "nombres_y_apellidos": "Limachi Huallpa, Luis ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Linares Pezo, Víctor",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-9559-7625",
+    "dni": "44910586"
+  },
+  {
+    "nombres_y_apellidos": "Lozano Rocha, Claudia Patricia",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-5941-158X",
+    "dni": "70440320"
+  },
+  {
+    "nombres_y_apellidos": "López Rojas, Mario André",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9812-6696",
+    "dni": "40526097"
+  },
+  {
+    "nombres_y_apellidos": "Mafaldo Herrera, Roger Agustín",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": "40412720"
+  },
+  {
+    "nombres_y_apellidos": "Marín Eléspuru, César Ulises",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-1210-8847",
+    "dni": "43337504"
+  },
+  {
+    "nombres_y_apellidos": "Melgarejo Mariño, David Miguel ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-8777-6562",
+    "dni": "23012028"
+  },
+  {
+    "nombres_y_apellidos": "Menacho Rojas, Héctor Anibal ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-3024-7480",
+    "dni": "05277209"
+  },
+  {
+    "nombres_y_apellidos": "Mera Ramírez, Jorge Luis ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-3095-705X",
+    "dni": "05243981"
+  },
+  {
+    "nombres_y_apellidos": "Murrieta Dávila, Andrés ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-4513-5633",
+    "dni": "05224268"
+  },
+  {
+    "nombres_y_apellidos": "Orbe Bardales, Hugo ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-7417-4706",
+    "dni": "05273215"
+  },
+  {
+    "nombres_y_apellidos": "Orbe Dávila, José Antonio ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-5376-7983",
+    "dni": "42888914"
+  },
+  {
+    "nombres_y_apellidos": "Panduro Celis, Roner ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro del Castillo, Alan Raúl ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-4630-4811",
+    "dni": "40957616"
+  },
+  {
+    "nombres_y_apellidos": "Panduro Torres, Yngrith Yoshiro ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-8391-4507",
+    "dni": "44424331"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Meneses, Jacker",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-4381-6379",
+    "dni": "05416151"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Ruiz, Otto ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pasquel Flores, Beny ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0144-6605",
+    "dni": "05393302"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Reátegui, Jorge Alberto ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.ORG/0000-0002-2398-6242",
+    "dni": "40156260"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Santillán, Jorge ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Manzur, Freddy Martín ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-5897-7840",
+    "dni": "05360438"
+  },
+  {
+    "nombres_y_apellidos": "Ramirez Gómez, Rolan ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-3438-480X",
+    "dni": "41061625"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez del Aguila, José Regulo ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0009-0007-5601-4689",
+    "dni": "43276662"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Enrique, Jesús ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Gómez, Rolan ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": "41061625"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Hidalgo, Carlos Eduardo ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Raygada Paredes, Stevs ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-7531-7510",
+    "dni": "70044659"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Bardales, Ernesto ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Noriega, Edgar ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-3583-6671",
+    "dni": "05365930"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Paredes, Víctor Raúl",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-3189-4759",
+    "dni": "05310736"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Villacorta, Winston José ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-6811-7518",
+    "dni": "05287088"
+  },
+  {
+    "nombres_y_apellidos": "Rivera Cardozo, Pedro Lito ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0719-0583",
+    "dni": "41714324"
+  },
+  {
+    "nombres_y_apellidos": "Ríos Vásquez, Hugo Henry ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Icomena, Lloid Alex ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-6101-6266",
+    "dni": "05363722"
+  },
+  {
+    "nombres_y_apellidos": "Rojas Panduro, Eduardo Gabriel ",
+    "id_facultad": "5",
+    "orcid": "",
+    "dni": "46045620"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Paredes, Otto ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-5478-3499",
+    "dni": "05255602"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Vásquez, Hugo Henry ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0603-5354",
+    "dni": "05282733"
+  },
+  {
+    "nombres_y_apellidos": "Saenz Avila, Julio Cesar ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-1088-0411",
+    "dni": "40474337"
+  },
+  {
+    "nombres_y_apellidos": "Saldaña Acosta, Omar Alain ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-0942-1330",
+    "dni": "40191189"
+  },
+  {
+    "nombres_y_apellidos": "Sanchez Elaluff, Cynthia Ludy ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9651-2411",
+    "dni": "42333387"
+  },
+  {
+    "nombres_y_apellidos": "Sarabia Murrieta, Edwin ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9719-3635",
+    "dni": "40162539"
+  },
+  {
+    "nombres_y_apellidos": "Solsol Hidalgo, Edgar Alberto ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9072-8692",
+    "dni": "05235044"
+  },
+  {
+    "nombres_y_apellidos": "Soria del Águila, Walter ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-7817-3409",
+    "dni": "05357963"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Cárdenas, Abelardo Lener ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9763-8825",
+    "dni": "05239707"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Chuquipiondo, Carlos Leandro ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-4242-1722",
+    "dni": "05286378"
+  },
+  {
+    "nombres_y_apellidos": "Valencia Coral, Nélida ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-5371-0167",
+    "dni": "08728997"
+  },
+  {
+    "nombres_y_apellidos": "Veintemilla Villacorta, Luis Felipe ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0003-2118-7399",
+    "dni": "41771951"
+  },
+  {
+    "nombres_y_apellidos": "Vela Mello, Uben Percy ",
+    "id_facultad": "5",
+    "orcid": "FALLECIDO",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Young Gonzales, José Ricardo",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-6288-6252",
+    "dni": "05412905"
+  },
+  {
+    "nombres_y_apellidos": "Zevallos Carranza, Berbelina ",
+    "id_facultad": "5",
+    "orcid": "FALLECIDO",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zevallos Egoavil, Hugo Luis ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0002-1473-5599",
+    "dni": "05410986"
+  },
+  {
+    "nombres_y_apellidos": "Zumaeta Vásquez, Carlos Hernán ",
+    "id_facultad": "5",
+    "orcid": "https://orcid.org/0000-0001-9719-5905",
+    "dni": "05286865"
+  },
+  {
+    "nombres_y_apellidos": "Ampuero Vela, Julia Sonia",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Jibaja, Julissa",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "05403614"
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Sánchez, Julio César",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0009-0005-1864-6293",
+    "dni": "05247153"
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Vargas, Carlo Mario",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Argumedo Castillo, Mauro Raúl",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Armas Montes, José Nicasio",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Baldeón Ríos, Jorge Luis",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-1900-180X",
+    "dni": "06717774"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Tuesta, Francisco Raúl",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cabrera Jiménez, Daniel Isaac Armando",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Camacho Flores, Beder",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-2280-059X",
+    "dni": "07207078"
+  },
+  {
+    "nombres_y_apellidos": "Carey Angeles, Cristiam Armando",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-7392-3664",
+    "dni": "33330567"
+  },
+  {
+    "nombres_y_apellidos": "Carhuatanta Condori, Wibert",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casado del Castillo, Jhon Alexander",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casanova Rojas de Casapía, Wilma Selva",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0003-3813-7136",
+    "dni": "05217678"
+  },
+  {
+    "nombres_y_apellidos": "Casapía Morales, Wilfredo Martín",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-5972-0948",
+    "dni": "05398249"
+  },
+  {
+    "nombres_y_apellidos": "Celis Salinas, Juan Carlos",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chávez Chacaltana, Ricardo William",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-8369-7573",
+    "dni": "06023240"
+  },
+  {
+    "nombres_y_apellidos": "Chuecas Velásquez, Eduardo Tomás",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-8186-9776",
+    "dni": "05263634"
+  },
+  {
+    "nombres_y_apellidos": "Coral Gonzáles, Carlos Alberto ",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0003-1671-5636",
+    "dni": "05239595"
+  },
+  {
+    "nombres_y_apellidos": "De La Puente Olórtegui, Carlos Eduardo",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-9851-2204",
+    "dni": "05231259"
+  },
+  {
+    "nombres_y_apellidos": "De Ramos Rivas, Yessenia Vanessa Sherrezade",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Donayre Vásquez, Guillermo Maximiliano",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-7695-2783",
+    "dni": "05374504"
+  },
+  {
+    "nombres_y_apellidos": "Elgegren Lao, Julio César",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "05217545"
+  },
+  {
+    "nombres_y_apellidos": "Espinoza Venegas, Luis Alfredo",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Fernández Campos, Ostin Clider",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ferreira Yong, Bessy Del Pilar",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gastelú Arévalo, Carlos Alex",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Heredia Quezada, Gregorio Rodolfo",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Inga San Bartolomé, Percy Amador",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "08351525"
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "Jhonston Vela, Erik Jair",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lay Ríos, Tania",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-2360-0821",
+    "dni": "05392877"
+  },
+  {
+    "nombres_y_apellidos": "López Lastre, Rucela De Los Ángeles",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Liñan, Renso",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0003-0253-6338",
+    "dni": "05247229"
+  },
+  {
+    "nombres_y_apellidos": "Magallanes Castilla, Jesús Jacinto",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-5308-301X",
+    "dni": "05277104"
+  },
+  {
+    "nombres_y_apellidos": "Marín Lizárraga, Johan",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Medina García, César Enrique",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-8717-0680",
+    "dni": "08637608"
+  },
+  {
+    "nombres_y_apellidos": "Meza Sánchez, Graciela Rocío",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-5752-8824",
+    "dni": "05275499"
+  },
+  {
+    "nombres_y_apellidos": "Muñoz Torrejón, Abdías Sócrates",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Najar Llerena, Nestor Rolando",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Padilla León, Marco Antonio",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-9522-8387",
+    "dni": "07344562"
+  },
+  {
+    "nombres_y_apellidos": "Padilla Vargas, Hernando",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "40018380"
+  },
+  {
+    "nombres_y_apellidos": "Parimango Álvarez, Marcos Hugo",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-6356-7491",
+    "dni": "05384981"
+  },
+  {
+    "nombres_y_apellidos": "Perea Mori, Jorge Dante",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinchi Torres, Jharley Di Stilger",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-1368-2966",
+    "dni": "41829024"
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Cancino, Viviana Vanessa",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0003-0035-563X",
+    "dni": "05416925"
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Saboya, Miguel Ángel",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "05377463"
+  },
+  {
+    "nombres_y_apellidos": "Pretell Lobatón, Oswaldo Fidel",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramal Asayag, Cesar Johnny ",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-3788-8651",
+    "dni": "29520345"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez García, Edgar Antonio",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-0881-0839",
+    "dni": "41561892"
+  },
+  {
+    "nombres_y_apellidos": "Ramos Rivas, Yessenia Vanessa Sherrezade",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reyes Toribio, Hilded",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Riva Ríos, Carlos Alberto",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Reátegui, Reyles",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0009-0005-1154-9423",
+    "dni": "05395670"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Benavides, Sergio",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Ferrucci, Hugo Miguel",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-003-0487-2361",
+    "dni": "05632644"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Lastenia",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Pezo, Jack Werner",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Tello, Sergio",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-7841-4527",
+    "dni": "05323805"
+  },
+  {
+    "nombres_y_apellidos": "Salazar Sánchez, Ernesto",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-9190-6558",
+    "dni": "05227458"
+  },
+  {
+    "nombres_y_apellidos": "Salinas Morales, José Antonio",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "29259259"
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Arenas, José Wilfredo",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Seminario Vilca, Juan Raúl",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-4706-5544",
+    "dni": "21523491"
+  },
+  {
+    "nombres_y_apellidos": "Sibina Vela, Jorge Miguel",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sihuincha Maldonado, Moisés Guido",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Delgado, Hermann Federico",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-3875-5711",
+    "dni": "05360639"
+  },
+  {
+    "nombres_y_apellidos": "Soto Rojas, Pantaleón",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": "05285333"
+  },
+  {
+    "nombres_y_apellidos": "Valera Tello, Eduardo Alberto",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-7527-7248",
+    "dni": "05372735"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Vásquez, Javier",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-0507-6456",
+    "dni": "05390636"
+  },
+  {
+    "nombres_y_apellidos": "Velazco Curay, Guillermo Eduardo",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Videira Paredes, Owaldo",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vilcarromero Llaja, Stalin Fran",
+    "id_facultad": "13",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Vigo, Edwin",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-8449-4163",
+    "dni": "05373879"
+  },
+  {
+    "nombres_y_apellidos": "Zevallos Villegas, Karine",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0001-5285-4970",
+    "dni": "05390517"
+  },
+  {
+    "nombres_y_apellidos": "Zumaeta Córdova, Chaner",
+    "id_facultad": "13",
+    "orcid": "https://orcid.org/0000-0002-4199-2056",
+    "dni": "42426672"
+  },
+  {
+    "nombres_y_apellidos": "Alvan Aguilar De Chu, Miriam Adriana ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arista López, Deivis Robin ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0001-7085-9265",
+    "dni": "46280263"
+  },
+  {
+    "nombres_y_apellidos": "Aspajo Varela, Fidel ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0003-4347-687X",
+    "dni": "05224595"
+  },
+  {
+    "nombres_y_apellidos": "Ávila Fucos, Manuel Calixto ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-5390-966X",
+    "dni": "05327621"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Manrique, Jorge Enrique ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bardales Pezo, Lidia Del Carmen ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": "05284556"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Pérez, Jorge Luis ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bohabot Gómez, Elizabeth ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-6525-6993",
+    "dni": "05235818"
+  },
+  {
+    "nombres_y_apellidos": "Cabudivo Escobar, Carlos Eduardo",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0009-0003-4098-7444",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chávez Vásquez, Rafael",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-6517-1826",
+    "dni": "05273584"
+  },
+  {
+    "nombres_y_apellidos": "Chumbe Ayllón, Tulio Jhony ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chumpitaz Lescano, Onofre",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cubas Encinas, Omar ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-4385-5725",
+    "dni": "05371080"
+  },
+  {
+    "nombres_y_apellidos": "Cubas Pérez, Walker ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delfín Rodríguez, Alfredo ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delgado Vásquez, Octavio ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-4328-4790",
+    "dni": "05341341"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Burga, Juan Lucas ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Donayre Ramirez, Marjorie Raquel ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Malaverry, Jorge Agustín",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-1125-8600",
+    "dni": "05203391"
+  },
+  {
+    "nombres_y_apellidos": "García Ruiz, Alberto ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Coral, Agustín ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Vega, Rodrigo ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gratelly Silva, Pedro Antonio ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-1708-7101",
+    "dni": "05220057"
+  },
+  {
+    "nombres_y_apellidos": "Guerra Teixeira, Aldi Alida",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guerrero Abad, Juan Carlos ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Huanca Díaz, José Ricardo",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0003-2161-707X",
+    "dni": "46871099"
+  },
+  {
+    "nombres_y_apellidos": "Imán Correa, Sixto Alfredo",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Machuca Espinar, Giorly Geovanni",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-9810-5534",
+    "dni": "05394969"
+  },
+  {
+    "nombres_y_apellidos": "Manrique Del Águila, Julio Abel ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0001-5728-118X",
+    "dni": "05221163"
+  },
+  {
+    "nombres_y_apellidos": "Meléndez Celis, Ranulfo Segundo ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-7783-2273",
+    "dni": "05373178"
+  },
+  {
+    "nombres_y_apellidos": "Mori Pinedo, Eymer ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Navarro Torres, Darvin",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-6808-3151",
+    "dni": "05254554"
+  },
+  {
+    "nombres_y_apellidos": "Noriega Ramírez, Jaime ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": "05280577"
+  },
+  {
+    "nombres_y_apellidos": "Nureña Hidalgo, Marco Antonio ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-6608-7837",
+    "dni": "16738874"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Riveros, Marco Antonio ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pezo Gálvez, Héctor Gilberto ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-0283-7328",
+    "dni": "43587990"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Arirama, Jorge Enrique ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pérez Marín, Miguel Arístides ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Jiménez, Julio ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0001-6784-0803",
+    "dni": "05248692"
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Najar, Juan",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Panduro, Mario Herman ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Chung, José Francisco ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-9952-1169",
+    "dni": "05286297"
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Flores, José Martín ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reategui Quispe, Victoria ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0001-9103-4537",
+    "dni": "05283355"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Del Castillo, Elva Lorena ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Quispe, Victoria ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Panduro, Ana María ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-7303-9307",
+    "dni": "05374887"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Pinedo de Navarro, Martha Estela ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Romero Villacrez, Juan Luis ",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0003-3994-946X",
+    "dni": "05250812"
+  },
+  {
+    "nombres_y_apellidos": "Sanabria Sáenz, Melitón ",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sáenz Rojas, José",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Vela, Carol Margareth",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Soplín Ríos, Julio Abel",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Sandoval, Segundo Saúl",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tresierra Ayala, Álvaro Benjamín",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Urrelo Correa, Juan Imerio",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-8882-1270",
+    "dni": "05291166"
+  },
+  {
+    "nombres_y_apellidos": "Urrunaga Bartens, Abel Augusto",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Fasabi, Jorge Aquiles",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0003-2394-9713",
+    "dni": "05216991"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Matute, Armando",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Pérez, Wilson",
+    "id_facultad": "2",
+    "orcid": "FALLECIDO",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacrés Vallejo, Jorge Ysaac",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0001-7235-7971",
+    "dni": "08533246"
+  },
+  {
+    "nombres_y_apellidos": "Yalta Vega, Ronald",
+    "id_facultad": "2",
+    "orcid": "https://orcid.org/0000-0002-2500-533X",
+    "dni": "05283421"
+  },
+  {
+    "nombres_y_apellidos": "Yepes Alza, Federico",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zanabria Sáenz, Melinton",
+    "id_facultad": "2",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Acosta Grandez, Carol Gissela",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4630-163X",
+    "dni": "42641297"
+  },
+  {
+    "nombres_y_apellidos": "Acuña Reyna, Oscar Ernesto",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-1582-8487",
+    "dni": "05378530"
+  },
+  {
+    "nombres_y_apellidos": "Aguilar Panduro, David Freddy",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-5578-6915",
+    "dni": "05353521"
+  },
+  {
+    "nombres_y_apellidos": "Aguilera Ríos, Rosa Etelbina",
+    "id_facultad": "4",
+    "orcid": "htps://orcid.org/0000-0002-9435-8979",
+    "dni": "00218278"
+  },
+  {
+    "nombres_y_apellidos": "Aoife Bennet, María",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Vargas, Freddy Abel",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-6355-6223",
+    "dni": "05366874"
+  },
+  {
+    "nombres_y_apellidos": "Ávila Zavaleta, Wilson Alejandro",
+    "id_facultad": "4",
+    "orcid": " https://orcid.org/0000-0002-3031-572X",
+    "dni": "05249257"
+  },
+  {
+    "nombres_y_apellidos": "Babilonia Reátegui, Celia María",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-9084-161X",
+    "dni": "10423298"
+  },
+  {
+    "nombres_y_apellidos": "Chávez Ruiz, Marlon ",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chucos Calixto, Walter Luis",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-8399-0545",
+    "dni": "05359833"
+  },
+  {
+    "nombres_y_apellidos": "Cornejo Guzmán, Edgar",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4978-0111",
+    "dni": "05348118"
+  },
+  {
+    "nombres_y_apellidos": "Córdova Ramírez, Eleodoro",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-6213-8740",
+    "dni": "05242154"
+  },
+  {
+    "nombres_y_apellidos": "Cuipal Torres, Julio Segundo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-4007-914X",
+    "dni": "05215540"
+  },
+  {
+    "nombres_y_apellidos": "Cuya Gutiérrez, Clemente",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "05395802"
+  },
+  {
+    "nombres_y_apellidos": "Dávila Panduro, Susy Karina",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-5235-532X",
+    "dni": "40200098"
+  },
+  {
+    "nombres_y_apellidos": "De La Puente Gonzáles, Ynes Amanda",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-7814-6080",
+    "dni": "05230383"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Heredia, José Noviano",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-7003-4175",
+    "dni": "05243210"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Pérez, Rolando",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "05394164"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Ramírez, Ricardo",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "05234272"
+  },
+  {
+    "nombres_y_apellidos": "Donayre Olórtegui, Celia Elvira",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guevara Torres, Fernando",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-0466-7315",
+    "dni": "05204041"
+  },
+  {
+    "nombres_y_apellidos": "Garcia Romero, Norma Jesus ",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Saldaña, Glendy Cecilia",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-4406-4455",
+    "dni": "40195635"
+  },
+  {
+    "nombres_y_apellidos": "Goicochea Espino, Julio Oswaldo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-4689-8285",
+    "dni": "17859329"
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Mera, Guillermina Elisa",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-3935-8398",
+    "dni": "05239615"
+  },
+  {
+    "nombres_y_apellidos": "Grández Cárdenas, Teodulio",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-8995-725X",
+    "dni": "05278375"
+  },
+  {
+    "nombres_y_apellidos": "Guevara Torres, Fernando",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-0466-7315",
+    "dni": "05204041"
+  },
+  {
+    "nombres_y_apellidos": "Guzmán Cornejo, Edgar",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4978-0111",
+    "dni": "05348118"
+  },
+  {
+    "nombres_y_apellidos": "Panduro Urrelo, Harvey Enrique",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-3552-2592",
+    "dni": "05377079"
+  },
+  {
+    "nombres_y_apellidos": "Hernández Grández, Anunciación",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-4318-8771",
+    "dni": "05222975"
+  },
+  {
+    "nombres_y_apellidos": "Huanca Ramos, Guillermo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-5108-2411",
+    "dni": "05373886"
+  },
+  {
+    "nombres_y_apellidos": "Jara de la Cruz, Dercy Margarita",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-5687-3247",
+    "dni": "40499594"
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "López Alvarado, Linda Priscilla ",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-2386-0711",
+    "dni": "05405776"
+  },
+  {
+    "nombres_y_apellidos": "López Mori, Daveiba",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-6671-7491",
+    "dni": "05315532"
+  },
+  {
+    "nombres_y_apellidos": "López Vásquez, Ana Rosana",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-6450-6850",
+    "dni": "05326600"
+  },
+  {
+    "nombres_y_apellidos": "Martín Brañas, Manuel ",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Martínez Oliva, Luis Humberto ",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mera Aro, Adela Cecilia ",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-1990-8487",
+    "dni": "42817890"
+  },
+  {
+    "nombres_y_apellidos": "Mesia Tejada, Oditta ",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-5708-4861",
+    "dni": "05372495"
+  },
+  {
+    "nombres_y_apellidos": "Miranda Saucedo, Tomas Francisco ",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Moscoso Conde, José Ricardo",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Moscoso Luppi, Ema Raquel Del Carmen",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Murrieta Vasquez, Pedro",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "41762546"
+  },
+  {
+    "nombres_y_apellidos": "Nunes de Salazar, Etsy Roxana",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro Urrelo, Harvey Enrique",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-3552-2592",
+    "dni": "05377079"
+  },
+  {
+    "nombres_y_apellidos": "Pizango Paima, Rusel Americo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-4896-7790",
+    "dni": "05282777"
+  },
+  {
+    "nombres_y_apellidos": "Quintanilla Huamán, Rommel Erwin",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramos Ruiz, Roberto ",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-7251-3620",
+    "dni": "05402150"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Díaz, Ana María",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Noriega, Edgar",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-3583-6671",
+    "dni": "05365930"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Torres, Gil Romer",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-8198-443X",
+    "dni": "05327338"
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Ruiz, Roger Ernesto",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-7842-1855",
+    "dni": "40794665"
+  },
+  {
+    "nombres_y_apellidos": "Reyes Muñoz, Margarita Genoveva",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4800-7725",
+    "dni": "05256772"
+  },
+  {
+    "nombres_y_apellidos": "Rios del Aguila, Perlita",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-5752-8410",
+    "dni": "05844736"
+  },
+  {
+    "nombres_y_apellidos": "Rios Gil de Rojas, Josefa Alegria",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-8943-454X",
+    "dni": "05279031"
+  },
+  {
+    "nombres_y_apellidos": "Rios Mendoza, Silvia Raquel",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-6235-1998",
+    "dni": "05375366"
+  },
+  {
+    "nombres_y_apellidos": "Rios Ramirez, Roger Ricardo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4204-0479",
+    "dni": "05353595"
+  },
+  {
+    "nombres_y_apellidos": "Rivas Ruiz, Roxani",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-6382-3835",
+    "dni": "05351466"
+  },
+  {
+    "nombres_y_apellidos": "Ríos del Águila, Perlita",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Geman, Rodrigo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-7417-8173",
+    "dni": "05328307"
+  },
+  {
+    "nombres_y_apellidos": "Ríos Pérez, Rodolfo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-9674-3567",
+    "dni": "05207383"
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ramírez, Roger Ricardo",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Soria, Julio Vo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0001-9437-0333",
+    "dni": "05326747"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Mera de Fababa, Nilda Manuela",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-2510-0756",
+    "dni": "05267596"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Quiroz, Segundo Artidoro",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-4260-8378",
+    "dni": "05249839"
+  },
+  {
+    "nombres_y_apellidos": "Rucoba Del Castillo, Luis Ronald",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-2842-2761",
+    "dni": "05221125"
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Bardales, Doris",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-5310-188X",
+    "dni": "05216577"
+  },
+  {
+    "nombres_y_apellidos": "Suero Pinedo, Freddy Junior",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "41188214"
+  },
+  {
+    "nombres_y_apellidos": "Torrejón Mori, Pedro Emilio",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-1826-0989",
+    "dni": "05340249"
+  },
+  {
+    "nombres_y_apellidos": "Torres García, Luis Enrique",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-5600-396X",
+    "dni": "05215713"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Dorado, Jhon Klaus",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Matute, Sol Patricia",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-8760-7758",
+    "dni": "05232872"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Pinedo, Gladys Marlene",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-8219-7761",
+    "dni": "05279334"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Vda. de Bardales, Gloria Sadith",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "05275359"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Villalobos, Julia Victoria",
+    "id_facultad": "4",
+    "orcid": "FALLECIDA",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Meléndez, César",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vértiz Alarcón, Lindomira",
+    "id_facultad": "4",
+    "orcid": "FALLECIDA",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacorta De Vásquez, Judith",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Vigo, Judith",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-7435-3517",
+    "dni": "05282046"
+  },
+  {
+    "nombres_y_apellidos": "Zagaceta Aranda, Lily Nancy",
+    "id_facultad": "4",
+    "orcid": "",
+    "dni": "05381306"
+  },
+  {
+    "nombres_y_apellidos": "Zambrano Peña, Luis Nilo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0003-0021-9806",
+    "dni": "05221907"
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo",
+    "id_facultad": "4",
+    "orcid": "https://orcid.org/0000-0002-2966-4703",
+    "dni": "32815903"
+  },
+  {
+    "nombres_y_apellidos": "Alvarado Cora, Haydee",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-4769-5124",
+    "dni": "05216035"
+  },
+  {
+    "nombres_y_apellidos": "Armas Montes, José Nicasio",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bardales Arévalo, Rosario del Pilar",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-8845-889X",
+    "dni": "05342076"
+  },
+  {
+    "nombres_y_apellidos": "Castillo Grandes, Inés Del Carmen",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": "05229051"
+  },
+  {
+    "nombres_y_apellidos": "Catillo Espitia, Edelmira",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chuquipiondo Carranza, Carmen Mélida",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-5981-5499",
+    "dni": "05344802"
+  },
+  {
+    "nombres_y_apellidos": "Collantes Chávez, Bertha Luz",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-6819-4559",
+    "dni": "05273959"
+  },
+  {
+    "nombres_y_apellidos": "Concha La Torre, Ernesto",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-4432-116X",
+    "dni": "06682041"
+  },
+  {
+    "nombres_y_apellidos": "Cubas De Pacheco, Luz Avelina",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-7765-8327",
+    "dni": "05267604"
+  },
+  {
+    "nombres_y_apellidos": "Díaz De Córdova, Carmen",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0003-3621-5225",
+    "dni": "05274216"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Díaz, Elia Isabel",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Martínez, Carmen",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Fernández Sánchez, Juana Evangelista",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": "32801693"
+  },
+  {
+    "nombres_y_apellidos": "Flores Nunta, Saul",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-4267-0462",
+    "dni": "09671010"
+  },
+  {
+    "nombres_y_apellidos": "Flores Torres, Elba",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Freitas Caycho, Rosa Mercedes",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-9351-4112",
+    "dni": "05251320"
+  },
+  {
+    "nombres_y_apellidos": "Guerra Vásquez, Marina",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-5320-9815",
+    "dni": "05280642"
+  },
+  {
+    "nombres_y_apellidos": "Gutiérrez Chávez, Juana Emperatriz",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0003-2480-0769",
+    "dni": "05240742"
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "Lazo Alvarado, Isabel",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Lázaro Rubio, Elena",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-1469-3392",
+    "dni": "05401777"
+  },
+  {
+    "nombres_y_apellidos": "Leitón Espinoza, Zoila Esperanza",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Matute Panaifo, Eva Lucía",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-6100-2267",
+    "dni": "05269953"
+  },
+  {
+    "nombres_y_apellidos": "Montes Vásquez, Licenia",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": "05267194"
+  },
+  {
+    "nombres_y_apellidos": "Montoya de López, Hilda",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-0631-0638",
+    "dni": "05212810"
+  },
+  {
+    "nombres_y_apellidos": "Montoya Torres, Hilda",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Noriega Montero, Víctor Raúl",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Orbe Gaviola de Miranda, Zulema",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0003-0349-5363",
+    "dni": "05280850"
+  },
+  {
+    "nombres_y_apellidos": "Orejuela Arellano, Luis Alberto",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Panduro de Cárdenas, Adilia E.",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-9889-3131",
+    "dni": "05285004"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui del Castillo, Elva Lorena",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-9481-6793",
+    "dni": "05280793"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Gómez, Ángela",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-8831-4503",
+    "dni": "05279006"
+  },
+  {
+    "nombres_y_apellidos": "Salazar Becerril, Nelly",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-5290-9078",
+    "dni": "05232437"
+  },
+  {
+    "nombres_y_apellidos": "Sevillano Bartra, Zulema",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-2691-9678",
+    "dni": "05253683"
+  },
+  {
+    "nombres_y_apellidos": "Silva Acosta, Zoraida Rosario",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-5707-5052",
+    "dni": "05220685"
+  },
+  {
+    "nombres_y_apellidos": "Tejada de Navarro, Juanita de Fátima",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-5751-9343",
+    "dni": "05230088"
+  },
+  {
+    "nombres_y_apellidos": "Tello Espinoza, Rodil",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-9413-6037",
+    "dni": "06444169"
+  },
+  {
+    "nombres_y_apellidos": "Toro Rivera, Mirle",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-6505-3267",
+    "dni": "05271829"
+  },
+  {
+    "nombres_y_apellidos": "Torres Silva, Rossana",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-9364-0837",
+    "dni": "05257166"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Chuquipiondo, Carlos Leandro",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Vásquez, Alba Luz",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": "05269344"
+  },
+  {
+    "nombres_y_apellidos": "Vela Valles De Santoyo, Juana",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-8517-5173",
+    "dni": "05311047"
+  },
+  {
+    "nombres_y_apellidos": "Villacis Fajardo, Nancy Andrea",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0003-2862-0909",
+    "dni": "05213402"
+  },
+  {
+    "nombres_y_apellidos": "Villanueva Benites, Maritza Evangelina",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0001-9196-1832",
+    "dni": "17989922"
+  },
+  {
+    "nombres_y_apellidos": "Vílchez Ramírez, Ruth",
+    "id_facultad": "8",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo",
+    "id_facultad": "8",
+    "orcid": "https://orcid.org/0000-0002-2966-4703",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Adrianzen Julca, Pedro Marcelino",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alva Arévalo, Alenguer Gerónimo",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-4009-2328",
+    "dni": "06517179"
+  },
+  {
+    "nombres_y_apellidos": "Alvarez Marreros, Roy Alexander",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-0213-2376",
+    "dni": "18143607"
+  },
+  {
+    "nombres_y_apellidos": "Apagüeño Arévalo, Claudio Adriano",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-1324-179X",
+    "dni": "45458342"
+  },
+  {
+    "nombres_y_apellidos": "Aranda Ventura, José Alberto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arce Hidalgo, Julio",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Encinas, Leonor",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bardales Soria, Rocio Janet",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cabanillas Amado, Billy Joel",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Calloapaza Valladares, Carlos Enrique",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-2996-938X",
+    "dni": "29371419"
+  },
+  {
+    "nombres_y_apellidos": "Casapía Morales, Wilfredo Martín",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-5972-0948",
+    "dni": "05398249"
+  },
+  {
+    "nombres_y_apellidos": "Castañeda Videira, Jhon Paul",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castro Gómez, Juan Carlos",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cárdenas Vda. de Reátegui, Reyna Gladys",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0001-5597-5110",
+    "dni": "05243227"
+  },
+  {
+    "nombres_y_apellidos": "Chávez Chacaltana, Ricardo William",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Chonn Chang, Andrés",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Contreras Licetti, Carlos Adolfo",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-4571-4093",
+    "dni": "06195749"
+  },
+  {
+    "nombres_y_apellidos": "Corilloclla Cerrón, Rubén Augusto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Del Castillo, Robert",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "De la Cruz Flores, Mario Javier",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-2212-3936",
+    "dni": "40553043"
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Reyna, Elsa",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delgado Wong, Henry Vladimir",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-1721-7674",
+    "dni": "40938357"
+  },
+  {
+    "nombres_y_apellidos": "Flores Quisbert, Esther Ninoska",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García de Sotero, Dora Enith",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gárate Hernandez, Cinthya Nair",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Giménez Turba, Alberto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Godoy Pérez, Luis Gabriel",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-3973-8649",
+    "dni": "06127768"
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Aspajo, Germán",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gonzáles Díaz de Mora, Jacqueline Margot",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-1223-1717",
+    "dni": "40828223"
+  },
+  {
+    "nombres_y_apellidos": "Grández Ríos, César Augusto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Grández Ruíz, Maritza Evangelina",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gutiérrez Alvarado, Wilfredo Oswaldo",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0001-9375-2495",
+    "dni": "18089421"
+  },
+  {
+    "nombres_y_apellidos": "Hemerith Reátegui, Fernando",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Huayambaho Tuesta, Jack Dani",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Jara Herrera, Cleto",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-4402-8315",
+    "dni": "05290666"
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "Lazo Escobar, Roberto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Liñan, Renso",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Mesia, Jhesus Jean Pierre",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-1248-9363",
+    "dni": "45265376"
+  },
+  {
+    "nombres_y_apellidos": "Magallanes Flores, Sara Angélica",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Marapara del Águila, Jorge Luis",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Molero Moreno, Jaime Romel",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mori del Águila, Teresa de Jesús",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Navarro Del Águila, Ivonne",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-6627-2311",
+    "dni": "40745127"
+  },
+  {
+    "nombres_y_apellidos": "Nina Chora, Ernesto Anselmo",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Nonato Ramírez, Luis Domingo",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-2704-1622",
+    "dni": "15692202"
+  },
+  {
+    "nombres_y_apellidos": "Ocampo Falcón, Charles",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-6260-7735",
+    "dni": "05360135"
+  },
+  {
+    "nombres_y_apellidos": "Oyarce Ramirez, James",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Palomino Carrasco, Gustavo",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinedo Cancino, Viviana Vanessa",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pinto Guerra, Hugo Miguel",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramal Asayag, Cesar Johnny",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ravarocci Quiróz, Carlos Andrés ",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rayme Zumaeta, Gabriel Valentín",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rengifo Salgado, Elsa Liliana",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Isern, Felipe",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": "05225059"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Lastenia",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Mesia, Wilfredo",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Pinedo, Cristhian",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Pinell, Grace",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Reyes, Segundo Guillermo",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Vásquez, Liliana",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0001-9042-7240",
+    "dni": "40853706"
+  },
+  {
+    "nombres_y_apellidos": "Saavedra Cornejo, Yessenia ",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Saavedra Sevillano, Lilian",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salamanca Capuciri, Efrain",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Santos Jara, Claudia Milena",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Araujo, Carlos Enrique",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Silva Delgado, Hermann Federico",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-3875-5711",
+    "dni": "05360639"
+  },
+  {
+    "nombres_y_apellidos": "Sosa Amay, Frida Enriqueta",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-1700-2128",
+    "dni": "08591762"
+  },
+  {
+    "nombres_y_apellidos": "Sotero Solís, Víctor Erasmo",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-3562-602X",
+    "dni": "05236521"
+  },
+  {
+    "nombres_y_apellidos": "Torres Tejada, José Daniel",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-2981-031X",
+    "dni": "40763780"
+  },
+  {
+    "nombres_y_apellidos": "Urday Ruíz, Brenda Soraya",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-4060-7582",
+    "dni": "10771229"
+  },
+  {
+    "nombres_y_apellidos": "Utia Torrejón, Patricia",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Rodríguez, Rosa del Carmen Miluska ",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0002-3333-7473",
+    "dni": "43135994"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Chumbe, Jessy Patricia",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0003-4949-9159",
+    "dni": "05391577"
+  },
+  {
+    "nombres_y_apellidos": "Vela Celis, Leonila",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela García, Friggens",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Vigo, Edwin",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0001-8449-4163",
+    "dni": "05373879"
+  },
+  {
+    "nombres_y_apellidos": "Villacrés Vallejo, Jorge Ysaac",
+    "id_facultad": "9",
+    "orcid": "https://orcid.org/0000-0001-7235-7971",
+    "dni": "08533246"
+  },
+  {
+    "nombres_y_apellidos": "Vílchez Alcalá, Luis Alberto",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": "05401636"
+  },
+  {
+    "nombres_y_apellidos": "Wong Ramírez, Cecilia Mónica",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo",
+    "id_facultad": "9",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ávalos Ruíz, Carlos",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Barrera Ortiz, Grecia Milagros",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": "45201260"
+  },
+  {
+    "nombres_y_apellidos": "Del Aguila Rios, Andy ",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Montenegro, Marvin ",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Flores Nunta, Saul",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0002-4267-0462",
+    "dni": "09671010"
+  },
+  {
+    "nombres_y_apellidos": "García Cortegano, Carlos Alberto ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-3353-9566",
+    "dni": "05342316"
+  },
+  {
+    "nombres_y_apellidos": "García Díaz, José Edgar ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0001-5936-1378",
+    "dni": "41208549"
+  },
+  {
+    "nombres_y_apellidos": "González Aspajo, Carlos",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-1914-2204",
+    "dni": "10343235"
+  },
+  {
+    "nombres_y_apellidos": "Irigoin Sánchez, Luis Benjamín",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "López Albiño, Richard Alex ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0002-7674-8694",
+    "dni": "32875390"
+  },
+  {
+    "nombres_y_apellidos": "López Rojas, Ángel Enrique",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0002-3063-9273",
+    "dni": "05328852"
+  },
+  {
+    "nombres_y_apellidos": "Ocampo Yahuarcani, Isaac",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0002-5235-9387",
+    "dni": "40350680"
+  },
+  {
+    "nombres_y_apellidos": "Palacios Chávez, César Augusto ",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": "18141926"
+  },
+  {
+    "nombres_y_apellidos": "Pita Astengo, Luis Honorato ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-1280-851X",
+    "dni": "18069541"
+  },
+  {
+    "nombres_y_apellidos": "Puga De La Cruz, Jorge",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Villacorta, Jimmy Max ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-2923-2270",
+    "dni": "41256622"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Pezo, Alejandro ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-3901-7240",
+    "dni": "06182363"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Hidalgo, Francisco Miguel",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salas Barrera, Fernando Javier",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0002-0177-3553",
+    "dni": "05415003"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Moreno, Manuel ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-0746-7108",
+    "dni": "05336037"
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Pereyra, Roberto Martín",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Rengifo, Grover Pablo",
+    "id_facultad": "12",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Verme Insúa, Juan Manuel ",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-0912-4678",
+    "dni": "08777434"
+  },
+  {
+    "nombres_y_apellidos": "Vilca Barbarán, Rafael",
+    "id_facultad": "12",
+    "orcid": "https://orcid.org/0000-0003-0405-2564",
+    "dni": "41372787"
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Sánchez, Billy Jackson",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0003-2753-8954",
+    "dni": "41800698"
+  },
+  {
+    "nombres_y_apellidos": "Bartra Padilla, Werner Gustavo",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0003-4759-2210",
+    "dni": "21522376"
+  },
+  {
+    "nombres_y_apellidos": "Bellido Salazar, Edwin",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Bravo Medina, Oscar Rolando",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Caballero Mego, Hagler Luis Manuel",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0002-6738-151X",
+    "dni": "44165954"
+  },
+  {
+    "nombres_y_apellidos": "Cambero Alva, Jorge Walter",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": "05292617"
+  },
+  {
+    "nombres_y_apellidos": "Celis Rengifo, Marianella Zulmira",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Del Águila Echevarría, Omar",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Rodríguez, María",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Escudero Amado, Carlos Augusto",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0003-0681-6310",
+    "dni": "05267747"
+  },
+  {
+    "nombres_y_apellidos": "Flores Rojas, Norberto Alonso",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0001-5079-3262",
+    "dni": "41763221"
+  },
+  {
+    "nombres_y_apellidos": "Freitas Villavicencio, Jacy",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Navas Torres, Alberto",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Orellana Jimenez, Darle Jacob",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Quevedo Guevara, Raúl",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0002-3251-4490",
+    "dni": "05375505"
+  },
+  {
+    "nombres_y_apellidos": "Sánchez Rubio, Pedro Vinculación",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0003-1255-6682",
+    "dni": "17864198"
+  },
+  {
+    "nombres_y_apellidos": "Schmidt Álvarez, Jorge Alejandro",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Shibuya Briones, Lizbeth Stephany Del Socorro",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tafur Boullosa, Martín",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": "05376639"
+  },
+  {
+    "nombres_y_apellidos": "Vargas Fernández, Víctor Raúl",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Gil, Teresa Mariel",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Villacorta, María Isabel",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": "09534268"
+  },
+  {
+    "nombres_y_apellidos": "Vegas Pérez, María Luisa",
+    "id_facultad": "7",
+    "orcid": "https://orcid.org/0000-0003-0020-0531",
+    "dni": "18213798"
+  },
+  {
+    "nombres_y_apellidos": "Villacorta Barbarán, Daniela",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Zumba Cervan, Rider",
+    "id_facultad": "7",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alva Angulo, Miriam Ruth",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-5533-1841",
+    "dni": "05256122"
+  },
+  {
+    "nombres_y_apellidos": "Alva Arévalo, Alenguer Gerónimo",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0003-4009-2328",
+    "dni": "06517179"
+  },
+  {
+    "nombres_y_apellidos": "Apagüeño Arévalo, Claudio Adriano",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Aramburú Guarda, Javier Sergio",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Araujo Rivero, Rafael Augusto",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Arévalo Del Águila, Segundo",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-4204-3581",
+    "dni": "01088819"
+  },
+  {
+    "nombres_y_apellidos": "Armas Montes, José Nicasio",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Barboza Chichipe, José Luis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Barrera Meza, Elmer Alberto",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-8130-5188",
+    "dni": "05284555"
+  },
+  {
+    "nombres_y_apellidos": "Bazán Ferrando, Alberto José",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-6467-0981",
+    "dni": "05323630"
+  },
+  {
+    "nombres_y_apellidos": "Cabrera Sánchez, Felix Humberto",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cardeña Peña, Genaro Rafael ",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Carranza Gonzales, Jorge Luis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Casanova Flores, Orlando",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Castillo Orihuela, Jean Pierre",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-7423-4366",
+    "dni": "46061946"
+  },
+  {
+    "nombres_y_apellidos": "Castro Gómez, Juan Carlos",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Colcas Acuña, Vladimir Michael",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Concha La Torre, Ernesto",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Panduro, Susy Karina",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-5235-532X",
+    "dni": "40200098"
+  },
+  {
+    "nombres_y_apellidos": "Del Castillo Torres, Ricardo Abel",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Delgado Wong, Henry Vladimir",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Sangama, Emilio",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-5424-0937",
+    "dni": "05222152"
+  },
+  {
+    "nombres_y_apellidos": "Flores Garazatúa, Juan Alberto",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-9207-7010",
+    "dni": "05279642"
+  },
+  {
+    "nombres_y_apellidos": "García de Sotero, Dora Enith",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Pablo, Norma Ruth",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "García Pinchi, Ricardo",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Gerónimo Huete, Joe Fernando",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-8216-461X",
+    "dni": "41715571"
+  },
+  {
+    "nombres_y_apellidos": "Gonzales Ríos, Littman",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-6667-8645",
+    "dni": "05227615"
+  },
+  {
+    "nombres_y_apellidos": "Granados Mercado, Jorge Luis",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-7047-9964",
+    "dni": "05221589"
+  },
+  {
+    "nombres_y_apellidos": "Guerra Sangama, Wilson",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guevara Pérez, Americo",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guzmán Ramos, Yair Edú",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Iman Torres, Alexander Javier",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-5228-4370",
+    "dni": "46857399"
+  },
+  {
+    "nombres_y_apellidos": "Imán Correa, Sixto Alfredo",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Inga Flores, Carlos Tercero",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Isuiza Mozombite, Olga",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Li Loo Kung, Carlos Antonio",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-8246-5172",
+    "dni": "05414897"
+  },
+  {
+    "nombres_y_apellidos": "López Panduro, Carlos Enrique",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-4655-3589",
+    "dni": "05372817"
+  },
+  {
+    "nombres_y_apellidos": "Mamani Flores, José Luis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Marapara del Águila, Jorge Luis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Maury Laura, María Isabel",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-7223-2351",
+    "dni": "05202479"
+  },
+  {
+    "nombres_y_apellidos": "Meléndez Chuquimbalqui, Erika",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mendoza Arias, Karina Fabiola",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mori del Águila, Teresa de Jesús",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Niño Torres, Carlos",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-9476-1227",
+    "dni": "40418367"
+  },
+  {
+    "nombres_y_apellidos": "Novoa Cárdenas, Edgar",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Olórtegui Reyna, Rosa Ofelia",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Orbe Peixoto, Margoth del Rocío",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-5739-5486",
+    "dni": "05341490"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Mori, Pedro Roberto",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-8864-1544",
+    "dni": "05279270"
+  },
+  {
+    "nombres_y_apellidos": "Pasquel Ruiz, Antonio",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": "05276186"
+  },
+  {
+    "nombres_y_apellidos": "Prado Mendoza, Wilder",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": "05347697"
+  },
+  {
+    "nombres_y_apellidos": "Ramal Asayag, Cesar Johnny",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ramírez Chung, José Francisco",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-9952-1169",
+    "dni": "05286297"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Sibina, Daniela Leonora",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Rios Cachique, Alfonso Miguel",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ríos Mera, Juan Darío",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-6769-767X",
+    "dni": "47703869"
+  },
+  {
+    "nombres_y_apellidos": "Rojas Guerrero, Nady Fátima",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-2072-1097",
+    "dni": "46148859"
+  },
+  {
+    "nombres_y_apellidos": "Román Vílches, Olger Dawis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Romero Rodríguez, María Ángeles",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Paredes, Roger",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-8637-3489",
+    "dni": "10830076"
+  },
+  {
+    "nombres_y_apellidos": "Salcedo Loayza, Fernando Luciano",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Saldaña Ferreyra, Keuson",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-5799-657X",
+    "dni": "41145051"
+  },
+  {
+    "nombres_y_apellidos": "Sandoval Panduro, Jóse Gabriel",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Shapiama Vasquez, Alfonso",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-6726-2580",
+    "dni": "05217410"
+  },
+  {
+    "nombres_y_apellidos": "Sotero Solís, Victor",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Célis, Fernando",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-1800-5366",
+    "dni": "05374789"
+  },
+  {
+    "nombres_y_apellidos": "Toledo Zumaeta, José Luis",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Torres Luperdi, Jorge Augusto",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-1010-4896",
+    "dni": "05285692"
+  },
+  {
+    "nombres_y_apellidos": "Torres Silva, Rossana",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Trevejo Chávez, Elmer",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0002-5146-9525",
+    "dni": "05325107"
+  },
+  {
+    "nombres_y_apellidos": "Urro Rodríguez, Giorgio Sergio",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-7794-557X",
+    "dni": "40868757"
+  },
+  {
+    "nombres_y_apellidos": "Vargas Arana, Gabriel Emilio",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Coral, Luis Alberto",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vargas Tapia, Eulalia",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-8216-2932",
+    "dni": "41154193"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Chumbe, Jessy Patricia",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0003-4949-9159",
+    "dni": "05391577"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Ribeiro, Oscar Alberto",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vázquez Oderís, María Lourdes",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Paredes, Rafael Segundo",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Villacrés Vallejo, Jorge Ysaac",
+    "id_facultad": "10",
+    "orcid": "https://orcid.org/0000-0001-7235-7971",
+    "dni": "08533246"
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo",
+    "id_facultad": "10",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Aguilar Tavares, Luis Alberto",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0001-5275-1832",
+    "dni": "05393359"
+  },
+  {
+    "nombres_y_apellidos": "Bardales Ríos, Jorge Francisco",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0001-9971-8466",
+    "dni": "05396554"
+  },
+  {
+    "nombres_y_apellidos": "Chávez Paredes, Alejandro",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0003-1830-1680",
+    "dni": "09277801"
+  },
+  {
+    "nombres_y_apellidos": "Dávila Flores, Carlos Roberto",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Echevarría Chong, Mauro Milko",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0003-3304-2189",
+    "dni": "05334560"
+  },
+  {
+    "nombres_y_apellidos": "Gómez Ruíz, Romina Grisel",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0003-2575-5509",
+    "dni": "42518573"
+  },
+  {
+    "nombres_y_apellidos": "Jara Ibarra, Juan de Dios",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0003-3151-8569",
+    "dni": "05397655"
+  },
+  {
+    "nombres_y_apellidos": "Juaréz Concha, Karina Amelia",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-2809-9669",
+    "dni": "42061848"
+  },
+  {
+    "nombres_y_apellidos": "López Alama, Luis Enrique",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0003-4375-7487",
+    "dni": "05405433"
+  },
+  {
+    "nombres_y_apellidos": "Marapara Del Águila, Jorge Luis",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mendoza King, Jack",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-0798-9566",
+    "dni": "25555933"
+  },
+  {
+    "nombres_y_apellidos": "Moura García, Ana María Joaquina",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Muñoz Suárez, Martín Alberto",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0001-8102-3893",
+    "dni": "22088563"
+  },
+  {
+    "nombres_y_apellidos": "Olarte Velásquez, Álvaro Percy",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-1481-9709",
+    "dni": "08200164"
+  },
+  {
+    "nombres_y_apellidos": "Pérez Marcovich, Graciela Mercedes",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-8765-8221",
+    "dni": "21462280"
+  },
+  {
+    "nombres_y_apellidos": "Reátegui Moura, Luis Italo",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-5924-2990",
+    "dni": "40650226"
+  },
+  {
+    "nombres_y_apellidos": "Rodríguez Sanjurjo, Úrsula María",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Salazar Sánchez, Ernesto",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Sologuren Anchante, Rafael Fernando",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-1632-0821",
+    "dni": "21522076"
+  },
+  {
+    "nombres_y_apellidos": "Tello Tafur, Carlos Luis",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tresierra Ayala, Álvaro Benjamín",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tuesta Moreno, Manuel",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vela Sandoval, Iris Karen",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vertiz Falla, Rensso",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Vidaurre Urrelo, Jairo Rafael",
+    "id_facultad": "14",
+    "orcid": "https://orcid.org/0000-0002-1188-6615",
+    "dni": "05359129"
+  },
+  {
+    "nombres_y_apellidos": "Zapata Vásquez, Eliseo Edgardo",
+    "id_facultad": "14",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Aguilar Vásquez, José Virgilio",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Alegría Ruíz, Carlos",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Araujo Cerrutti, María Cristina",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cadillo Castro, José",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Cáceres Coral, Jorge",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Celis Pinedo, William",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Dávila Díaz, Omar Alexander",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Díaz Pabló, María Elena",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0002-2026-3559",
+    "dni": "06707982"
+  },
+  {
+    "nombres_y_apellidos": "Díaz Panduro, Walker",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Germán Gonzales, Gretty",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Guerra Teixeira, Aldi Alida",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0003-3070-2807",
+    "dni": "05202012"
+  },
+  {
+    "nombres_y_apellidos": "Iberico Vela, Orlando",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0003-4161-9785",
+    "dni": "05389843"
+  },
+  {
+    "nombres_y_apellidos": "Llanos Cortegana, Gladys Amable",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0001-6921-9076",
+    "dni": "18845330"
+  },
+  {
+    "nombres_y_apellidos": "Macedo Córdova, Wilder",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0002-1700-1742",
+    "dni": "05614396"
+  },
+  {
+    "nombres_y_apellidos": "Macedo Jugo, Ettel Margoth",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Mathios Flores, Marco Antonio",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Pashanasi Amasifuen, Beto",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Reyes Bedriñana, Magno Rosendo",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Ruiz de del Águila, Esther",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0002-0781-1784",
+    "dni": "05589801"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Reátegui, Esther",
+    "id_facultad": "15",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Tello Sandoval, Segundo Saúl",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0002-7841-6634",
+    "dni": "05584077"
+  },
+  {
+    "nombres_y_apellidos": "Van Heurck de Romero, Lourdes Mariella",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0002-4937-1342",
+    "dni": "08190013"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Macedo, Hernando",
+    "id_facultad": "15",
+    "orcid": "https://orcid.org/0000-0003-1803-6397",
+    "dni": "05262697"
+  },
+  {
+    "nombres_y_apellidos": "Fernández Sánchez, Juana Evangelista",
+    "id_facultad": "16",
+    "orcid": "",
+    "dni": ""
+  },
+  {
+    "nombres_y_apellidos": "Garay Vasquez, Herless Edson",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0009-0007-6123-3579",
+    "dni": "40191003"
+  },
+  {
+    "nombres_y_apellidos": "Salinas Berrocal, Boris Fernando",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0001-5368-0458",
+    "dni": " 40181948"
+  },
+  {
+    "nombres_y_apellidos": "Vásquez Matute, Armando ",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0002-6726-8103",
+    "dni": "05274055"
+  },
+  {
+    "nombres_y_apellidos": "Reyna Aspajo, Becker Amilton",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0003-1898-9374",
+    "dni": "41245762"
+  },
+  {
+    "nombres_y_apellidos": "Shapiama Sánchez, Cesar Aquiles",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0009-0007-1393-2615  ",
+    "dni": "05326033"
+  },
+  {
+    "nombres_y_apellidos": "García Ayala, James",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0002-5810-7025",
+    "dni": "43008912"
+  },
+  {
+    "nombres_y_apellidos": "Carranza Del Aguila, Raúl",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0002-4472-1518",
+    "dni": "44722509"
+  },
+  {
+    "nombres_y_apellidos": "Reyna Farje Vela, Hilda Angelica",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0001-6947-6590",
+    "dni": "05378271"
+  },
+  {
+    "nombres_y_apellidos": "Salas Barrera, Erick",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0009-0005-3113-5252 ",
+    "dni": "40720548"
+  },
+  {
+    "nombres_y_apellidos": "Ríos Ferreira, Roy Elvis",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0003-2927-7540 ",
+    "dni": "41025075 "
+  },
+  {
+    "nombres_y_apellidos": "Vela de Tuesta, Luz Esther",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0001-6704-0283 ",
+    "dni": "05275739"
+  },
+  {
+    "nombres_y_apellidos": "Ruiz Rios, Christian",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0009-0006-0881-5265",
+    "dni": "43896246"
+  },
+  {
+    "nombres_y_apellidos": "Marin Garcia, Jaime",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0009-0007-0087-5957",
+    "dni": "05401015"
+  },
+  {
+    "nombres_y_apellidos": "Mayor Aparicio, Pedro Ginés",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0001-5297-792X ",
+    "dni": "PAA533809"
+  },
+  {
+    "nombres_y_apellidos": "Paredes Davila, Elvis Javier",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0003-3714-3040",
+    "dni": "44168184"
+  },
+  {
+    "nombres_y_apellidos": "Flores Llampazo, Gerardo",
+    "id_facultad": "",
+    "orcid": "https://orcid.org/0000-0001-6026-0275",
+    "dni": "45366073"
+  }
+]

@@ -7,6 +7,9 @@ class TipoTesis(models.Model):
     """Modelo para representar tipos de tesis"""
 
     nombre = models.CharField(max_length=100)
+    uri = models.URLField(max_length=200, null=True, blank=True)
+    descripcion = models.TextField(null=True, blank=True)
+    etiqueta_preferente = models.CharField(max_length=100, null=True, blank=True)
 
     class Meta:
         verbose_name = "Tipo de Tesis"

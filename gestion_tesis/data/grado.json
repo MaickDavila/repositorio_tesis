@@ -1,0 +1,37 @@
+[
+    {
+        "id": "1",
+        "nombre": "Bachiller",
+        "uri": "https://purl.org/pe-repo/renati/level#bachiller",
+        "descripcion": "Requiere haber aprobado los estudios de pregrado, así como la aprobación de un trabajo de investigac",
+        "etiqueta_preferente": "Bachiller"
+    },
+    {
+        "id": "2",
+        "nombre": "Título Profesional",
+        "uri": "https://purl.org/pe-repo/renati/level#tituloProfesional",
+        "descripcion": "Requiere del grado de Bachiller y la aprobación de una tesis o trabajo de suficiencia profesional. L",
+        "etiqueta_preferente": "Título Profesional"
+    },
+    {
+        "id": "3",
+        "nombre": "Segunda Especialidad",
+        "uri": "https://purl.org/pe-repo/renati/level#tituloSegundaEspecialidad",
+        "descripcion": "Requiere licenciatura u otro título profesional equivalente, haber aprobado los estudios de una dura",
+        "etiqueta_preferente": "Segunda Especialidad"
+    },
+    {
+        "id": "4",
+        "nombre": "Maestro",
+        "uri": "https://purl.org/pe-repo/renati/level#maestro",
+        "descripcion": "Requiere haber obtenido el grado de Bachiller, la elaboración de una tesis o trabajo de investigació",
+        "etiqueta_preferente": "Maestro"
+    },
+    {
+        "id": "5",
+        "nombre": "Doctor",
+        "uri": "https://purl.org/pe-repo/renati/level#doctor",
+        "descripcion": "Requiere haber obtenido el grado de Maestro, la aprobación de los estudios respectivos con una durac",
+        "etiqueta_preferente": "Doctor"
+    }
+]

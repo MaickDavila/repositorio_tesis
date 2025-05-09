@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "nombre": "Tesis",
+    "uri": "https://purl.org/pe-repo/renati/type#tesis",
+    "descripcion": "Modalidad de obtención del grado académico o título profesional mediante un documento que contiene u",
+    "etiqueta_preferente": "Tesis"
+  },
+  {
+    "id": 2,
+    "nombre": "Trabajo de investigación",
+    "uri": "https://purl.org/pe-repo/renati/type#trabajoDeInvestigacion",
+    "descripcion": "Modalidad de obtención del grado académico que implica el proceso de generación de conocimiento en u",
+    "etiqueta_preferente": "Trabajo de investigación"
+  },
+  {
+    "id": 3,
+    "nombre": "Trabajo de suficiencia profesional",
+    "uri": "https://purl.org/pe-repo/renati/type#trabajoDeSuficienciaProfesional",
+    "descripcion": "Modalidad de titulación que implica que el bachiller está en la capacidad de demostrar y documentar",
+    "etiqueta_preferente": "Trabajo de suficiencia profesional"
+  },
+  {
+    "id": 4,
+    "nombre": "Trabajo académico",
+    "uri": "https://purl.org/pe-repo/renati/type#trabajoAcademico",
+    "descripcion": "Modalidad de titulación que se desarrolla en el marco de un campo de estudio o área de conocimiento",
+    "etiqueta_preferente": "Trabajo académico"
+  }
+]

@@ -1,0 +1,919 @@
+[
+  {
+    "id": "1",
+    "codigo": "411026",
+    "nombre": "Contabilidad",
+    "grado_id": "1",
+    "facultad_id": "5"
+  },
+  {
+    "id": "2",
+    "codigo": "413016",
+    "nombre": "Administración",
+    "grado_id": "1",
+    "facultad_id": "5"
+  },
+  {
+    "id": "3",
+    "codigo": "416126",
+    "nombre": "Negocios Internacionales y Turismo",
+    "grado_id": "1",
+    "facultad_id": "5"
+  },
+  {
+    "id": "4",
+    "codigo": "311016",
+    "nombre": "Economía ",
+    "grado_id": "1",
+    "facultad_id": "5"
+  },
+  {
+    "id": "5",
+    "codigo": "811036",
+    "nombre": "Agronomía",
+    "grado_id": "1",
+    "facultad_id": "2"
+  },
+  {
+    "id": "6",
+    "codigo": "521236",
+    "nombre": "Ingeniería en Gestión Ambiental ",
+    "grado_id": "1",
+    "facultad_id": "2"
+  },
+  {
+    "id": "7",
+    "codigo": "831016",
+    "nombre": "Acuicultura",
+    "grado_id": "1",
+    "facultad_id": "3"
+  },
+  {
+    "id": "8",
+    "codigo": "511206",
+    "nombre": "Ciencias Biológicas",
+    "grado_id": "1",
+    "facultad_id": "3"
+  },
+  {
+    "id": "9",
+    "codigo": "315056",
+    "nombre": "Antropología Social",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "10",
+    "codigo": "151096",
+    "nombre": "Educación física con mención en formación deportiva",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "11",
+    "codigo": "111016",
+    "nombre": "Educación Inicial",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "12",
+    "codigo": "112016",
+    "nombre": "Educación Primaria",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "13",
+    "codigo": "121836",
+    "nombre": "Educación secundaria con especialidad en matemática e informática",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "14",
+    "codigo": "121846",
+    "nombre": "Educación secundaria con especialidad en matemática y física",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "15",
+    "codigo": "121746",
+    "nombre": "Educación Secundaria con especialidad en Lengua y Literatura",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "16",
+    "codigo": "121426",
+    "nombre": "Educación Secundaria con especialidad en Filosofía y Psicopedagogía",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "17",
+    "codigo": "121216",
+    "nombre": "Educación Secundaria con especialidad en Ciencias Naturales",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "18",
+    "codigo": "121266",
+    "nombre": "Educación Secundaria con especialidad en Ciencias Sociales",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "19",
+    "codigo": "121996",
+    "nombre": "Otros programas en educación secundaria",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "20",
+    "codigo": "199996",
+    "nombre": "Educación Bilingüe Intercultural (Otros programas en educación)",
+    "grado_id": "1",
+    "facultad_id": "4"
+  },
+  {
+    "id": "21",
+    "codigo": "521226",
+    "nombre": "Ingeniería en Ecología de Bosques Tropicales",
+    "grado_id": "1",
+    "facultad_id": "6"
+  },
+  {
+    "id": "22",
+    "codigo": "821046",
+    "nombre": "Ingeniería Forestal",
+    "grado_id": "1",
+    "facultad_id": "6"
+  },
+  {
+    "id": "23",
+    "codigo": "421056",
+    "nombre": "Derecho y Ciencias Políticas",
+    "grado_id": "1",
+    "facultad_id": "7"
+  },
+  {
+    "id": "24",
+    "codigo": "917046",
+    "nombre": "Farmacia y Bioquímica",
+    "grado_id": "1",
+    "facultad_id": "9"
+  },
+  {
+    "id": "25",
+    "codigo": "913016",
+    "nombre": "Enfermería",
+    "grado_id": "1",
+    "facultad_id": "8"
+  },
+  {
+    "id": "26",
+    "codigo": "918016",
+    "nombre": "Bromatología y Nutrición Humana",
+    "grado_id": "1",
+    "facultad_id": "10"
+  },
+  {
+    "id": "27",
+    "codigo": "721046",
+    "nombre": "Ingeniería en Industrias Alimentarias",
+    "grado_id": "1",
+    "facultad_id": "10"
+  },
+  {
+    "id": "28",
+    "codigo": "612156",
+    "nombre": "Ingeniería de Sistemas e Informática",
+    "grado_id": "1",
+    "facultad_id": "12"
+  },
+  {
+    "id": "29",
+    "codigo": "531026",
+    "nombre": "Ingeniería Química",
+    "grado_id": "1",
+    "facultad_id": "11"
+  },
+  {
+    "id": "30",
+    "codigo": "912016",
+    "nombre": "Medicina Humana",
+    "grado_id": "1",
+    "facultad_id": "13"
+  },
+  {
+    "id": "31",
+    "codigo": "911026",
+    "nombre": "Odontología",
+    "grado_id": "1",
+    "facultad_id": "14"
+  },
+  {
+    "id": "32",
+    "codigo": "811306",
+    "nombre": "Zootecnia",
+    "grado_id": "1",
+    "facultad_id": "15"
+  },
+  {
+    "id": "33",
+    "codigo": "021048",
+    "nombre": "Doctorado en Ciencias en Salud Pública",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "34",
+    "codigo": "913018",
+    "nombre": "Doctorado en Ciencias en Enfermería",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "35",
+    "codigo": "199018",
+    "nombre": "Doctorado en Educación ",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "36",
+    "codigo": "421018",
+    "nombre": "Doctorado en Derecho",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "37",
+    "codigo": "413078",
+    "nombre": "Doctorado en Ciencias Empresariales",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "38",
+    "codigo": "521018",
+    "nombre": "Doctorado en Ambiente y Desarrollo Sostenible",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "39",
+    "codigo": "918018",
+    "nombre": "Doctorado en Nutrición",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "40",
+    "codigo": "521048",
+    "nombre": "Doctorado en Ciencias Ambientales",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "41",
+    "codigo": "612018",
+    "nombre": "Ingeniería de sistemas",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "42",
+    "codigo": "521078",
+    "nombre": "Doctorado en Ciencias con mención en Ecología Amazónica",
+    "grado_id": "3",
+    "facultad_id": "1"
+  },
+  {
+    "id": "43",
+    "codigo": "522107",
+    "nombre": "Ciencias y tecnologías ambientales con mención en gestión y tecnología del agua",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "44",
+    "codigo": "421067",
+    "nombre": "Ciencias y tecnologías ambientales con mención en legislación y auditoría ambiental en la industria",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "45",
+    "codigo": "521457",
+    "nombre": "Ciencias y tecnologías ambientales con mención en contaminación atmosférica y calidad del aire",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "46",
+    "codigo": "521487",
+    "nombre": "Ciencias y tecnologías ambientales con mención en gestión y tratamiento de residuos",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "47",
+    "codigo": "521527",
+    "nombre": "Ciencias y tecnologías ambientales con mención en vigilancia y control ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "48",
+    "codigo": "421157",
+    "nombre": "Ciencias y tecnologías ambientales con mención en derecho ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "49",
+    "codigo": "521497",
+    "nombre": "Ciencias y tecnologías ambientales con mención en modelización ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "50",
+    "codigo": "521507",
+    "nombre": "Ciencias y Tecnologías Ambientales con mención en Química Ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "51",
+    "codigo": "522097",
+    "nombre": "Ciencias y tecnologías ambientales con mención en contaminación y calidad del agua",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "52",
+    "codigo": "521467",
+    "nombre": "Ciencias y tecnologías ambientales con mención en contaminación y calidad del suelo",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "53",
+    "codigo": "724067",
+    "nombre": "Ciencias y Tecnologías Ambientales con mención en Industria del Petróleo y Medio Ambiente",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "54",
+    "codigo": "521447",
+    "nombre": "Ciencias y tecnologías ambientales con mención en conservación de los recursos naturales",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "55",
+    "codigo": "521477",
+    "nombre": "Ciencias y tecnologías ambientales con mención en educación para la sostenibilidad",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "56",
+    "codigo": "521517",
+    "nombre": "Ciencias y tecnologías ambientales con mención en salud ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "57",
+    "codigo": "314107",
+    "nombre": "Ciencias e ingeniería con mención en relaciones comunitarias",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "58",
+    "codigo": "821057",
+    "nombre": "Ciencias forestales con mención en manejo forestal",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "59",
+    "codigo": "721067",
+    "nombre": "Ciencias en procesos alimentarios con mención en procesamiento de frutas y vegetales y procesamiento",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "60",
+    "codigo": "918107",
+    "nombre": "Gestión alimentaria con mención en nutrición",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "61",
+    "codigo": "721097",
+    "nombre": "Gestión alimentaria con mención en seguridad de la industria agroalimentaria",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "62",
+    "codigo": "612297",
+    "nombre": "Ingeniería de sistemas con mención en gerencia de la información y gestión de software",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "63",
+    "codigo": "521177",
+    "nombre": "Ciencias con mención en Ecología y Desarrollo",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "64",
+    "codigo": "831017",
+    "nombre": "Acuicultura",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "65",
+    "codigo": "521307",
+    "nombre": "Ciencias con mención en planificación y manejo de áreas naturales protegidas",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "66",
+    "codigo": "021047",
+    "nombre": "Salud Pública",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "67",
+    "codigo": "021577",
+    "nombre": "Salud familiar y comunitaria",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "68",
+    "codigo": "921027",
+    "nombre": "Ciencias de enfermería con mención en adulto y anciano",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "69",
+    "codigo": "913057",
+    "nombre": "Ciencias de enfermería con mención en materno infantil",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "70",
+    "codigo": "922027",
+    "nombre": "Ciencias de enfermería con mención en niño y adolescente",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "71",
+    "codigo": "021187",
+    "nombre": "Epidemiología y enfermedades tropicales",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "72",
+    "codigo": "131067",
+    "nombre": "Docencia universitaria",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "73",
+    "codigo": "131517",
+    "nombre": "Docencia e investigación universitaria",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "74",
+    "codigo": "191027",
+    "nombre": "Educación con mención en Gestión Educativa ",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "75",
+    "codigo": "141027",
+    "nombre": "Educación con mención en problemas de aprendizaje",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "76",
+    "codigo": "422087",
+    "nombre": "Derecho con mención en derecho civil y comercial",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "77",
+    "codigo": "421057",
+    "nombre": "Derecho con mención en ciencias penales",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "78",
+    "codigo": "413127",
+    "nombre": "Gestión empresarial",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "79",
+    "codigo": "417477",
+    "nombre": "Gestión Pública",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "80",
+    "codigo": "411017",
+    "nombre": "Auditoría",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "81",
+    "codigo": "412297",
+    "nombre": "Finanzas",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "82",
+    "codigo": "416247",
+    "nombre": "Negocios internacionales",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "83",
+    "codigo": "413207",
+    "nombre": "Administración de negocios",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "84",
+    "codigo": "811357",
+    "nombre": "Ciencias con mención en desarrollo agrario sostenible",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "85",
+    "codigo": "811107",
+    "nombre": "Agronegocios",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "86",
+    "codigo": "521227",
+    "nombre": "Ciencias en Gestión Ambiental",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "87",
+    "codigo": "722047",
+    "nombre": "Ciencias e Ingeniería con mención en Seguridad Industrial",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "88",
+    "codigo": "022047",
+    "nombre": "Ciencias e ingeniería con mención en salud ocupacional",
+    "grado_id": "2",
+    "facultad_id": "1"
+  },
+  {
+    "id": "89",
+    "codigo": "921129",
+    "nombre": "Gerontología y Geriatría                                    ",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "90",
+    "codigo": "913429",
+    "nombre": "Enfermería en Cuidados Críticos ",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "91",
+    "codigo": "913379",
+    "nombre": "Enfermería en Centro Quirúrgico",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "92",
+    "codigo": "913669",
+    "nombre": "Enfermería en Salud Mental y Psiquiatría",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "93",
+    "codigo": "913069",
+    "nombre": "Enfermería Nefrológica",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "94",
+    "codigo": "021069",
+    "nombre": "Enfermería en Emergencias y Desastres",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "95",
+    "codigo": "",
+    "nombre": "Enfermería en Enfermedades Infecciosas y Tropicales",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "96",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN UCI NEONATOLOGIA",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "97",
+    "codigo": "913359",
+    "nombre": "Enfermería en Cardiología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "98",
+    "codigo": "021089",
+    "nombre": "Enfermería en Epidemiología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "99",
+    "codigo": "913239",
+    "nombre": "Enfermería en Gestión de Central de Esterilización",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "100",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN TRAUMATOLOGIA Y ORTOPEDIA",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "101",
+    "codigo": "NO HAY COM",
+    "nombre": "Enfermería en gastroenterología y procedimientos endoscópicos ",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "102",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN PERFUSION EXTRACORPOREA,CIRUGIA CARDIACA Y VASCULAR",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "103",
+    "codigo": "922239",
+    "nombre": "Enfermería en Pediatría",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "104",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN SALUD DEL ADULTO",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "105",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN CRECIMIENTO Y DESARROLLO DEL NIÑO Y ESTIMULACION DE LA PRIMERA INFANCIA",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "106",
+    "codigo": "913629",
+    "nombre": "Enfermería en oncología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "107",
+    "codigo": "021139",
+    "nombre": "Enfermería en salud pública y comunitaria",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "108",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN POLITICA Y GESTION DE LA SALUD DE ENFERMERIA",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "109",
+    "codigo": "922179",
+    "nombre": "Enfermería en salud del niño y adolescente",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "110",
+    "codigo": "021109",
+    "nombre": "Enfermería en salud familiar y comunitaria",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "111",
+    "codigo": "NO HAY COM",
+    "nombre": "Enfermería en Administración y gerencia en salud",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "112",
+    "codigo": "NO HAY COM",
+    "nombre": "ENFERMERIA EN GINECOLOGIA",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "113",
+    "codigo": "022019",
+    "nombre": "Enfermería en salud ocupacional",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "114",
+    "codigo": "922219",
+    "nombre": "Enfermería en neonatología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "115",
+    "codigo": "913999",
+    "nombre": "Otros programas en enfermería",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "116",
+    "codigo": "912399",
+    "nombre": "Ginecología y obstetricia",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "117",
+    "codigo": "912859",
+    "nombre": "Pediatría",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "118",
+    "codigo": "021259",
+    "nombre": "Medicina familiar y comunitaria",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "119",
+    "codigo": "912039",
+    "nombre": "Anestesiología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "120",
+    "codigo": "021239",
+    "nombre": "Medicina de enfermedades infecciosas y tropicales",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "121",
+    "codigo": "912199",
+    "nombre": "Cirugía general",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "122",
+    "codigo": "912599",
+    "nombre": "Medicina interna",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "123",
+    "codigo": "912809",
+    "nombre": "Ortopedia y traumatología",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "124",
+    "codigo": "021229",
+    "nombre": "Medicina de emergencias y desastres",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "125",
+    "codigo": "911049",
+    "nombre": "Carielogía y endodoncia",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "126",
+    "codigo": "911269",
+    "nombre": "Ortodoncia y ortopedia maxilar",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "127",
+    "codigo": "911289",
+    "nombre": "Periodoncia",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "128",
+    "codigo": "199049",
+    "nombre": "Enseñanza de formación ciudadana y cívica ",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "129",
+    "codigo": "NO HAY COM",
+    "nombre": "Enseñanza de historia geografía y economía",
+    "grado_id": "4",
+    "facultad_id": "1"
+  },
+  {
+    "id": "130",
+    "codigo": "NO HAY COM",
+    "nombre": "Artículos científicos",
+    "grado_id": "5",
+    "facultad_id": "17"
+  },
+  {
+    "id": "131",
+    "codigo": "NO HAY COM",
+    "nombre": "Libros, Monografías, Folletos, etc.",
+    "grado_id": "5",
+    "facultad_id": "17"
+  }
+]

@@ -1,0 +1,906 @@
+[
+  {
+    "id": "1",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "38",
+    "descripcion": "Ambiente y Desarrollo Sostenible",
+    "uri": "20.500.12737/8095"
+  },
+  {
+    "id": "2",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "40",
+    "descripcion": "Ciencias Ambientales",
+    "uri": "20.500.12737/8096"
+  },
+  {
+    "id": "3",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "42",
+    "descripcion": "Ciencias con mención en Ecología Amazónica",
+    "uri": "20.500.12737/8097"
+  },
+  {
+    "id": "4",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "37",
+    "descripcion": "Ciencias Empresariales",
+    "uri": "20.500.12737/8098"
+  },
+  {
+    "id": "5",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "34",
+    "descripcion": "Ciencias en Enfermería",
+    "uri": "20.500.12737/8099"
+  },
+  {
+    "id": "6",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "21048",
+    "descripcion": "Ciencias en Salud Pública",
+    "uri": "20.500.12737/8104"
+  },
+  {
+    "id": "7",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "36",
+    "descripcion": "Derecho",
+    "uri": "20.500.12737/8100"
+  },
+  {
+    "id": "8",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "35",
+    "descripcion": "Educación",
+    "uri": "20.500.12737/8101"
+  },
+  {
+    "id": "9",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "41",
+    "descripcion": "Ingeniería de Sistemas",
+    "uri": "20.500.12737/8102"
+  },
+  {
+    "id": "10",
+    "nivel_id": "5",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "39",
+    "descripcion": "Nutrición",
+    "uri": "20.500.12737/8103"
+  },
+  {
+    "id": "11",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "85",
+    "descripcion": "Agronegocios",
+    "uri": "20.500.12737/9424"
+  },
+  {
+    "id": "12",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "64",
+    "descripcion": "Acuicultura",
+    "uri": "20.500.12737/8223"
+  },
+  {
+    "id": "13",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "80",
+    "descripcion": "Auditoría",
+    "uri": "20.500.12737/8788"
+  },
+  {
+    "id": "14",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "84",
+    "descripcion": "Ciencias con mención en Desarrollo Agrario Sostenible ",
+    "uri": "20.500.12737/9229"
+  },
+  {
+    "id": "15",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "63",
+    "descripcion": "Ciencias con mención en Ecología y Desarrollo",
+    "uri": "20.500.12737/8143"
+  },
+  {
+    "id": "16",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "87",
+    "descripcion": "Ciencias e Ingeniería con mención en Seguridad Industrial",
+    "uri": "20.500.12737/7963"
+  },
+  {
+    "id": "17",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "87",
+    "descripcion": "Ciencias e Ingeniería con mención en Seguridad Industrial",
+    "uri": "20.500.12737/8276"
+  },
+  {
+    "id": "18",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "86",
+    "descripcion": "Ciencias en Gestión Ambiental",
+    "uri": "20.500.12737/8114"
+  },
+  {
+    "id": "19",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "86",
+    "descripcion": "Ciencias en Gestión Ambiental",
+    "uri": "20.500.12737/8115"
+  },
+  {
+    "id": "20",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "53",
+    "descripcion": "Ciencias y Tecnologías Ambientales con mención en Industria del Petróleo y Medio Ambiente",
+    "uri": "20.500.12737/8278"
+  },
+  {
+    "id": "21",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "53",
+    "descripcion": "Ciencias y Tecnologías Ambientales con mención en Industria del Petróleo y Medio Ambiente",
+    "uri": "20.500.12737/9503"
+  },
+  {
+    "id": "22",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "50",
+    "descripcion": "Ciencias y Tecnologías Ambientales con mención en Química Ambiental",
+    "uri": "20.500.12737/8790"
+  },
+  {
+    "id": "23",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "73",
+    "descripcion": "Docencia e Investigación Universitaria",
+    "uri": "20.500.12737/8539"
+  },
+  {
+    "id": "24",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "72",
+    "descripcion": "Docencia Universitaria",
+    "uri": "20.500.12737/8399"
+  },
+  {
+    "id": "25",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "72",
+    "descripcion": "Docencia Universitaria",
+    "uri": "20.500.12737/8280"
+  },
+  {
+    "id": "26",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "74",
+    "descripcion": "Educación con mención en Gestión Educativa",
+    "uri": "20.500.12737/8116"
+  },
+  {
+    "id": "27",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "74",
+    "descripcion": "Educación con mención en Gestión Educativa",
+    "uri": "20.500.12737/8117"
+  },
+  {
+    "id": "28",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "75",
+    "descripcion": "Educación con mención en Problemas de Aprendizaje",
+    "uri": "20.500.12737/9635"
+  },
+  {
+    "id": "29",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "81",
+    "descripcion": "Finanzas",
+    "uri": "20.500.12737/8802"
+  },
+  {
+    "id": "30",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "78",
+    "descripcion": "Gestión Empresarial",
+    "uri": "20.500.12737/8059"
+  },
+  {
+    "id": "31",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "78",
+    "descripcion": "Gestión Empresarial",
+    "uri": "20.500.12737/8459"
+  },
+  {
+    "id": "32",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "79",
+    "descripcion": "Gestión Pública",
+    "uri": "20.500.12737/8084"
+  },
+  {
+    "id": "33",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "79",
+    "descripcion": "Gestión Pública",
+    "uri": "20.500.12737/9343"
+  },
+  {
+    "id": "34",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "62",
+    "descripcion": "Ingeniería de Sistemas con mención en Gerencia de la Información y Gestión de Software",
+    "uri": "20.500.12737/9207"
+  },
+  {
+    "id": "35",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "62",
+    "descripcion": "Ingeniería de Sistemas con mención en Gerencia de la Información y Gestión de Software",
+    "uri": "20.500.12737/9206"
+  },
+  {
+    "id": "36",
+    "nivel_id": "4",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "21047",
+    "descripcion": "Salud Pública",
+    "uri": "20.500.12737/8118"
+  },
+  {
+    "id": "37",
+    "nivel_id": "4",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "21048",
+    "descripcion": "Salud Pública",
+    "uri": "20.500.12737/8119"
+  },
+  {
+    "id": "38",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "5",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3140"
+  },
+  {
+    "id": "39",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "5",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3142"
+  },
+  {
+    "id": "40",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "6",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3144"
+  },
+  {
+    "id": "41",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "7",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3146"
+  },
+  {
+    "id": "42",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "8",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3148"
+  },
+  {
+    "id": "43",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "8",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3183"
+  },
+  {
+    "id": "44",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "9",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3151"
+  },
+  {
+    "id": "45",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "9",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3153"
+  },
+  {
+    "id": "46",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "20",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3156"
+  },
+  {
+    "id": "47",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "20",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3158"
+  },
+  {
+    "id": "48",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "10",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3161"
+  },
+  {
+    "id": "49",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "10",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3163"
+  },
+  {
+    "id": "50",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "11",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3166"
+  },
+  {
+    "id": "51",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "11",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3168"
+  },
+  {
+    "id": "52",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "12",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3171"
+  },
+  {
+    "id": "53",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "12",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3173"
+  },
+  {
+    "id": "54",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "13",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3177"
+  },
+  {
+    "id": "55",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "14",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3179"
+  },
+  {
+    "id": "56",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "15",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/7798"
+  },
+  {
+    "id": "57",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "2",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3182"
+  },
+  {
+    "id": "58",
+    "nivel_id": "1",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "2",
+    "descripcion": "Trabajo de Investigación",
+    "uri": "20.500.12737/6563"
+  },
+  {
+    "id": "59",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "2",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3183"
+  },
+  {
+    "id": "60",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "1",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3185"
+  },
+  {
+    "id": "61",
+    "nivel_id": "1",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "1",
+    "descripcion": "Trabajo de Investigación",
+    "uri": "20.500.12737/6569"
+  },
+  {
+    "id": "62",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "1",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3186"
+  },
+  {
+    "id": "63",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "4",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3188"
+  },
+  {
+    "id": "64",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "4",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3189"
+  },
+  {
+    "id": "65",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "3",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3191"
+  },
+  {
+    "id": "66",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "3",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3192"
+  },
+  {
+    "id": "67",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "21",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3197"
+  },
+  {
+    "id": "68",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "22",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3194"
+  },
+  {
+    "id": "69",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "22",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3335"
+  },
+  {
+    "id": "70",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "23",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3200"
+  },
+  {
+    "id": "71",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "23",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3201"
+  },
+  {
+    "id": "72",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "25",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3203"
+  },
+  {
+    "id": "73",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "25",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3205"
+  },
+  {
+    "id": "74",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "115",
+    "descripcion": "Enfermería en Crecimiento y Desarrollo del Niño y Estimulación de Primera Infancia",
+    "uri": "20.500.12737/9821"
+  },
+  {
+    "id": "75",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "91",
+    "descripcion": "Enfermería en Centro Quirúrgico",
+    "uri": "20.500.12737/7973"
+  },
+  {
+    "id": "76",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "90",
+    "descripcion": "Enfermería en Cuidados Críticos",
+    "uri": "20.500.12737/7975"
+  },
+  {
+    "id": "77",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "21069",
+    "descripcion": "Enfermería en Emergencias y Desastres",
+    "uri": "20.500.12737/8826"
+  },
+  {
+    "id": "78",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "115",
+    "descripcion": "Enfermería en Enfermedades Infecciosas y Tropicales",
+    "uri": "20.500.12737/9183"
+  },
+  {
+    "id": "79",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "93",
+    "descripcion": "Enfermería Nefrológica",
+    "uri": "20.500.12737/8251"
+  },
+  {
+    "id": "80",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "93",
+    "descripcion": "Enfermería en Pediatría",
+    "uri": "20.500.12737/9415"
+  },
+  {
+    "id": "81",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "24",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3207"
+  },
+  {
+    "id": "82",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "26",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3125"
+  },
+  {
+    "id": "83",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "26",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/5867"
+  },
+  {
+    "id": "84",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "27",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3210"
+  },
+  {
+    "id": "85",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "27",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3213"
+  },
+  {
+    "id": "86",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "29",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3216"
+  },
+  {
+    "id": "87",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "29",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3488"
+  },
+  {
+    "id": "88",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "28",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3220"
+  },
+  {
+    "id": "89",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "28",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3222"
+  },
+  {
+    "id": "90",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "30",
+    "descripcion": "Segunda Especialidad",
+    "uri": "20.500.12737/6683"
+  },
+  {
+    "id": "91",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "30",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3129"
+  },
+  {
+    "id": "92",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "30",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/6876"
+  },
+  {
+    "id": "93",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "119",
+    "descripcion": "Anestesiología",
+    "uri": "20.500.12737/8192"
+  },
+  {
+    "id": "94",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "121",
+    "descripcion": "Cirugía General",
+    "uri": "20.500.12737/8565"
+  },
+  {
+    "id": "95",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "116",
+    "descripcion": "Ginecología y Obstetricia",
+    "uri": "20.500.12737/7800"
+  },
+  {
+    "id": "96",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "124",
+    "descripcion": "Medicina de Emergencias y Desastres",
+    "uri": "20.500.12737/8791"
+  },
+  {
+    "id": "97",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "120",
+    "descripcion": "Medicina de Enfermedades Infecciosas y Tropicales",
+    "uri": "20.500.12737/8191"
+  },
+  {
+    "id": "98",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "118",
+    "descripcion": "Medicina Familiar y Comunitaria",
+    "uri": "20.500.12737/7802"
+  },
+  {
+    "id": "99",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "",
+    "descripcion": "Medicina Familiar y Comunitaria",
+    "uri": "20.500.12737/7801"
+  },
+  {
+    "id": "100",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "122",
+    "descripcion": "Medicina Interna",
+    "uri": "20.500.12737/8727"
+  },
+  {
+    "id": "101",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "123",
+    "descripcion": "Ortopedia y Traumatología",
+    "uri": "20.500.12737/7961"
+  },
+  {
+    "id": "102",
+    "nivel_id": "3",
+    "tipo_tesis_id": "2",
+    "codigo_disciplina": "117",
+    "descripcion": "Pediatría",
+    "uri": "20.500.12737/7795"
+  },
+  {
+    "id": "103",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "117",
+    "descripcion": "Pediatría",
+    "uri": "20.500.12737/7794"
+  },
+  {
+    "id": "104",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "117",
+    "descripcion": "Pediatría",
+    "uri": "20.500.12737/7796"
+  },
+  {
+    "id": "105",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "31",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3272"
+  },
+  {
+    "id": "106",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "125",
+    "descripcion": "Carielogía y Endodoncia",
+    "uri": "20.500.12737/7788"
+  },
+  {
+    "id": "107",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "125",
+    "descripcion": "Carielogía y Endodoncia",
+    "uri": "20.500.12737/7789"
+  },
+  {
+    "id": "108",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "126",
+    "descripcion": "Ortodoncia y Ortopedia Maxilar",
+    "uri": "20.500.12737/7790"
+  },
+  {
+    "id": "109",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "126",
+    "descripcion": "Ortodoncia y Ortopedia Maxilar",
+    "uri": "20.500.12737/7791"
+  },
+  {
+    "id": "110",
+    "nivel_id": "3",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "127",
+    "descripcion": "Periodoncia",
+    "uri": "20.500.12737/7792"
+  },
+  {
+    "id": "111",
+    "nivel_id": "3",
+    "tipo_tesis_id": "4",
+    "codigo_disciplina": "911290",
+    "descripcion": "Periodoncia",
+    "uri": "20.500.12737/7793"
+  },
+  {
+    "id": "112",
+    "nivel_id": "2",
+    "tipo_tesis_id": "1",
+    "codigo_disciplina": "32",
+    "descripcion": "Tesis",
+    "uri": "20.500.12737/3226"
+  },
+  {
+    "id": "113",
+    "nivel_id": "2",
+    "tipo_tesis_id": "3",
+    "codigo_disciplina": "32",
+    "descripcion": "Trabajo de Suficiencia Profesional",
+    "uri": "20.500.12737/3228"
+  }
+]

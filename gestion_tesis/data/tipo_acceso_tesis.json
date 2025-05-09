@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "nombre": "info:eu-repo/semantics/openAccess"
+  },
+  {
+    "id": "2",
+    "nombre": "info:eu-repo/semantics/closedAccess"
+  },
+  {
+    "id": "3",
+    "nombre": "info:eu-repo/semantics/restrictedAccess"
+  },
+  {
+    "id": "4",
+    "nombre": "info:eu-repo/semantics/embargoedAccess"
+  }
+]

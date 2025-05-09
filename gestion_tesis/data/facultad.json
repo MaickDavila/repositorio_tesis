@@ -1,0 +1,70 @@
+[
+  {
+    "id": "1",
+    "nombre": "Escuela de Postgrado"
+  },
+  {
+    "id": "2",
+    "nombre": "Agronomía"
+  },
+  {
+    "id": "3",
+    "nombre": "Ciencias Biológicas"
+  },
+  {
+    "id": "4",
+    "nombre": "Ciencias de la Educación y Humanidades"
+  },
+  {
+    "id": "5",
+    "nombre": "Ciencias Económicas y de Negocios"
+  },
+  {
+    "id": "6",
+    "nombre": "Ciencias Forestales"
+  },
+  {
+    "id": "7",
+    "nombre": "Derecho y Ciencias Políticas"
+  },
+  {
+    "id": "8",
+    "nombre": "Enfermería"
+  },
+  {
+    "id": "9",
+    "nombre": "Farmacia y Bioquimica"
+  },
+  {
+    "id": "10",
+    "nombre": "Industrias Alimentarias"
+  },
+  {
+    "id": "11",
+    "nombre": "Ingeniería Química"
+  },
+  {
+    "id": "12",
+    "nombre": "Ingeniería de Sistemas e Informática"
+  },
+  {
+    "id": "13",
+    "nombre": "Medicina Humana"
+  },
+  {
+    "id": "14",
+    "nombre": "Odontologia"
+  },
+  {
+    "id": "15",
+    "nombre": "Zootecnia"
+  },
+  {
+    "id": "16",
+    "nombre": "Fondo Editorial Universitario"
+  },
+  {
+    "id": "17",
+    "nombre": "Otras publicaciones"
+  }
+]

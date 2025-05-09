@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1",
+    "nombre": "PREGRADO"
+  },
+  {
+    "id": "2",
+    "nombre": "MAESTRIAS"
+  },
+  {
+    "id": "3",
+    "nombre": "DOCTORADO"
+  },
+  {
+    "id": "4",
+    "nombre": "SEGUNDA ESPECIALIDAD"
+  },
+  {
+    "id": "5",
+    "nombre": "OTRAS PUBLICACIONES"
+  }
+]
