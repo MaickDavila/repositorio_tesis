@@ -43,6 +43,7 @@ class TesisForm(forms.ModelForm):
             "tipo_acceso",
             "licencia",
             "tipo_publicacion",
+            "ocde",
         ]
         widgets = {
             "titulo": forms.TextInput(
@@ -134,6 +135,12 @@ class TesisForm(forms.ModelForm):
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione el tipo de publicación",
+                }
+            ),
+            "ocde": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione el OCDE",
                 }
             ),
         }

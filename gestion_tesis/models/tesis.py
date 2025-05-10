@@ -1,6 +1,7 @@
 from django.db import models
 
 from gestion_tesis.models.licencia import Licencia
+from gestion_tesis.models.ocde import OCDE
 from gestion_tesis.models.tipo_acceso_tesis import TipoAccesoTesis
 from gestion_tesis.models.tipo_publicacion import TipoPublicacion
 from .autor import Autor
@@ -73,6 +74,13 @@ class Tesis(models.Model):
     )
     tipo_publicacion = models.ForeignKey(
         TipoPublicacion,
+        on_delete=models.PROTECT,
+        related_name="tesis",
+        null=True,
+        blank=True,
+    )
+    ocde = models.ForeignKey(
+        OCDE,
         on_delete=models.PROTECT,
         related_name="tesis",
         null=True,
