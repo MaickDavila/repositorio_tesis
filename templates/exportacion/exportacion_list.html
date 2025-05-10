@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Historial de Exportaciones{% endblock %}
+{% block title %}Historial de Exportaciones{% endblock title %}
 
 {% block extra_css %}
 <style>
@@ -42,7 +42,7 @@
         color: #34a853;
     }
 </style>
-{% endblock %}
+{% endblock extra_css %}
 
 {% block content %}
 <div class="container mt-4">
@@ -222,7 +222,7 @@
         </div>
     {% endif %}
 </div>
-{% endblock %}
+{% endblock content %}
 
 {% block extra_js %}
 <script>
@@ -389,4 +389,4 @@
         });
     });
 </script>
-{% endblock %} 
+{% endblock extra_js %} 

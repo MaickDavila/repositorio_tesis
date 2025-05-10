@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Detalle de Exportación{% endblock %}
+{% block title %}Detalle de Exportación{% endblock title %}
 
 {% block extra_css %}
 <style>
@@ -23,7 +23,7 @@
         color: #34a853;
     }
 </style>
-{% endblock %}
+{% endblock extra_css %}
 
 {% block content %}
 <div class="container mt-4">
@@ -123,4 +123,4 @@
         </div>
     </div>
 </div>
-{% endblock %} 
+{% endblock content %}

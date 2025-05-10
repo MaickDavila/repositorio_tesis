@@ -1,7 +1,7 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}Exportar Tesis{% endblock %}
+{% block title %}Exportar Tesis{% endblock title %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'vendor/select2/css/select2.min.css' %}">
@@ -23,7 +23,7 @@
         min-height: calc(1.5em + 0.75rem + 2px);
     }
 </style>
-{% endblock %}
+{% endblock extra_css %}
 
 {% block content %}
 <div class="container mt-4">
@@ -98,7 +98,7 @@
         </div>
     </div>
 </div>
-{% endblock %}
+{% endblock content %}
 
 {% block extra_js %}
 <script src="{% static 'vendor/select2/js/select2.full.min.js' %}"></script>
@@ -127,4 +127,4 @@
         });
     });
 </script>
-{% endblock %} 
+{% endblock extra_js %} 
