@@ -17,6 +17,7 @@ from .models import (
     Licencia,
     OCDE,
     Coleccion,
+    TipoPublicacion,
 )
 
 
@@ -91,6 +92,8 @@ class TesisAdmin(admin.ModelAdmin):
         "disciplina",
         "tipo",
         "grado",
+        "tipo_acceso",
+        "licencia",
     )
     search_fields = ("titulo",)
     filter_horizontal = ("autores", "asesores", "jurados")
@@ -114,7 +117,7 @@ class TesisAdmin(admin.ModelAdmin):
                 )
             },
         ),
-        ("Estado", {"fields": ("estado",)}),
+        ("Estado y Acceso", {"fields": ("estado", "tipo_acceso", "licencia")}),
     )
 
 
@@ -155,7 +158,6 @@ class LicenciaAdmin(admin.ModelAdmin):
 class OCDEAdmin(admin.ModelAdmin):
     list_display = ("codigo", "campos", "uri")
     search_fields = ("codigo", "campos", "uri")
-    list_filter = ("codigo",)
     ordering = ("codigo",)
 
 
@@ -164,3 +166,10 @@ class ColeccionAdmin(admin.ModelAdmin):
     list_display = ("nivel", "tipo_tesis", "codigo_disciplina", "descripcion", "uri")
     search_fields = ("nivel", "tipo_tesis", "codigo_disciplina", "descripcion", "uri")
     list_filter = ("nivel", "tipo_tesis", "codigo_disciplina")
+
+
+@admin.register(TipoPublicacion)
+class TipoPublicacionAdmin(admin.ModelAdmin):
+    list_display = ("tipo", "url")
+    search_fields = ("tipo", "url")
+    ordering = ("tipo",)

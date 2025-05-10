@@ -15,4 +15,8 @@ class TipoAccesoTesis(models.Model):
         ordering = ["nombre"]
 
     def __str__(self):
-        return self.nombre
+        return self.short_name
+
+    @property
+    def short_name(self):
+        return self.nombre.split("/")[-1]

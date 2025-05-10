@@ -1,0 +1,107 @@
+[
+    {
+        "id": "1",
+        "tipo": "Artículo",
+        "url": "info:eu-repo/semantics/article"
+    },
+    {
+        "id": "2",
+        "tipo": "Tesis de doctorado",
+        "url": "info:eu-repo/semantics/doctoralThesis"
+    },
+    {
+        "id": "3",
+        "tipo": "Tesis de maestria",
+        "url": "info:eu-repo/semantics/masterThesis"
+    },
+    {
+        "id": "4",
+        "tipo": "Reporte",
+        "url": "info:eu-repo/semantics/report"
+    },
+    {
+        "id": "5",
+        "tipo": "Tesis de pregrado",
+        "url": "info:eu-repo/semantics/bachelorThesis"
+    },
+    {
+        "id": "6",
+        "tipo": "Libro",
+        "url": "info:eu-repo/semantics/book"
+    },
+    {
+        "id": "7",
+        "tipo": "Parte de libro",
+        "url": "info:eu-repo/semantics/bookPart"
+    },
+    {
+        "id": "8",
+        "tipo": "Objeto de conferencia",
+        "url": "info:eu-repo/semantics/conferenceObject"
+    },
+    {
+        "id": "9",
+        "tipo": "Contribución a periódico",
+        "url": "info:eu-repo/semantics/contributionToPeriodical"
+    },
+    {
+        "id": "10",
+        "tipo": "Conferencia",
+        "url": "info:eu-repo/semantics/lecture"
+    },
+    {
+        "id": "11",
+        "tipo": "Monografía",
+        "url": "info:eu-repo/semantics/monograph"
+    },
+    {
+        "id": "12",
+        "tipo": "Otro",
+        "url": "info:eu-repo/semantics/other"
+    },
+    {
+        "id": "13",
+        "tipo": "Patente",
+        "url": "info:eu-repo/semantics/patent"
+    },
+    {
+        "id": "14",
+        "tipo": "Revisión",
+        "url": "info:eu-repo/semantics/review"
+    },
+    {
+        "id": "15",
+        "tipo": "Documentación técnica",
+        "url": "info:eu-repo/semantics/technicalDocumentation"
+    },
+    {
+        "id": "16",
+        "tipo": "Documento de trabajo",
+        "url": "info:eu-repo/semantics/workingPaper"
+    },
+    {
+        "id": "17",
+        "tipo": "Conjunto de datos",
+        "url": "info:pe-repo/semantics/dataset"
+    },
+    {
+        "id": "18",
+        "tipo": "Software",
+        "url": "info:pe-repo/semantics/software"
+    },
+    {
+        "id": "19",
+        "tipo": "Video",
+        "url": "info:pe-repo/semantics/video"
+    },
+    {
+        "id": "20",
+        "tipo": "Audio",
+        "url": "info:pe-repo/semantics/sound"
+    },
+    {
+        "id": "21",
+        "tipo": "Imagen",
+        "url": "info:pe-repo/semantics/stillImage"
+    }
+] 

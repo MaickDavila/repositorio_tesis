@@ -9,6 +9,9 @@ from gestion_tesis.models.tipo_tesis import TipoTesis
 from gestion_tesis.models.carrera import Carrera
 from gestion_tesis.models.facultad import Facultad
 from gestion_tesis.models.grado import Grado
+from gestion_tesis.models.tipo_acceso_tesis import TipoAccesoTesis
+from gestion_tesis.models.licencia import Licencia
+from gestion_tesis.models.tipo_publicacion import TipoPublicacion
 
 
 class TesisForm(forms.ModelForm):
@@ -17,53 +20,141 @@ class TesisForm(forms.ModelForm):
     La funcionalidad para añadir resúmenes está implementada a través de formsets
     en las vistas correspondientes.
     """
+
     class Meta:
         model = Tesis
         fields = [
-            'titulo', 
-            'anio_emision', 
-            'autores', 
-            'asesores', 
-            'jurados', 
-            'disciplina', 
-            'nivel', 
-            'tipo', 
-            'carrera', 
-            'facultad', 
-            'grado', 
-            'tesis_pdf', 
-            'formulario_autorizacion_pdf', 
-            'constancia_similitud_pdf', 
-            'acta_conformidad_pdf',
-            'estado'
+            "titulo",
+            "anio_emision",
+            "autores",
+            "asesores",
+            "jurados",
+            "disciplina",
+            "nivel",
+            "tipo",
+            "carrera",
+            "facultad",
+            "grado",
+            "tesis_pdf",
+            "formulario_autorizacion_pdf",
+            "constancia_similitud_pdf",
+            "acta_conformidad_pdf",
+            "estado",
+            "tipo_acceso",
+            "licencia",
+            "tipo_publicacion",
         ]
         widgets = {
-            'titulo': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Título de la tesis'}),
-            'anio_emision': forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Año de emisión'}),
-            'autores': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los autores'}),
-            'asesores': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los asesores'}),
-            'jurados': forms.SelectMultiple(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione los jurados'}),
-            'disciplina': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una disciplina'}),
-            'nivel': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un nivel'}),
-            'tipo': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un tipo de tesis'}),
-            'carrera': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una carrera'}),
-            'facultad': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione una facultad'}),
-            'grado': forms.Select(attrs={'class': 'form-control select2', 'data-placeholder': 'Seleccione un grado'}),
-            'tesis_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
-            'formulario_autorizacion_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
-            'constancia_similitud_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
-            'acta_conformidad_pdf': forms.FileInput(attrs={'class': 'form-control', 'accept': 'application/pdf'}),
-            'estado': forms.Select(attrs={'class': 'form-control select2'}),
+            "titulo": forms.TextInput(
+                attrs={"class": "form-control", "placeholder": "Título de la tesis"}
+            ),
+            "anio_emision": forms.NumberInput(
+                attrs={"class": "form-control", "placeholder": "Año de emisión"}
+            ),
+            "autores": forms.SelectMultiple(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione los autores",
+                }
+            ),
+            "asesores": forms.SelectMultiple(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione los asesores",
+                }
+            ),
+            "jurados": forms.SelectMultiple(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione los jurados",
+                }
+            ),
+            "disciplina": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione una disciplina",
+                }
+            ),
+            "nivel": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione un nivel",
+                }
+            ),
+            "tipo": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione un tipo de tesis",
+                }
+            ),
+            "carrera": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione una carrera",
+                }
+            ),
+            "facultad": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione una facultad",
+                }
+            ),
+            "grado": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione un grado",
+                }
+            ),
+            "tesis_pdf": forms.FileInput(
+                attrs={"class": "form-control", "accept": "application/pdf"}
+            ),
+            "formulario_autorizacion_pdf": forms.FileInput(
+                attrs={"class": "form-control", "accept": "application/pdf"}
+            ),
+            "constancia_similitud_pdf": forms.FileInput(
+                attrs={"class": "form-control", "accept": "application/pdf"}
+            ),
+            "acta_conformidad_pdf": forms.FileInput(
+                attrs={"class": "form-control", "accept": "application/pdf"}
+            ),
+            "estado": forms.Select(attrs={"class": "form-control select2"}),
+            "tipo_acceso": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione el tipo de acceso",
+                }
+            ),
+            "licencia": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione la licencia",
+                }
+            ),
+            "tipo_publicacion": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione el tipo de publicación",
+                }
+            ),
         }
-        
+
     def __init__(self, *args, **kwargs):
         super(TesisForm, self).__init__(*args, **kwargs)
         # Hacer algunos campos opcionales
-        self.fields['estado'].required = False
-        
+        self.fields["estado"].required = False
+        self.fields["tipo_acceso"].required = False
+        self.fields["licencia"].required = False
+        self.fields["tipo_publicacion"].required = False
+        # mostrar solo los tipos de publicacion que son visibles
+        self.fields["tipo_publicacion"].queryset = TipoPublicacion.get_actives()
+
         # Añadir clases adicionales para los campos de archivo
-        for field_name in ['tesis_pdf', 'formulario_autorizacion_pdf', 'constancia_similitud_pdf', 'acta_conformidad_pdf']:
-            self.fields[field_name].widget.attrs.update({
-                'class': 'form-control file-upload-input',
-                'data-preview': 'true'
-            })
+        for field_name in [
+            "tesis_pdf",
+            "formulario_autorizacion_pdf",
+            "constancia_similitud_pdf",
+            "acta_conformidad_pdf",
+        ]:
+            self.fields[field_name].widget.attrs.update(
+                {"class": "form-control file-upload-input", "data-preview": "true"}
+            )

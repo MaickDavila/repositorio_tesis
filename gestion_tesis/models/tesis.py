@@ -1,4 +1,8 @@
 from django.db import models
+
+from gestion_tesis.models.licencia import Licencia
+from gestion_tesis.models.tipo_acceso_tesis import TipoAccesoTesis
+from gestion_tesis.models.tipo_publicacion import TipoPublicacion
 from .autor import Autor
 from .asesor import Asesor
 from .jurado import Jurado
@@ -13,51 +17,89 @@ from .utils import tesis_file_path
 
 class Tesis(models.Model):
     """Modelo principal para almacenar tesis"""
+
     ESTADO_CHOICES = (
-        ('pendiente', 'Pendiente'),
-        ('aprobada', 'Aprobada'),
-        ('observada', 'Observada'),
+        ("pendiente", "Pendiente"),
+        ("aprobada", "Aprobada"),
+        ("observada", "Observada"),
     )
-    
+
     titulo = models.CharField(max_length=200)
     anio_emision = models.PositiveIntegerField()
-    
+
     # Relaciones
-    autores = models.ManyToManyField(Autor, related_name='tesis')
-    asesores = models.ManyToManyField(Asesor, related_name='tesis_asesoradas')
-    jurados = models.ManyToManyField(Jurado, related_name='tesis_evaluadas')
-    disciplina = models.ForeignKey(Disciplina, on_delete=models.PROTECT, related_name='tesis')
-    nivel = models.ForeignKey(Nivel, on_delete=models.PROTECT, related_name='tesis')
-    tipo = models.ForeignKey(TipoTesis, on_delete=models.PROTECT, related_name='tesis')
-    carrera = models.ForeignKey(Carrera, on_delete=models.PROTECT, related_name='tesis')
-    facultad = models.ForeignKey(Facultad, on_delete=models.PROTECT, related_name='tesis')
-    grado = models.ForeignKey(Grado, on_delete=models.PROTECT, related_name='tesis')
-    
+    autores = models.ManyToManyField(Autor, related_name="tesis")
+    asesores = models.ManyToManyField(Asesor, related_name="tesis_asesoradas")
+    jurados = models.ManyToManyField(Jurado, related_name="tesis_evaluadas")
+    disciplina = models.ForeignKey(
+        Disciplina, on_delete=models.PROTECT, related_name="tesis"
+    )
+    nivel = models.ForeignKey(Nivel, on_delete=models.PROTECT, related_name="tesis")
+    tipo = models.ForeignKey(TipoTesis, on_delete=models.PROTECT, related_name="tesis")
+    carrera = models.ForeignKey(Carrera, on_delete=models.PROTECT, related_name="tesis")
+    facultad = models.ForeignKey(
+        Facultad, on_delete=models.PROTECT, related_name="tesis"
+    )
+    grado = models.ForeignKey(Grado, on_delete=models.PROTECT, related_name="tesis")
+
     # Archivos
     tesis_pdf = models.FileField(upload_to=tesis_file_path)
     formulario_autorizacion_pdf = models.FileField(upload_to=tesis_file_path)
     constancia_similitud_pdf = models.FileField(upload_to=tesis_file_path)
     acta_conformidad_pdf = models.FileField(upload_to=tesis_file_path)
-    
+
     # Estado y fechas
-    estado = models.CharField(max_length=10, choices=ESTADO_CHOICES, default='pendiente')
+    estado = models.CharField(
+        max_length=10, choices=ESTADO_CHOICES, default="pendiente"
+    )
     fecha_creacion = models.DateTimeField(auto_now_add=True)
-    
+
+    # campos adicionales: TipoAccesoTesis
+    tipo_acceso = models.ForeignKey(
+        TipoAccesoTesis,
+        on_delete=models.PROTECT,
+        related_name="tesis_acceso",
+        null=True,
+        blank=True,
+        default=1,
+    )
+    licencia = models.ForeignKey(
+        Licencia,
+        on_delete=models.PROTECT,
+        related_name="tesis_licencia",
+        null=True,
+        blank=True,
+        default=1,
+    )
+    tipo_publicacion = models.ForeignKey(
+        TipoPublicacion,
+        on_delete=models.PROTECT,
+        related_name="tesis",
+        null=True,
+        blank=True,
+    )
+
     class Meta:
         verbose_name = "Tesis"
         verbose_name_plural = "Tesis"
-        ordering = ['-fecha_creacion']
-    
+        ordering = ["-fecha_creacion"]
+
     def __str__(self):
         return self.titulo
-        
+
     def fue_exportada(self):
         """Verifica si la tesis ya ha sido exportada al menos una vez"""
         from .exportacion import TesisExportada
+
         return TesisExportada.objects.filter(tesis=self).exists()
-        
+
     def ultima_exportacion(self):
         """Retorna la fecha de la última exportación de esta tesis"""
         from .exportacion import TesisExportada
-        ultima = TesisExportada.objects.filter(tesis=self).order_by('-fecha_exportacion').first()
+
+        ultima = (
+            TesisExportada.objects.filter(tesis=self)
+            .order_by("-fecha_exportacion")
+            .first()
+        )
         return ultima.fecha_exportacion if ultima else None

@@ -39,17 +39,12 @@ class Command(BaseCommand):
                             if item.get("tipo_tesis_id")
                             else None
                         )
-                        disciplina = (
-                            Disciplina.objects.get(codigo=item["codigo_disciplina"])
-                            if item.get("codigo_disciplina")
-                            else None
-                        )
 
                         Coleccion.objects.create(
                             id=item["id"],
                             nivel=nivel,
                             tipo_tesis=tipo_tesis,
-                            codigo_disciplina=disciplina,
+                            codigo_disciplina=item.get("codigo_disciplina"),
                             descripcion=item.get("descripcion"),
                             uri=item.get("uri"),
                         )

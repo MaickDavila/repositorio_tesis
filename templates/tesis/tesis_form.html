@@ -13,7 +13,7 @@
 
 {% block content %}
 <!-- Template oculto para las opciones de idioma -->
-<div id="idioma-template" class="idioma-template">
+<div id="idioma-template" class="idioma-template d-none">
     {{ resumen_formset.0.idioma }}
 </div>
 
@@ -163,6 +163,33 @@
                                     </div>
                                     <div class="invalid-feedback">{{ form.jurados.errors }}</div>
                                     <small class="form-text text-muted">Seleccione los miembros del jurado de la tesis</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Estado y Acceso -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-lock me-2"></i>Acceso/Licencia/Tipo Publicación</h3>
+                            <div class="row g-3">
+                                <div class="col-md-3 mb-3">
+                                    <label for="{{ form.tipo_acceso.id_for_label }}" class="form-label">Tipo de Acceso</label>
+                                    {{ form.tipo_acceso }}
+                                    <div class="invalid-feedback">{{ form.tipo_acceso.errors }}</div>
+                                    <small class="form-text text-muted">Seleccione el tipo de acceso para la tesis</small>
+                                </div>
+                                
+                                <div class="col-md-3 mb-3">
+                                    <label for="{{ form.licencia.id_for_label }}" class="form-label">Licencia</label>
+                                    {{ form.licencia }}
+                                    <div class="invalid-feedback">{{ form.licencia.errors }}</div>
+                                    <small class="form-text text-muted">Seleccione la licencia aplicable</small>
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label for="{{ form.tipo_publicacion.id_for_label }}" class="form-label">Tipo de Publicación</label>
+                                    {{ form.tipo_publicacion }}
+                                    <div class="invalid-feedback">{{ form.tipo_publicacion.errors }}</div>
+                                    <small class="form-text text-muted">Seleccione el tipo de publicación según DRIVER 2.0</small>
                                 </div>
                             </div>
                         </div>

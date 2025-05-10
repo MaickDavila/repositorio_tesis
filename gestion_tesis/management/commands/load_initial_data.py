@@ -18,6 +18,7 @@ class Command(BaseCommand):
             "load_disciplina",
             "load_asesor",
             "load_coleccion",
+            "load_tipo_publicacion",
         ]
 
         for command in commands:

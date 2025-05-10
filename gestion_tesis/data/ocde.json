@@ -1,1634 +1,1616 @@
 [
   {
-    "id": "1",
-    "codigo": "1.00.00",
-    "campos": " Ciencias naturales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.00.00"
+      "id": "1",
+      "codigo": "1.00.00",
+      "campos": " Ciencias naturales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.00.00"
   },
   {
-    "id": "2",
-    "codigo": "1.01.00",
-    "campos": " Matemáticas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.01.00"
+      "id": "2",
+      "codigo": "1.01.00",
+      "campos": " Matemáticas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.01.00"
   },
   {
-    "id": "3",
-    "codigo": "1.01.01",
-    "campos": " Matemáticas puras",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.01.01"
+      "id": "3",
+      "codigo": "1.01.01",
+      "campos": " Matemáticas puras",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.01.01"
   },
   {
-    "id": "4",
-    "codigo": "1.01.02",
-    "campos": " Matemáticas aplicadas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.01.02"
+      "id": "4",
+      "codigo": "1.01.02",
+      "campos": " Matemáticas aplicadas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.01.02"
   },
   {
-    "id": "5",
-    "codigo": "1.01.03",
-    "campos": " Estadísticas, Probabilidad",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.01.03"
+      "id": "5",
+      "codigo": "1.01.03",
+      "campos": " Estadísticas, Probabilidad",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.01.03"
   },
   {
-    "id": "6",
-    "codigo": "1.02.00",
-    "campos": " Informática y Ciencias de la Información",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.02.00"
+      "id": "6",
+      "codigo": "1.02.00",
+      "campos": " Informática y Ciencias de la Información",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.02.00"
   },
   {
-    "id": "7",
-    "codigo": "1.02.01",
-    "campos": " Ciencias de la computación",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.02.01"
+      "id": "7",
+      "codigo": "1.02.01",
+      "campos": " Ciencias de la computación",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.02.01"
   },
   {
-    "id": "8",
-    "codigo": "1.02.02",
-    "campos": " Ciencias de la información",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.02.02"
+      "id": "8",
+      "codigo": "1.02.02",
+      "campos": " Ciencias de la información",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.02.02"
   },
   {
-    "id": "9",
-    "codigo": "1.02.03",
-    "campos": " Bioinformática",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.02.03"
+      "id": "9",
+      "codigo": "1.02.03",
+      "campos": " Bioinformática",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.02.03"
   },
   {
-    "id": "10",
-    "codigo": "1.03.00",
-    "campos": " Física y Astronomía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.00"
+      "id": "10",
+      "codigo": "1.03.00",
+      "campos": " Física y Astronomía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.00"
   },
   {
-    "id": "11",
-    "codigo": "1.03.01",
-    "campos": " Física atómica, molecular y química",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.01"
+      "id": "11",
+      "codigo": "1.03.01",
+      "campos": " Física atómica, molecular y química",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.01"
   },
   {
-    "id": "12",
-    "codigo": "1.03.02",
-    "campos": " Física de la materia condensada",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.02"
+      "id": "12",
+      "codigo": "1.03.02",
+      "campos": " Física de la materia condensada",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.02"
   },
   {
-    "id": "13",
-    "codigo": "1.03.03",
-    "campos": " Física de partículas, campos de la Física",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.03"
+      "id": "13",
+      "codigo": "1.03.03",
+      "campos": " Física de partículas, Campos de la Física",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.03"
   },
   {
-    "id": "14",
-    "codigo": "1.03.04",
-    "campos": " Física nuclear",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.04"
+      "id": "14",
+      "codigo": "1.03.04",
+      "campos": " Física nuclear",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.04"
   },
   {
-    "id": "15",
-    "codigo": "1.03.05",
-    "campos": " Física de plasmas y fluídos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.05"
+      "id": "15",
+      "codigo": "1.03.05",
+      "campos": " Física de plasmas y fluídos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.05"
   },
   {
-    "id": "16",
-    "codigo": "1.03.06",
-    "campos": " Óptica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.06"
+      "id": "16",
+      "codigo": "1.03.06",
+      "campos": " Óptica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.06"
   },
   {
-    "id": "17",
-    "codigo": "1.03.07",
-    "campos": " Acústica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.07"
+      "id": "17",
+      "codigo": "1.03.07",
+      "campos": " Acústica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.07"
   },
   {
-    "id": "18",
-    "codigo": "1.03.08",
-    "campos": " Astronomía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.03.08"
+      "id": "18",
+      "codigo": "1.03.08",
+      "campos": " Astronomía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.03.08"
   },
   {
-    "id": "19",
-    "codigo": "1.04.00",
-    "campos": " Química",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.00"
+      "id": "19",
+      "codigo": "1.04.00",
+      "campos": " Química",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.00"
   },
   {
-    "id": "20",
-    "codigo": "1.04.01",
-    "campos": " Química orgánica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.01"
+      "id": "20",
+      "codigo": "1.04.01",
+      "campos": " Química orgánica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.01"
   },
   {
-    "id": "21",
-    "codigo": "1.04.02",
-    "campos": " Química inorgánica, Química nuclear",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.02"
+      "id": "21",
+      "codigo": "1.04.02",
+      "campos": " Química inorgánica, Química nuclear",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.02"
   },
   {
-    "id": "22",
-    "codigo": "1.04.03",
-    "campos": " Química física",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.03"
+      "id": "22",
+      "codigo": "1.04.03",
+      "campos": " Química física",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.03"
   },
   {
-    "id": "23",
-    "codigo": "1.04.04",
-    "campos": " Ciencia de los polímeros",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.04"
+      "id": "23",
+      "codigo": "1.04.04",
+      "campos": " Ciencia de los polímeros",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.04"
   },
   {
-    "id": "24",
-    "codigo": "1.04.05",
-    "campos": " Electroquímica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.05"
+      "id": "24",
+      "codigo": "1.04.05",
+      "campos": " Electroquímica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.05"
   },
   {
-    "id": "25",
-    "codigo": "1.04.06",
-    "campos": " Química coloidal",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.06"
+      "id": "25",
+      "codigo": "1.04.06",
+      "campos": " Química coloidal",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.06"
   },
   {
-    "id": "26",
-    "codigo": "1.04.07",
-    "campos": " Química analítica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.04.07"
+      "id": "26",
+      "codigo": "1.04.07",
+      "campos": " Química analítica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.04.07"
   },
   {
-    "id": "27",
-    "codigo": "1.05.00",
-    "campos": " Ciencias de la Tierra, Ciencias ambientales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.00"
+      "id": "27",
+      "codigo": "1.05.00",
+      "campos": " Ciencias de la Tierra, Ciencias ambientales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.00"
   },
   {
-    "id": "28",
-    "codigo": "1.05.01",
-    "campos": " Geociencias, Multidisciplinar",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.01"
+      "id": "28",
+      "codigo": "1.05.01",
+      "campos": " Geociencias, Multidisciplinar",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.01"
   },
   {
-    "id": "29",
-    "codigo": "1.05.02",
-    "campos": " Mineralogía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.02"
+      "id": "29",
+      "codigo": "1.05.02",
+      "campos": " Mineralogía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.02"
   },
   {
-    "id": "30",
-    "codigo": "1.05.03",
-    "campos": " Paleontología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.03"
+      "id": "30",
+      "codigo": "1.05.03",
+      "campos": " Paleontología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.03"
   },
   {
-    "id": "31",
-    "codigo": "1.05.04",
-    "campos": " Geoquímica, Geofísica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.04"
+      "id": "31",
+      "codigo": "1.05.04",
+      "campos": " Geoquímica, Geofísica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.04"
   },
   {
-    "id": "32",
-    "codigo": "1.05.05",
-    "campos": " Geografía física",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.05"
+      "id": "32",
+      "codigo": "1.05.05",
+      "campos": " Geografía física",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.05"
   },
   {
-    "id": "33",
-    "codigo": "1.05.06",
-    "campos": " Geología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.06"
+      "id": "33",
+      "codigo": "1.05.06",
+      "campos": " Geología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.06"
   },
   {
-    "id": "34",
-    "codigo": "1.05.07",
-    "campos": " Vulcanología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.07"
+      "id": "34",
+      "codigo": "1.05.07",
+      "campos": " Vulcanología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.07"
   },
   {
-    "id": "35",
-    "codigo": "1.05.08",
-    "campos": " Ciencias del medio ambiente",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.08"
+      "id": "35",
+      "codigo": "1.05.08",
+      "campos": " Ciencias del medio ambiente",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.08"
   },
   {
-    "id": "36",
-    "codigo": "1.05.09",
-    "campos": " Meteorología y ciencias atmosféricas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.09"
+      "id": "36",
+      "codigo": "1.05.09",
+      "campos": " Meteorología y ciencias atmosféricas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.09"
   },
   {
-    "id": "37",
-    "codigo": "1.05.10",
-    "campos": " Investigación climática",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.10"
+      "id": "37",
+      "codigo": "1.05.10",
+      "campos": " Investigación climática",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.10"
   },
   {
-    "id": "38",
-    "codigo": "1.05.11",
-    "campos": " Oceanografía, Hidrología, Recursos hídricos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.05.11"
+      "id": "38",
+      "codigo": "1.05.11",
+      "campos": " Oceanografía, Hidrología, Recursos hídricos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.05.11"
   },
   {
-    "id": "39",
-    "codigo": "1.06.00",
-    "campos": " Biología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.00"
+      "id": "39",
+      "codigo": "1.06.00",
+      "campos": " Biología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.00"
   },
   {
-    "id": "40",
-    "codigo": "1.06.01",
-    "campos": " Biología celular, Microbiología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.01"
+      "id": "40",
+      "codigo": "1.06.01",
+      "campos": " Biología celular, Microbiología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.01"
   },
   {
-    "id": "41",
-    "codigo": "1.06.02",
-    "campos": " Virología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.02"
+      "id": "41",
+      "codigo": "1.06.02",
+      "campos": " Virología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.02"
   },
   {
-    "id": "42",
-    "codigo": "1.06.03",
-    "campos": " Bioquímica, Biología molecular",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.03"
+      "id": "42",
+      "codigo": "1.06.03",
+      "campos": " Bioquímica, Biología molecular",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.03"
   },
   {
-    "id": "43",
-    "codigo": "1.06.04",
-    "campos": " Métodos de investigación bioquímica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.04"
+      "id": "43",
+      "codigo": "1.06.04",
+      "campos": " Métodos de investigación bioquímica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.04"
   },
   {
-    "id": "44",
-    "codigo": "1.06.05",
-    "campos": " Micología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.05"
+      "id": "44",
+      "codigo": "1.06.05",
+      "campos": " Micología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.05"
   },
   {
-    "id": "45",
-    "codigo": "1.06.06",
-    "campos": " Biofísica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.06"
+      "id": "45",
+      "codigo": "1.06.06",
+      "campos": " Biofísica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.06"
   },
   {
-    "id": "46",
-    "codigo": "1.06.07",
-    "campos": " Genética, Herencia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.07"
+      "id": "46",
+      "codigo": "1.06.07",
+      "campos": " Genética, Herencia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.07"
   },
   {
-    "id": "47",
-    "codigo": "1.06.08",
-    "campos": " Biología reproductiva",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.08"
+      "id": "47",
+      "codigo": "1.06.08",
+      "campos": " Biología reproductiva",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.08"
   },
   {
-    "id": "48",
-    "codigo": "1.06.09",
-    "campos": " Biología del desarrollo",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.09"
+      "id": "48",
+      "codigo": "1.06.09",
+      "campos": " Biología del desarrollo",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.09"
   },
   {
-    "id": "49",
-    "codigo": "1.06.10",
-    "campos": " Ciencias de las plantas, Botánica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.10"
+      "id": "49",
+      "codigo": "1.06.10",
+      "campos": " Ciencias de las plantas, Botánica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.10"
   },
   {
-    "id": "50",
-    "codigo": "1.06.11",
-    "campos": " Zoología, Ornitología, Entomología, ciencias biol",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.11"
+      "id": "50",
+      "codigo": "1.06.11",
+      "campos": " Zoología, Ornitología, Entomología, ciencias biol",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.11"
   },
   {
-    "id": "51",
-    "codigo": "1.06.12",
-    "campos": " Biología marina, Biología de agua dulce, Limnolog",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.12"
+      "id": "51",
+      "codigo": "1.06.12",
+      "campos": " Biología marina, Biología de agua dulce, Limnolog",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.12"
   },
   {
-    "id": "52",
-    "codigo": "1.06.13",
-    "campos": " Ecología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.13"
+      "id": "52",
+      "codigo": "1.06.13",
+      "campos": " Ecología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.13"
   },
   {
-    "id": "53",
-    "codigo": "1.06.14",
-    "campos": " Biofísica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.14"
+      "id": "53",
+      "codigo": "1.06.14",
+      "campos": " Biofísica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.14"
   },
   {
-    "id": "54",
-    "codigo": "1.06.15",
-    "campos": " Biología (teórica, matemática, térmica, criobiolo",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.15"
+      "id": "54",
+      "codigo": "1.06.15",
+      "campos": " Biología (teórica, matemática, térmica, criobiolo",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.15"
   },
   {
-    "id": "55",
-    "codigo": "1.06.16",
-    "campos": " Otras temas de Biología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.06.16"
+      "id": "55",
+      "codigo": "1.06.16",
+      "campos": " Otras temas de Biología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.06.16"
   },
   {
-    "id": "56",
-    "codigo": "1.07.00",
-    "campos": " Otras ciencias naturales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#1.07.00"
+      "id": "56",
+      "codigo": "1.07.00",
+      "campos": " Otras ciencias naturales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#1.07.00"
   },
   {
-    "id": "57",
-    "codigo": "2.00.00",
-    "campos": " Ingeniería, Tecnología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.00.00"
+      "id": "57",
+      "codigo": "2.00.00",
+      "campos": " Ingeniería, Tecnología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.00.00"
   },
   {
-    "id": "58",
-    "codigo": "2.01.00",
-    "campos": " Ingeniería civil",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.00"
+      "id": "58",
+      "codigo": "2.01.00",
+      "campos": " Ingeniería civil",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.00"
   },
   {
-    "id": "59",
-    "codigo": "2.01.01",
-    "campos": " Ingeniería civil",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.01"
+      "id": "59",
+      "codigo": "2.01.01",
+      "campos": " Ingeniería civil",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.01"
   },
   {
-    "id": "60",
-    "codigo": "2.01.02",
-    "campos": " Ingeniería arquitectónica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.02"
+      "id": "60",
+      "codigo": "2.01.02",
+      "campos": " Ingeniería arquitectónica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.02"
   },
   {
-    "id": "61",
-    "codigo": "2.01.03",
-    "campos": " Ingeniería de la construcción",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.03"
+      "id": "61",
+      "codigo": "2.01.03",
+      "campos": " Ingeniería de la construcción",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.03"
   },
   {
-    "id": "62",
-    "codigo": "2.01.04",
-    "campos": " Ingeniería estructural y municipal",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.04"
+      "id": "62",
+      "codigo": "2.01.04",
+      "campos": " Ingeniería estructural y municipal",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.04"
   },
   {
-    "id": "63",
-    "codigo": "2.01.05",
-    "campos": " Ingeniería del transporte",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.01.05"
+      "id": "63",
+      "codigo": "2.01.05",
+      "campos": " Ingeniería del transporte",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.01.05"
   },
   {
-    "id": "64",
-    "codigo": "2.02.00",
-    "campos": " Ingeniería eléctrica, Ingeniería electrónica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.00"
+      "id": "64",
+      "codigo": "2.02.00",
+      "campos": " Ingeniería eléctrica, Ingeniería electrónica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.00"
   },
   {
-    "id": "65",
-    "codigo": "2.02.01",
-    "campos": " Ingeniería eléctrica, Ingeniería electrónica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.01"
+      "id": "65",
+      "codigo": "2.02.01",
+      "campos": " Ingeniería eléctrica, Ingeniería electrónica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.01"
   },
   {
-    "id": "66",
-    "codigo": "2.02.02",
-    "campos": " Robótica, Control automático",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.02"
+      "id": "66",
+      "codigo": "2.02.02",
+      "campos": " Robótica, Control automático",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.02"
   },
   {
-    "id": "67",
-    "codigo": "2.02.03",
-    "campos": " Sistemas de automatización, Sistemas de control",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.03"
+      "id": "67",
+      "codigo": "2.02.03",
+      "campos": " Sistemas de automatización, Sistemas de control",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.03"
   },
   {
-    "id": "68",
-    "codigo": "2.02.04",
-    "campos": " Ingeniería de sistemas y comunicaciones",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.04"
+      "id": "68",
+      "codigo": "2.02.04",
+      "campos": " Ingeniería de sistemas y comunicaciones",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.04"
   },
   {
-    "id": "69",
-    "codigo": "2.02.05",
-    "campos": " Telecomunicaciones",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.05"
+      "id": "69",
+      "codigo": "2.02.05",
+      "campos": " Telecomunicaciones",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.05"
   },
   {
-    "id": "70",
-    "codigo": "2.02.06",
-    "campos": " Hardware, Arquitectura de computadoras",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.02.06"
+      "id": "70",
+      "codigo": "2.02.06",
+      "campos": " Hardware, Arquitectura de computadoras",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.02.06"
   },
   {
-    "id": "71",
-    "codigo": "2.03.00",
-    "campos": " Ingeniería mecánica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.00"
+      "id": "71",
+      "codigo": "2.03.00",
+      "campos": " Ingeniería mecánica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.00"
   },
   {
-    "id": "72",
-    "codigo": "2.03.01",
-    "campos": " Ingeniería mecánica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.01"
+      "id": "72",
+      "codigo": "2.03.01",
+      "campos": " Ingeniería mecánica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.01"
   },
   {
-    "id": "73",
-    "codigo": "2.03.02",
-    "campos": " Mecánica aplicada",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.02"
+      "id": "73",
+      "codigo": "2.03.02",
+      "campos": " Mecánica aplicada",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.02"
   },
   {
-    "id": "74",
-    "codigo": "2.03.03",
-    "campos": " Termodinámica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.03"
+      "id": "74",
+      "codigo": "2.03.03",
+      "campos": " Termodinámica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.03"
   },
   {
-    "id": "75",
-    "codigo": "2.03.04",
-    "campos": " Ingeniería aeroespacial",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.04"
+      "id": "75",
+      "codigo": "2.03.04",
+      "campos": " Ingeniería aeroespacial",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.04"
   },
   {
-    "id": "76",
-    "codigo": "2.03.05",
-    "campos": " Ingeniería relacionada con la energía nuclear",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.05"
+      "id": "76",
+      "codigo": "2.03.05",
+      "campos": " Ingeniería relacionada con la energía nuclear",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.05"
   },
   {
-    "id": "77",
-    "codigo": "2.03.06",
-    "campos": " Ingeniería de audio, Análisis de confiabilidad",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.03.06"
+      "id": "77",
+      "codigo": "2.03.06",
+      "campos": " Ingeniería de audio, Análisis de confiabilidad",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.03.06"
   },
   {
-    "id": "78",
-    "codigo": "2.04.00",
-    "campos": " Ingeniería química",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.04.00"
+      "id": "78",
+      "codigo": "2.04.00",
+      "campos": " Ingeniería química",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.04.00"
   },
   {
-    "id": "79",
-    "codigo": "2.04.01",
-    "campos": " Ingeniería química",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.04.01"
+      "id": "79",
+      "codigo": "2.04.01",
+      "campos": " Ingeniería química",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.04.01"
   },
   {
-    "id": "80",
-    "codigo": "2.04.02",
-    "campos": " Ingeniería de procesos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.04.02"
+      "id": "80",
+      "codigo": "2.04.02",
+      "campos": " Ingeniería de procesos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.04.02"
   },
   {
-    "id": "81",
-    "codigo": "2.05.00",
-    "campos": " Ingeniería de materiales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.00"
+      "id": "81",
+      "codigo": "2.05.00",
+      "campos": " Ingeniería de materiales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.00"
   },
   {
-    "id": "82",
-    "codigo": "2.05.01",
-    "campos": " Ingeniería de materiales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.01"
+      "id": "82",
+      "codigo": "2.05.01",
+      "campos": " Ingeniería de materiales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.01"
   },
   {
-    "id": "83",
-    "codigo": "2.05.02",
-    "campos": " Cerámica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.02"
+      "id": "83",
+      "codigo": "2.05.02",
+      "campos": " Cerámica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.02"
   },
   {
-    "id": "84",
-    "codigo": "2.05.03",
-    "campos": " Recubrimiento, Películas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.03"
+      "id": "84",
+      "codigo": "2.05.03",
+      "campos": " Recubrimiento, Películas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.03"
   },
   {
-    "id": "85",
-    "codigo": "2.05.04",
-    "campos": " Compuestos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.04"
+      "id": "85",
+      "codigo": "2.05.04",
+      "campos": " Compuestos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.04"
   },
   {
-    "id": "86",
-    "codigo": "2.05.05",
-    "campos": " Papel, Madera",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.05"
+      "id": "86",
+      "codigo": "2.05.05",
+      "campos": " Papel, Madera",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.05"
   },
   {
-    "id": "87",
-    "codigo": "2.05.06",
-    "campos": " Textiles",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.06"
+      "id": "87",
+      "codigo": "2.05.06",
+      "campos": " Textiles",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.06"
   },
   {
-    "id": "88",
-    "codigo": "2.05.07",
-    "campos": " Incluidos colorantes sintéticos, Colores, Fibras",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.05.07"
+      "id": "88",
+      "codigo": "2.05.07",
+      "campos": " Incluidos colorantes sintéticos, Colores, Fibras",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.05.07"
   },
   {
-    "id": "89",
-    "codigo": "2.06.00",
-    "campos": " Ingeniería médica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.06.00"
+      "id": "89",
+      "codigo": "2.06.00",
+      "campos": " Ingeniería médica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.06.00"
   },
   {
-    "id": "90",
-    "codigo": "2.06.01",
-    "campos": " Ingeniería médica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.06.01"
+      "id": "90",
+      "codigo": "2.06.01",
+      "campos": " Ingeniería médica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.06.01"
   },
   {
-    "id": "91",
-    "codigo": "2.06.02",
-    "campos": " Tecnología médica de laboratorio (análisis de mue",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.06.02"
+      "id": "91",
+      "codigo": "2.06.02",
+      "campos": " Tecnología médica de laboratorio (análisis de mue",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.06.02"
   },
   {
-    "id": "92",
-    "codigo": "2.07.00",
-    "campos": " Ingeniería ambiental",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.00"
+      "id": "92",
+      "codigo": "2.07.00",
+      "campos": " Ingeniería ambiental",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.00"
   },
   {
-    "id": "93",
-    "codigo": "2.07.01",
-    "campos": " Ingeniería ambiental y geológica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.01"
+      "id": "93",
+      "codigo": "2.07.01",
+      "campos": " Ingeniería ambiental y geológica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.01"
   },
   {
-    "id": "94",
-    "codigo": "2.07.02",
-    "campos": " Geotecnia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.02"
+      "id": "94",
+      "codigo": "2.07.02",
+      "campos": " Geotecnia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.02"
   },
   {
-    "id": "95",
-    "codigo": "2.07.03",
-    "campos": " Ingeniería del Petróleo, (combustibles, aceites),",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.03"
+      "id": "95",
+      "codigo": "2.07.03",
+      "campos": " Ingeniería del Petróleo, (combustibles, aceites),",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.03"
   },
   {
-    "id": "96",
-    "codigo": "2.07.04",
-    "campos": " Sensores remotos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.04"
+      "id": "96",
+      "codigo": "2.07.04",
+      "campos": " Sensores remotos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.04"
   },
   {
-    "id": "97",
-    "codigo": "2.07.05",
-    "campos": " Minería, Procesamiento de minerales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.05"
+      "id": "97",
+      "codigo": "2.07.05",
+      "campos": " Minería, Procesamiento de minerales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.05"
   },
   {
-    "id": "98",
-    "codigo": "2.07.06",
-    "campos": " Ingeniería marina, naves",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.06"
+      "id": "98",
+      "codigo": "2.07.06",
+      "campos": " Ingeniería marina, naves",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.06"
   },
   {
-    "id": "99",
-    "codigo": "2.07.07",
-    "campos": " Ingeniería oceanográfica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.07.07"
+      "id": "99",
+      "codigo": "2.07.07",
+      "campos": " Ingeniería oceanográfica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.07.07"
   },
   {
-    "id": "100",
-    "codigo": "2.08.00",
-    "campos": " Biotecnología ambiental",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.08.00"
+      "id": "100",
+      "codigo": "2.08.00",
+      "campos": " Biotecnología ambiental",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.08.00"
   },
   {
-    "id": "101",
-    "codigo": "2.08.01",
-    "campos": " Biotecnología ambiental",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.08.01"
+      "id": "101",
+      "codigo": "2.08.01",
+      "campos": " Biotecnología ambiental",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.08.01"
   },
   {
-    "id": "102",
-    "codigo": "2.08.02",
-    "campos": " Biorremediación, Biotecnologías de diagnóstico en",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.08.02"
+      "id": "102",
+      "codigo": "2.08.02",
+      "campos": " Biorremediación, Biotecnologías de diagnóstico en",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.08.02"
   },
   {
-    "id": "103",
-    "codigo": "2.08.03",
-    "campos": " Ética relacionada con la biotecnología ambiental",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.08.03"
+      "id": "103",
+      "codigo": "2.08.03",
+      "campos": " Ética relacionada con la biotecnología ambiental",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.08.03"
   },
   {
-    "id": "104",
-    "codigo": "2.09.00",
-    "campos": " Biotecnología industrial",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.09.00"
+      "id": "104",
+      "codigo": "2.09.00",
+      "campos": " Biotecnología industrial",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.09.00"
   },
   {
-    "id": "105",
-    "codigo": "2.09.01",
-    "campos": " Biotecnología industrial",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.09.01"
+      "id": "105",
+      "codigo": "2.09.01",
+      "campos": " Biotecnología industrial",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.09.01"
   },
   {
-    "id": "106",
-    "codigo": "2.09.02",
-    "campos": " Tecnologías de bioprocesamiento, Biocatálisis, Fe",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.09.02"
+      "id": "106",
+      "codigo": "2.09.02",
+      "campos": " Tecnologías de bioprocesamiento, Biocatálisis, Fe",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.09.02"
   },
   {
-    "id": "107",
-    "codigo": "2.09.03",
-    "campos": " Bioproductos (productos que se manufacturan usand",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.09.03"
+      "id": "107",
+      "codigo": "2.09.03",
+      "campos": " Bioproductos (productos que se manufacturan usand",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.09.03"
   },
   {
-    "id": "108",
-    "codigo": "2.10.00",
-    "campos": " Nano-tecnología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.10.00"
+      "id": "108",
+      "codigo": "2.10.00",
+      "campos": " Nano-tecnología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.10.00"
   },
   {
-    "id": "109",
-    "codigo": "2.10.01",
-    "campos": " Nano-materiales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.10.01"
+      "id": "109",
+      "codigo": "2.10.01",
+      "campos": " Nano-materiales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.10.01"
   },
   {
-    "id": "110",
-    "codigo": "2.10.02",
-    "campos": " Nano-procesos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.10.02"
+      "id": "110",
+      "codigo": "2.10.02",
+      "campos": " Nano-procesos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.10.02"
   },
   {
-    "id": "111",
-    "codigo": "2.11.00",
-    "campos": " Otras ingenierías, Otras tecnologías",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.11.00"
+      "id": "111",
+      "codigo": "2.11.00",
+      "campos": " Otras ingenierías, Otras tecnologías",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.11.00"
   },
   {
-    "id": "112",
-    "codigo": "2.11.01",
-    "campos": " Alimentos y bebidas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.11.01"
+      "id": "112",
+      "codigo": "2.11.01",
+      "campos": " Alimentos y bebidas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.11.01"
   },
   {
-    "id": "113",
-    "codigo": "2.11.02",
-    "campos": " Otras ingenierías y tecnologías",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.11.02"
+      "id": "113",
+      "codigo": "2.11.02",
+      "campos": " Otras ingenierías y tecnologías",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.11.02"
   },
   {
-    "id": "114",
-    "codigo": "2.11.03",
-    "campos": " Ingeniería de producción",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.11.03"
+      "id": "114",
+      "codigo": "2.11.03",
+      "campos": " Ingeniería de producción",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.11.03"
   },
   {
-    "id": "115",
-    "codigo": "2.11.04",
-    "campos": " Ingeniería industrial",
-    "uri": "https://purl.org/pe-repo/ocde/ford#2.11.04"
+      "id": "115",
+      "codigo": "2.11.04",
+      "campos": " Ingeniería industrial",
+      "uri": "https://purl.org/pe-repo/ocde/ford#2.11.04"
   },
   {
-    "id": "116",
-    "codigo": "3.00.00",
-    "campos": " Ciencias médicas, Ciencias de la salud",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.00.00"
+      "id": "116",
+      "codigo": "3.00.00",
+      "campos": " Ciencias médicas, Ciencias de la salud",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.00.00"
   },
   {
-    "id": "117",
-    "codigo": "3.01.00",
-    "campos": " Medicina básica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.00"
+      "id": "117",
+      "codigo": "3.01.00",
+      "campos": " Medicina básica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.00"
   },
   {
-    "id": "118",
-    "codigo": "3.01.01",
-    "campos": " Anatomía, Morfología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.01"
+      "id": "118",
+      "codigo": "3.01.01",
+      "campos": " Anatomía, Morfología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.01"
   },
   {
-    "id": "119",
-    "codigo": "3.01.02",
-    "campos": " Genética humana",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.02"
+      "id": "119",
+      "codigo": "3.01.02",
+      "campos": " Genética humana",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.02"
   },
   {
-    "id": "120",
-    "codigo": "3.01.03",
-    "campos": " Inmunología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.03"
+      "id": "120",
+      "codigo": "3.01.03",
+      "campos": " Inmunología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.03"
   },
   {
-    "id": "121",
-    "codigo": "3.01.04",
-    "campos": " Neurociencias",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.04"
+      "id": "121",
+      "codigo": "3.01.04",
+      "campos": " Neurociencias",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.04"
   },
   {
-    "id": "122",
-    "codigo": "3.01.05",
-    "campos": " Farmacología, Farmacia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.05"
+      "id": "122",
+      "codigo": "3.01.05",
+      "campos": " Farmacología, Farmacia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.05"
   },
   {
-    "id": "123",
-    "codigo": "3.01.06",
-    "campos": " Química medicinal",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.06"
+      "id": "123",
+      "codigo": "3.01.06",
+      "campos": " Química medicinal",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.06"
   },
   {
-    "id": "124",
-    "codigo": "",
-    "campos": "",
-    "uri": ""
+      "id": "125",
+      "codigo": "3.01.07",
+      "campos": " Toxicología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.07"
   },
   {
-    "id": "125",
-    "codigo": "3.01.07",
-    "campos": " Toxicología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.07"
+      "id": "126",
+      "codigo": "3.01.08",
+      "campos": " Fisiología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.08"
   },
   {
-    "id": "126",
-    "codigo": "3.01.08",
-    "campos": " Fisiología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.08"
+      "id": "127",
+      "codigo": "3.01.09",
+      "campos": " Patología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.01.09"
   },
   {
-    "id": "127",
-    "codigo": "3.01.09",
-    "campos": " Patología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.01.09"
+      "id": "128",
+      "codigo": "3.02.00",
+      "campos": " Medicina clínica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.00"
   },
   {
-    "id": "128",
-    "codigo": "3.02.00",
-    "campos": " Medicina clínica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.00"
+      "id": "129",
+      "codigo": "3.02.01",
+      "campos": " Andrología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.01"
   },
   {
-    "id": "129",
-    "codigo": "3.02.01",
-    "campos": " Andrología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.01"
+      "id": "130",
+      "codigo": "3.02.02",
+      "campos": " Obstetricia, Ginecología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.02"
   },
   {
-    "id": "130",
-    "codigo": "3.02.02",
-    "campos": " Obstetricia, Ginecología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.02"
+      "id": "131",
+      "codigo": "3.02.03",
+      "campos": " Pediatría",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.03"
   },
   {
-    "id": "131",
-    "codigo": "3.02.03",
-    "campos": " Pediatría",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.03"
+      "id": "132",
+      "codigo": "3.02.04",
+      "campos": " Sistema cardiaco, Sistema cardiovascular",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.04"
   },
   {
-    "id": "132",
-    "codigo": "3.02.04",
-    "campos": " Sistema cardiaco, Sistema cardiovascular",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.04"
+      "id": "133",
+      "codigo": "3.02.05",
+      "campos": " Enfermedad vascular periférica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.05"
   },
   {
-    "id": "133",
-    "codigo": "3.02.05",
-    "campos": " Enfermedad vascular periférica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.05"
+      "id": "134",
+      "codigo": "3.02.06",
+      "campos": " Hematología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.06"
   },
   {
-    "id": "134",
-    "codigo": "3.02.06",
-    "campos": " Hematología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.06"
+      "id": "135",
+      "codigo": "3.02.07",
+      "campos": " Sistema respiratorio",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.07"
   },
   {
-    "id": "135",
-    "codigo": "3.02.07",
-    "campos": " Sistema respiratorio",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.07"
+      "id": "137",
+      "codigo": "3.02.08",
+      "campos": " Cuidado crítico y de emergencia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.08"
   },
   {
-    "id": "136",
-    "codigo": "",
-    "campos": "",
-    "uri": ""
+      "id": "138",
+      "codigo": "3.02.09",
+      "campos": " Anestesiología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.09"
   },
   {
-    "id": "137",
-    "codigo": "3.02.08",
-    "campos": " Cuidado crítico y de emergencia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.08"
+      "id": "139",
+      "codigo": "3.02.10",
+      "campos": " Ortopedía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.10"
   },
   {
-    "id": "138",
-    "codigo": "3.02.09",
-    "campos": " Anestesiología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.09"
+      "id": "140",
+      "codigo": "3.02.11",
+      "campos": " Cirugía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.11"
   },
   {
-    "id": "139",
-    "codigo": "3.02.10",
-    "campos": " Ortopedía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.10"
+      "id": "141",
+      "codigo": "3.02.12",
+      "campos": " Radiología, Medicina nuclear, Imágenes médicas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.12"
   },
   {
-    "id": "140",
-    "codigo": "3.02.11",
-    "campos": " Cirugía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.11"
+      "id": "142",
+      "codigo": "3.02.13",
+      "campos": " Trasplante",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.13"
   },
   {
-    "id": "141",
-    "codigo": "3.02.12",
-    "campos": " Radiología, Medicina nuclear, Imágenes médicas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.12"
+      "id": "143",
+      "codigo": "3.02.14",
+      "campos": " Odontología, Cirugía oral, Medicina oral",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.14"
   },
   {
-    "id": "142",
-    "codigo": "3.02.13",
-    "campos": " Trasplante",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.13"
+      "id": "144",
+      "codigo": "3.02.15",
+      "campos": " Dermatología, Enfermedades venéreas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.15"
   },
   {
-    "id": "143",
-    "codigo": "3.02.14",
-    "campos": " Odontología, Cirugía oral, Medicina oral",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.14"
+      "id": "145",
+      "codigo": "3.02.16",
+      "campos": " Alergia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.16"
   },
   {
-    "id": "144",
-    "codigo": "3.02.15",
-    "campos": " Dermatología, Enfermedades venéreas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.15"
+      "id": "146",
+      "codigo": "3.02.17",
+      "campos": " Reumatología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.17"
   },
   {
-    "id": "145",
-    "codigo": "3.02.16",
-    "campos": " Alergia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.16"
+      "id": "147",
+      "codigo": "3.02.18",
+      "campos": " Endocrinología, Metabolismo (incluyendo diabetes,",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.18"
   },
   {
-    "id": "146",
-    "codigo": "3.02.17",
-    "campos": " Reumatología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.17"
+      "id": "148",
+      "codigo": "3.02.19",
+      "campos": " Gastroenterología, Hepatología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.19"
   },
   {
-    "id": "147",
-    "codigo": "3.02.18",
-    "campos": " Endocrinología, Metabolismo (incluyendo diabetes,",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.18"
+      "id": "149",
+      "codigo": "3.02.20",
+      "campos": " Urología, Nefrología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.20"
   },
   {
-    "id": "148",
-    "codigo": "3.02.19",
-    "campos": " Gastroenterología, Hepatología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.19"
+      "id": "150",
+      "codigo": "3.02.21",
+      "campos": " Oncología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.21"
   },
   {
-    "id": "149",
-    "codigo": "3.02.20",
-    "campos": " Urología, Nefrología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.20"
+      "id": "151",
+      "codigo": "3.02.22",
+      "campos": " Oftalmología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.22"
   },
   {
-    "id": "150",
-    "codigo": "3.02.21",
-    "campos": " Oncología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.21"
+      "id": "152",
+      "codigo": "3.02.23",
+      "campos": " Otorrinolaringología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.23"
   },
   {
-    "id": "151",
-    "codigo": "3.02.22",
-    "campos": " Oftalmología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.22"
+      "id": "153",
+      "codigo": "3.02.24",
+      "campos": " Psiquiatría",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.24"
   },
   {
-    "id": "152",
-    "codigo": "3.02.23",
-    "campos": " Otorrinolaringología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.23"
+      "id": "154",
+      "codigo": "3.02.25",
+      "campos": " Neurología clínica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.25"
   },
   {
-    "id": "153",
-    "codigo": "3.02.24",
-    "campos": " Psiquiatría",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.24"
+      "id": "155",
+      "codigo": "3.02.26",
+      "campos": " Geriatría, Gerontología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.26"
   },
   {
-    "id": "154",
-    "codigo": "3.02.25",
-    "campos": " Neurología clínica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.25"
+      "id": "156",
+      "codigo": "3.02.27",
+      "campos": " Medicina general, Medicina interna",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.27"
   },
   {
-    "id": "155",
-    "codigo": "3.02.26",
-    "campos": " Geriatría, Gerontología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.26"
+      "id": "157",
+      "codigo": "3.02.28",
+      "campos": " Otros temas de medicina clínica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.28"
   },
   {
-    "id": "156",
-    "codigo": "3.02.27",
-    "campos": " Medicina general, Medicina interna",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.27"
+      "id": "158",
+      "codigo": "3.02.29",
+      "campos": " Medicina integral, Medicina complementaria",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.02.29"
   },
   {
-    "id": "157",
-    "codigo": "3.02.28",
-    "campos": " Otros temas de medicina clínica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.28"
+      "id": "159",
+      "codigo": "3.03.00",
+      "campos": " Ciencias de la salud",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.00"
   },
   {
-    "id": "158",
-    "codigo": "3.02.29",
-    "campos": " Medicina integral, Medicina complementaria",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.02.29"
+      "id": "160",
+      "codigo": "3.03.01",
+      "campos": " Ciencias del cuidado de la salud y servicios (adm",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.01"
   },
   {
-    "id": "159",
-    "codigo": "3.03.00",
-    "campos": " Ciencias de la salud",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.00"
+      "id": "161",
+      "codigo": "3.03.02",
+      "campos": " Políticas de salud, Servicios de salud",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.02"
   },
   {
-    "id": "160",
-    "codigo": "3.03.01",
-    "campos": " Ciencias del cuidado de la salud y servicios (adm",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.01"
+      "id": "162",
+      "codigo": "3.03.03",
+      "campos": " Enfermería",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.03"
   },
   {
-    "id": "161",
-    "codigo": "3.03.02",
-    "campos": " Políticas de salud, Servicios de salud",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.02"
+      "id": "163",
+      "codigo": "3.03.04",
+      "campos": " Nutrición, Dietética",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.04"
   },
   {
-    "id": "162",
-    "codigo": "3.03.03",
-    "campos": " Enfermería",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.03"
+      "id": "164",
+      "codigo": "3.03.05",
+      "campos": " Salud pública, Salud ambiental",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.05"
   },
   {
-    "id": "163",
-    "codigo": "3.03.04",
-    "campos": " Nutrición, Dietética",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.04"
+      "id": "165",
+      "codigo": "3.03.06",
+      "campos": " Medicina tropical",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.06"
   },
   {
-    "id": "164",
-    "codigo": "3.03.05",
-    "campos": " Salud pública, Salud ambiental",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.05"
+      "id": "166",
+      "codigo": "3.03.07",
+      "campos": " Parasitología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.07"
   },
   {
-    "id": "165",
-    "codigo": "3.03.06",
-    "campos": " Medicina tropical",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.06"
+      "id": "167",
+      "codigo": "3.03.08",
+      "campos": " Enfermedades infecciosas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.08"
   },
   {
-    "id": "166",
-    "codigo": "3.03.07",
-    "campos": " Parasitología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.07"
+      "id": "168",
+      "codigo": "3.03.09",
+      "campos": " Epidemiología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.09"
   },
   {
-    "id": "167",
-    "codigo": "3.03.08",
-    "campos": " Enfermedades infecciosas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.08"
+      "id": "169",
+      "codigo": "3.03.10",
+      "campos": " Salud ocupacional",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.10"
   },
   {
-    "id": "168",
-    "codigo": "3.03.09",
-    "campos": " Epidemiología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.09"
+      "id": "170",
+      "codigo": "3.03.11",
+      "campos": " Ciencias del deporte y la aptitud física",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.11"
   },
   {
-    "id": "169",
-    "codigo": "3.03.10",
-    "campos": " Salud ocupacional",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.10"
+      "id": "171",
+      "codigo": "3.03.12",
+      "campos": " Ciencias socio biomédicas (planificación familiar",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.12"
   },
   {
-    "id": "170",
-    "codigo": "3.03.11",
-    "campos": " Ciencias del deporte y la aptitud física",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.11"
+      "id": "172",
+      "codigo": "3.03.13",
+      "campos": " Ética",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.13"
   },
   {
-    "id": "171",
-    "codigo": "3.03.12",
-    "campos": " Ciencias socio biomédicas (planificación familiar",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.12"
+      "id": "173",
+      "codigo": "3.03.14",
+      "campos": " Abuso de sustancias",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.03.14"
   },
   {
-    "id": "172",
-    "codigo": "3.03.13",
-    "campos": " Ética",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.13"
+      "id": "174",
+      "codigo": "3.04.00",
+      "campos": " Biotecnología médica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.00"
   },
   {
-    "id": "173",
-    "codigo": "3.03.14",
-    "campos": " Abuso de sustancias",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.03.14"
+      "id": "175",
+      "codigo": "3.04.01",
+      "campos": " Biotecnología relacionada con la salud",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.01"
   },
   {
-    "id": "174",
-    "codigo": "3.04.00",
-    "campos": " Biotecnología médica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.00"
+      "id": "176",
+      "codigo": "3.04.02",
+      "campos": " Tecnologías que implican la manipulación de célul",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.02"
   },
   {
-    "id": "175",
-    "codigo": "3.04.01",
-    "campos": " Biotecnología relacionada con la salud",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.01"
+      "id": "177",
+      "codigo": "3.04.03",
+      "campos": " Tecnología para la identificación y funcionamient",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.03"
   },
   {
-    "id": "176",
-    "codigo": "3.04.02",
-    "campos": " Tecnologías que implican la manipulación de célul",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.02"
+      "id": "178",
+      "codigo": "3.04.04",
+      "campos": " Biomateriales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.04"
   },
   {
-    "id": "177",
-    "codigo": "3.04.03",
-    "campos": " Tecnología para la identificación y funcionamient",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.03"
+      "id": "179",
+      "codigo": "3.04.05",
+      "campos": " Ética relacionada con la biotecnología médica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.04.05"
   },
   {
-    "id": "178",
-    "codigo": "3.04.04",
-    "campos": " Biomateriales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.04"
+      "id": "180",
+      "codigo": "3.05.00",
+      "campos": " Otras ciencias médicas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.05.00"
   },
   {
-    "id": "179",
-    "codigo": "3.04.05",
-    "campos": " Ética relacionada con la biotecnología médica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.04.05"
+      "id": "181",
+      "codigo": "3.05.01",
+      "campos": " Ciencia forense",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.05.01"
   },
   {
-    "id": "180",
-    "codigo": "3.05.00",
-    "campos": " Otras ciencias médicas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.05.00"
+      "id": "182",
+      "codigo": "3.05.02",
+      "campos": " Otras ciencias médicas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.05.02"
   },
   {
-    "id": "181",
-    "codigo": "3.05.01",
-    "campos": " Ciencia forense",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.05.01"
+      "id": "184",
+      "codigo": "3.05.03",
+      "campos": " Fonoaudiología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#3.05.03"
   },
   {
-    "id": "182",
-    "codigo": "3.05.02",
-    "campos": " Otras ciencias médicas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.05.02"
+      "id": "185",
+      "codigo": "4.00.00",
+      "campos": " Ciencias agrícolas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.00.00"
   },
   {
-    "id": "183",
-    "codigo": "",
-    "campos": "",
-    "uri": ""
+      "id": "186",
+      "codigo": "4.01.00",
+      "campos": " Agricultura, Silvicultura, Pesquería",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.00"
   },
   {
-    "id": "184",
-    "codigo": "3.05.03",
-    "campos": " Fonoaudiología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#3.05.03"
+      "id": "187",
+      "codigo": "4.01.01",
+      "campos": " Agricultura",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.01"
   },
   {
-    "id": "185",
-    "codigo": "4.00.00",
-    "campos": " Ciencias agrícolas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.00.00"
+      "id": "188",
+      "codigo": "4.01.02",
+      "campos": " Forestal",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.02"
   },
   {
-    "id": "186",
-    "codigo": "4.01.00",
-    "campos": " Agricultura, Silvicultura, Pesquería",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.00"
+      "id": "189",
+      "codigo": "4.01.03",
+      "campos": " Pesquería",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.03"
   },
   {
-    "id": "187",
-    "codigo": "4.01.01",
-    "campos": " Agricultura",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.01"
+      "id": "190",
+      "codigo": "4.01.04",
+      "campos": " Ciencia del suelo",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.04"
   },
   {
-    "id": "188",
-    "codigo": "4.01.02",
-    "campos": " Forestal",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.02"
+      "id": "191",
+      "codigo": "4.01.05",
+      "campos": " Horticultura, Viticultura",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.05"
   },
   {
-    "id": "189",
-    "codigo": "4.01.03",
-    "campos": " Pesquería",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.03"
+      "id": "192",
+      "codigo": "4.01.06",
+      "campos": " Agronomía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.06"
   },
   {
-    "id": "190",
-    "codigo": "4.01.04",
-    "campos": " Ciencia del suelo",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.04"
+      "id": "193",
+      "codigo": "4.01.07",
+      "campos": " Protección y nutrición de las plantas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.01.07"
   },
   {
-    "id": "191",
-    "codigo": "4.01.05",
-    "campos": " Horticultura, Viticultura",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.05"
+      "id": "194",
+      "codigo": "4.02.00",
+      "campos": " Ciencia animal, Ciencia de productos lácteos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.02.00"
   },
   {
-    "id": "192",
-    "codigo": "4.01.06",
-    "campos": " Agronomía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.06"
+      "id": "195",
+      "codigo": "4.02.01",
+      "campos": " Ciencia animal, Ciencia de productos lácteos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.02.01"
   },
   {
-    "id": "193",
-    "codigo": "4.01.07",
-    "campos": " Protección y nutrición de las plantas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.01.07"
+      "id": "196",
+      "codigo": "4.02.02",
+      "campos": " Agricultura",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.02.02"
   },
   {
-    "id": "194",
-    "codigo": "4.02.00",
-    "campos": " Ciencia animal, Ciencia de productos lácteos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.02.00"
+      "id": "197",
+      "codigo": "4.02.03",
+      "campos": " Crías y mascotas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.02.03"
   },
   {
-    "id": "195",
-    "codigo": "4.02.01",
-    "campos": " Ciencia animal, Ciencia de productos lácteos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.02.01"
+      "id": "198",
+      "codigo": "4.03.00",
+      "campos": " Ciencia veterinaria",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.03.00"
   },
   {
-    "id": "196",
-    "codigo": "4.02.02",
-    "campos": " Agricultura",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.02.02"
+      "id": "199",
+      "codigo": "4.03.01",
+      "campos": " Ciencia veterinaria",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.03.01"
   },
   {
-    "id": "197",
-    "codigo": "4.02.03",
-    "campos": " Crías y mascotas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.02.03"
+      "id": "200",
+      "codigo": "4.04.00",
+      "campos": " Biotecnología agrícola",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.04.00"
   },
   {
-    "id": "198",
-    "codigo": "4.03.00",
-    "campos": " Ciencia veterinaria",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.03.00"
+      "id": "201",
+      "codigo": "4.04.01",
+      "campos": " Biotecnología agrícola, Biotecnología alimentaria",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.04.01"
   },
   {
-    "id": "199",
-    "codigo": "4.03.01",
-    "campos": " Ciencia veterinaria",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.03.01"
+      "id": "202",
+      "codigo": "4.04.02",
+      "campos": " Tecnología de modificación genética",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.04.02"
   },
   {
-    "id": "200",
-    "codigo": "4.04.00",
-    "campos": " Biotecnología agrícola",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.04.00"
+      "id": "203",
+      "codigo": "4.04.03",
+      "campos": " Ética relacionada con la biotecnología agrícola",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.04.03"
   },
   {
-    "id": "201",
-    "codigo": "4.04.01",
-    "campos": " Biotecnología agrícola, Biotecnología alimentaria",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.04.01"
+      "id": "204",
+      "codigo": "4.05.00",
+      "campos": " Otras ciencias agrícolas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#4.05.00"
   },
   {
-    "id": "202",
-    "codigo": "4.04.02",
-    "campos": " Tecnología de modificación genética",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.04.02"
+      "id": "205",
+      "codigo": "5.00.00",
+      "campos": " Ciencias sociales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.00.00"
   },
   {
-    "id": "203",
-    "codigo": "4.04.03",
-    "campos": " Ética relacionada con la biotecnología agrícola",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.04.03"
+      "id": "206",
+      "codigo": "5.01.00",
+      "campos": " Psicología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.01.00"
   },
   {
-    "id": "204",
-    "codigo": "4.05.00",
-    "campos": " Otras ciencias agrícolas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#4.05.00"
+      "id": "207",
+      "codigo": "5.01.01",
+      "campos": " Psicología (incluye relaciones hombre-máquina)",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.01.01"
   },
   {
-    "id": "205",
-    "codigo": "5.00.00",
-    "campos": " Ciencias sociales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.00.00"
+      "id": "208",
+      "codigo": "5.01.02",
+      "campos": " Psicología (incluye terapias de aprendizaje, habl",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.01.02"
   },
   {
-    "id": "206",
-    "codigo": "5.01.00",
-    "campos": " Psicología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.01.00"
+      "id": "209",
+      "codigo": "5.02.00",
+      "campos": " Economía, Negocios",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.02.00"
   },
   {
-    "id": "207",
-    "codigo": "5.01.01",
-    "campos": " Psicología (incluye relaciones hombre-máquina)",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.01.01"
+      "id": "210",
+      "codigo": "5.02.01",
+      "campos": " Economía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.02.01"
   },
   {
-    "id": "208",
-    "codigo": "5.01.02",
-    "campos": " Psicología (incluye terapias de aprendizaje, habl",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.01.02"
+      "id": "211",
+      "codigo": "5.02.02",
+      "campos": " Econometría",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.02.02"
   },
   {
-    "id": "209",
-    "codigo": "5.02.00",
-    "campos": " Economía, Negocios",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.02.00"
+      "id": "212",
+      "codigo": "5.02.03",
+      "campos": " Relaciones Industriales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.02.03"
   },
   {
-    "id": "210",
-    "codigo": "5.02.01",
-    "campos": " Economía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.02.01"
+      "id": "213",
+      "codigo": "5.02.04",
+      "campos": " Negocios, Administración",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.02.04"
   },
   {
-    "id": "211",
-    "codigo": "5.02.02",
-    "campos": " Econometría",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.02.02"
+      "id": "214",
+      "codigo": "5.03.00",
+      "campos": " Ciencias de la educación",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.03.00"
   },
   {
-    "id": "212",
-    "codigo": "5.02.03",
-    "campos": " Relaciones Industriales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.02.03"
+      "id": "215",
+      "codigo": "5.03.01",
+      "campos": " Educación general (incluye capacitación, pedadogí",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.03.01"
   },
   {
-    "id": "213",
-    "codigo": "5.02.04",
-    "campos": " Negocios, Administración",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.02.04"
+      "id": "216",
+      "codigo": "5.03.02",
+      "campos": " Educacion especial (para estudiantes dotados y aq",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.03.02"
   },
   {
-    "id": "214",
-    "codigo": "5.03.00",
-    "campos": " Ciencias de la educación",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.03.00"
+      "id": "217",
+      "codigo": "5.04.00",
+      "campos": " Sociología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.00"
   },
   {
-    "id": "215",
-    "codigo": "5.03.01",
-    "campos": " Educación general (incluye capacitación, pedadogí",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.03.01"
+      "id": "218",
+      "codigo": "5.04.01",
+      "campos": " Sociología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.01"
   },
   {
-    "id": "216",
-    "codigo": "5.03.02",
-    "campos": " Educacion especial (para estudiantes dotados y aq",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.03.02"
+      "id": "219",
+      "codigo": "5.04.02",
+      "campos": " Demografía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.02"
   },
   {
-    "id": "217",
-    "codigo": "5.04.00",
-    "campos": " Sociología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.00"
+      "id": "220",
+      "codigo": "5.04.03",
+      "campos": " Antropología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.03"
   },
   {
-    "id": "218",
-    "codigo": "5.04.01",
-    "campos": " Sociología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.01"
+      "id": "221",
+      "codigo": "5.04.04",
+      "campos": " Etnología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.04"
   },
   {
-    "id": "219",
-    "codigo": "5.04.02",
-    "campos": " Demografía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.02"
+      "id": "222",
+      "codigo": "5.04.05",
+      "campos": " Temas sociales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.04.05"
   },
   {
-    "id": "220",
-    "codigo": "5.04.03",
-    "campos": " Antropología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.03"
+      "id": "223",
+      "codigo": "5.05.00",
+      "campos": " Derecho",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.05.00"
   },
   {
-    "id": "221",
-    "codigo": "5.04.04",
-    "campos": " Etnología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.04"
+      "id": "224",
+      "codigo": "5.05.01",
+      "campos": " Derecho",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.05.01"
   },
   {
-    "id": "222",
-    "codigo": "5.04.05",
-    "campos": " Temas sociales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.04.05"
+      "id": "225",
+      "codigo": "5.05.02",
+      "campos": " Derecho penal",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.05.02"
   },
   {
-    "id": "223",
-    "codigo": "5.05.00",
-    "campos": " Derecho",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.05.00"
+      "id": "226",
+      "codigo": "5.05.03",
+      "campos": " Criminología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.05.03"
   },
   {
-    "id": "224",
-    "codigo": "5.05.01",
-    "campos": " Derecho",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.05.01"
+      "id": "227",
+      "codigo": "5.06.00",
+      "campos": " Ciencias políticas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.06.00"
   },
   {
-    "id": "225",
-    "codigo": "5.05.02",
-    "campos": " Derecho penal",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.05.02"
+      "id": "228",
+      "codigo": "5.06.01",
+      "campos": " Ciencia política",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.06.01"
   },
   {
-    "id": "226",
-    "codigo": "5.05.03",
-    "campos": " Criminología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.05.03"
+      "id": "229",
+      "codigo": "5.06.02",
+      "campos": " Administración pública",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.06.02"
   },
   {
-    "id": "227",
-    "codigo": "5.06.00",
-    "campos": " Ciencias políticas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.06.00"
+      "id": "230",
+      "codigo": "5.06.03",
+      "campos": " Teoría organizacional",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.06.03"
   },
   {
-    "id": "228",
-    "codigo": "5.06.01",
-    "campos": " Ciencia política",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.06.01"
+      "id": "231",
+      "codigo": "5.07.00",
+      "campos": " Geografía social, Geografía económica",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.07.00"
   },
   {
-    "id": "229",
-    "codigo": "5.06.02",
-    "campos": " Administración pública",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.06.02"
+      "id": "232",
+      "codigo": "5.07.01",
+      "campos": " Ciencias ambientales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.07.01"
   },
   {
-    "id": "230",
-    "codigo": "5.06.03",
-    "campos": " Teoría organizacional",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.06.03"
+      "id": "233",
+      "codigo": "5.07.02",
+      "campos": " Geografía económica y cultural",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.07.02"
   },
   {
-    "id": "231",
-    "codigo": "5.07.00",
-    "campos": " Geografía social, Geografía económica",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.07.00"
+      "id": "234",
+      "codigo": "5.07.03",
+      "campos": " Estudios urbanos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.07.03"
   },
   {
-    "id": "232",
-    "codigo": "5.07.01",
-    "campos": " Ciencias ambientales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.07.01"
+      "id": "235",
+      "codigo": "5.07.04",
+      "campos": " Planificación del transporte y aspectos sociales ",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.07.04"
   },
   {
-    "id": "233",
-    "codigo": "5.07.02",
-    "campos": " Geografía económica y cultural",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.07.02"
+      "id": "236",
+      "codigo": "5.08.00",
+      "campos": " Comunicación, Medios de comunicación",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.08.00"
   },
   {
-    "id": "234",
-    "codigo": "5.07.03",
-    "campos": " Estudios urbanos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.07.03"
+      "id": "237",
+      "codigo": "5.08.01",
+      "campos": " Periodismo",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.08.01"
   },
   {
-    "id": "235",
-    "codigo": "5.07.04",
-    "campos": " Planificación del transporte y aspectos sociales ",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.07.04"
+      "id": "238",
+      "codigo": "5.08.02",
+      "campos": " Ciencias de la Información",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.08.02"
   },
   {
-    "id": "236",
-    "codigo": "5.08.00",
-    "campos": " Comunicación, Medios de comunicación",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.08.00"
+      "id": "239",
+      "codigo": "5.08.03",
+      "campos": " Bibliotecología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.08.03"
   },
   {
-    "id": "237",
-    "codigo": "5.08.01",
-    "campos": " Periodismo",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.08.01"
+      "id": "240",
+      "codigo": "5.08.04",
+      "campos": " Medios de comunicación, Comunicación socio-cultur",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.08.04"
   },
   {
-    "id": "238",
-    "codigo": "5.08.02",
-    "campos": " Ciencias de la Información",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.08.02"
+      "id": "241",
+      "codigo": "5.09.00",
+      "campos": " Otras ciencias sociales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.09.00"
   },
   {
-    "id": "239",
-    "codigo": "5.08.03",
-    "campos": " Bibliotecología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.08.03"
+      "id": "242",
+      "codigo": "5.09.01",
+      "campos": " Interdisciplinariedad",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.09.01"
   },
   {
-    "id": "240",
-    "codigo": "5.08.04",
-    "campos": " Medios de comunicación, Comunicación socio-cultur",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.08.04"
+      "id": "243",
+      "codigo": "5.09.02",
+      "campos": " Otras ciencias sociales",
+      "uri": "https://purl.org/pe-repo/ocde/ford#5.09.02"
   },
   {
-    "id": "241",
-    "codigo": "5.09.00",
-    "campos": " Otras ciencias sociales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.09.00"
+      "id": "244",
+      "codigo": "6.00.00",
+      "campos": " Humanidades",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.00.00"
   },
   {
-    "id": "242",
-    "codigo": "5.09.01",
-    "campos": " Interdisciplinariedad",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.09.01"
+      "id": "245",
+      "codigo": "6.01.00",
+      "campos": " Historia, Arqueología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.01.00"
   },
   {
-    "id": "243",
-    "codigo": "5.09.02",
-    "campos": " Otras ciencias sociales",
-    "uri": "https://purl.org/pe-repo/ocde/ford#5.09.02"
+      "id": "246",
+      "codigo": "6.01.01",
+      "campos": " Historia",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.01.01"
   },
   {
-    "id": "244",
-    "codigo": "6.00.00",
-    "campos": " Humanidades",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.00.00"
+      "id": "247",
+      "codigo": "6.01.02",
+      "campos": " Arqueología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.01.02"
   },
   {
-    "id": "245",
-    "codigo": "6.01.00",
-    "campos": " Historia, Arqueología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.01.00"
+      "id": "248",
+      "codigo": "6.02.00",
+      "campos": " Lenguas, Literatura",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.00"
   },
   {
-    "id": "246",
-    "codigo": "6.01.01",
-    "campos": " Historia",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.01.01"
+      "id": "249",
+      "codigo": "6.02.01",
+      "campos": " Estudios generales de idiomas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.01"
   },
   {
-    "id": "247",
-    "codigo": "6.01.02",
-    "campos": " Arqueología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.01.02"
+      "id": "250",
+      "codigo": "6.02.02",
+      "campos": " Idiomas específicos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.02"
   },
   {
-    "id": "248",
-    "codigo": "6.02.00",
-    "campos": " Lenguas, Literatura",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.00"
+      "id": "251",
+      "codigo": "6.02.03",
+      "campos": " Estudios de literatura general",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.03"
   },
   {
-    "id": "249",
-    "codigo": "6.02.01",
-    "campos": " Estudios generales de idiomas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.01"
+      "id": "252",
+      "codigo": "6.02.04",
+      "campos": " Teoría literaria",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.04"
   },
   {
-    "id": "250",
-    "codigo": "6.02.02",
-    "campos": " idiomas específicos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.02"
+      "id": "253",
+      "codigo": "6.02.05",
+      "campos": " Literaturas específicas",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.05"
   },
   {
-    "id": "251",
-    "codigo": "6.02.03",
-    "campos": " Estudios de literatura general",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.03"
+      "id": "254",
+      "codigo": "6.02.06",
+      "campos": " Lingüística",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.02.06"
   },
   {
-    "id": "252",
-    "codigo": "6.02.04",
-    "campos": " Teoría literaria",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.04"
+      "id": "255",
+      "codigo": "6.03.00",
+      "campos": " Filosofía, Ética, Religión",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.00"
   },
   {
-    "id": "253",
-    "codigo": "6.02.05",
-    "campos": " Literaturas específicas",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.05"
+      "id": "256",
+      "codigo": "6.03.01",
+      "campos": " Filosofía",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.01"
   },
   {
-    "id": "254",
-    "codigo": "6.02.06",
-    "campos": " Lingüística",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.02.06"
+      "id": "257",
+      "codigo": "6.03.02",
+      "campos": " Historia y filosofía de la ciencia y la tecnologí",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.02"
   },
   {
-    "id": "255",
-    "codigo": "6.03.00",
-    "campos": " Filosofía, Ética, Religión",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.00"
+      "id": "258",
+      "codigo": "6.03.04",
+      "campos": " Ética",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.04"
   },
   {
-    "id": "256",
-    "codigo": "6.03.01",
-    "campos": " Filosofía",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.01"
+      "id": "259",
+      "codigo": "6.03.05",
+      "campos": " Teología",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.05"
   },
   {
-    "id": "257",
-    "codigo": "6.03.02",
-    "campos": " Historia y filosofía de la ciencia y la tecnologí",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.02"
+      "id": "260",
+      "codigo": "6.03.06",
+      "campos": " Estudios religiosos",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.03.06"
   },
   {
-    "id": "258",
-    "codigo": "6.03.04",
-    "campos": " Ética",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.04"
+      "id": "261",
+      "codigo": "6.04.00",
+      "campos": " Arte",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.00"
   },
   {
-    "id": "259",
-    "codigo": "6.03.05",
-    "campos": " Teología",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.05"
+      "id": "262",
+      "codigo": "6.04.01",
+      "campos": " Arte",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.01"
   },
   {
-    "id": "260",
-    "codigo": "6.03.06",
-    "campos": " Estudios religiosos",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.03.06"
+      "id": "263",
+      "codigo": "6.04.02",
+      "campos": " Historia del arte",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.02"
   },
   {
-    "id": "261",
-    "codigo": "6.04.00",
-    "campos": " Arte",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.00"
+      "id": "264",
+      "codigo": "6.04.03",
+      "campos": " Diseño arquitectónico",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.03"
   },
   {
-    "id": "262",
-    "codigo": "6.04.01",
-    "campos": " Arte",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.01"
+      "id": "265",
+      "codigo": "6.04.04",
+      "campos": " Artes de la representación (musicología, ciencias",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.04"
   },
   {
-    "id": "263",
-    "codigo": "6.04.02",
-    "campos": " Historia del arte",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.02"
+      "id": "266",
+      "codigo": "6.04.05",
+      "campos": " Estudio del folklore",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.05"
   },
   {
-    "id": "264",
-    "codigo": "6.04.03",
-    "campos": " Diseño arquitectónico",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.03"
+      "id": "267",
+      "codigo": "6.04.06",
+      "campos": " Estudios en cine, Estudios en radio, Estudios en ",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.06"
   },
   {
-    "id": "265",
-    "codigo": "6.04.04",
-    "campos": " Artes de la representación (musicología, ciencias",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.04"
+      "id": "268",
+      "codigo": "6.04.07",
+      "campos": " Música",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.07"
   },
   {
-    "id": "266",
-    "codigo": "6.04.05",
-    "campos": " Estudio del folklore",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.05"
+      "id": "269",
+      "codigo": "6.04.08",
+      "campos": " Arquitectura y urbanismo",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.08"
   },
   {
-    "id": "267",
-    "codigo": "6.04.06",
-    "campos": " Estudios en cine, Estudios en radio, Estudios en ",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.06"
+      "id": "270",
+      "codigo": "6.04.09",
+      "campos": " Diseño industrial y otros diseños",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.04.09"
   },
   {
-    "id": "268",
-    "codigo": "6.04.07",
-    "campos": " Música",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.07"
+      "id": "271",
+      "codigo": "6.05.00",
+      "campos": " Otras humanidades",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.05.00"
   },
   {
-    "id": "269",
-    "codigo": "6.04.08",
-    "campos": " Arquitectura y urbanismo",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.08"
-  },
-  {
-    "id": "270",
-    "codigo": "6.04.09",
-    "campos": " Diseño industrial y otros diseños",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.04.09"
-  },
-  {
-    "id": "271",
-    "codigo": "6.05.00",
-    "campos": " Otras humanidades",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.05.00"
-  },
-  {
-    "id": "272",
-    "codigo": "6.05.01",
-    "campos": " Otras humanidades",
-    "uri": "https://purl.org/pe-repo/ocde/ford#6.05.01"
+      "id": "272",
+      "codigo": "6.05.01",
+      "campos": " Otras humanidades",
+      "uri": "https://purl.org/pe-repo/ocde/ford#6.05.01"
   }
 ]
