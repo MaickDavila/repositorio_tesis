@@ -32,8 +32,8 @@ class TesisForm(forms.ModelForm):
             "disciplina",
             "nivel",
             "tipo",
-            "carrera",
             "facultad",
+            "escuela",
             "grado",
             "tesis_pdf",
             "formulario_autorizacion_pdf",
@@ -44,6 +44,7 @@ class TesisForm(forms.ModelForm):
             "licencia",
             "tipo_publicacion",
             "ocde",
+            "coleccion",
         ]
         widgets = {
             "titulo": forms.TextInput(
@@ -88,10 +89,10 @@ class TesisForm(forms.ModelForm):
                     "data-placeholder": "Seleccione un tipo de tesis",
                 }
             ),
-            "carrera": forms.Select(
+            "escuela": forms.Select(
                 attrs={
                     "class": "form-control select2",
-                    "data-placeholder": "Seleccione una carrera",
+                    "data-placeholder": "Seleccione una escuela",
                 }
             ),
             "facultad": forms.Select(
@@ -141,6 +142,12 @@ class TesisForm(forms.ModelForm):
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione el OCDE",
+                }
+            ),
+            "coleccion": forms.Select(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione la colección",
                 }
             ),
         }

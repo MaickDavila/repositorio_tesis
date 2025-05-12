@@ -46,4 +46,4 @@ class Coleccion(models.Model):
         ordering = ["nivel", "tipo_tesis", "codigo_disciplina"]
 
     def __str__(self):
-        return f"{self.nivel} - {self.tipo_tesis} - {self.codigo_disciplina}"
+        return f"{self.descripcion} ({self.uri})"

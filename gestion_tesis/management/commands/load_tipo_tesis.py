@@ -28,7 +28,13 @@ class Command(BaseCommand):
 
                 # Crear nuevos registros
                 for item in data:
-                    TipoTesis.objects.create(id=item["id"], nombre=item["nombre"])
+                    TipoTesis.objects.create(
+                        id=item["id"],
+                        nombre=item["nombre"],
+                        uri=item["uri"],
+                        descripcion=item["descripcion"],
+                        etiqueta_preferente=item["etiqueta_preferente"],
+                    )
 
             self.stdout.write(
                 self.style.SUCCESS(f"✓ {len(data)} registros de tipo de tesis creados")

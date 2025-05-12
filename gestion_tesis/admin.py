@@ -6,7 +6,6 @@ from .models import (
     Disciplina,
     Nivel,
     TipoTesis,
-    Carrera,
     Facultad,
     Grado,
     Tesis,
@@ -18,6 +17,7 @@ from .models import (
     OCDE,
     Coleccion,
     TipoPublicacion,
+    Escuela,
 )
 
 
@@ -57,8 +57,8 @@ class TipoTesisAdmin(admin.ModelAdmin):
     search_fields = ("nombre",)
 
 
-@admin.register(Carrera)
-class CarreraAdmin(admin.ModelAdmin):
+@admin.register(Escuela)
+class EscuelaAdmin(admin.ModelAdmin):
     list_display = ("nombre",)
     search_fields = ("nombre",)
 
@@ -88,7 +88,7 @@ class TesisAdmin(admin.ModelAdmin):
         "estado",
         "nivel",
         "facultad",
-        "carrera",
+        "escuela",
         "disciplina",
         "tipo",
         "grado",
@@ -103,7 +103,7 @@ class TesisAdmin(admin.ModelAdmin):
         ("Información básica", {"fields": ("titulo", "anio_emision")}),
         (
             "Clasificación",
-            {"fields": ("disciplina", "nivel", "tipo", "carrera", "facultad", "grado")},
+            {"fields": ("disciplina", "nivel", "tipo", "escuela", "facultad", "grado")},
         ),
         ("Personas", {"fields": ("autores", "asesores", "jurados")}),
         (

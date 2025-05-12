@@ -1,5 +1,6 @@
 from django.db import models
 
+from gestion_tesis.models.coleccion import Coleccion
 from gestion_tesis.models.licencia import Licencia
 from gestion_tesis.models.ocde import OCDE
 from gestion_tesis.models.tipo_acceso_tesis import TipoAccesoTesis
@@ -13,6 +14,7 @@ from .tipo_tesis import TipoTesis
 from .carrera import Carrera
 from .facultad import Facultad
 from .grado import Grado
+from .escuela import Escuela
 from .utils import tesis_file_path
 
 
@@ -37,10 +39,10 @@ class Tesis(models.Model):
     )
     nivel = models.ForeignKey(Nivel, on_delete=models.PROTECT, related_name="tesis")
     tipo = models.ForeignKey(TipoTesis, on_delete=models.PROTECT, related_name="tesis")
-    carrera = models.ForeignKey(Carrera, on_delete=models.PROTECT, related_name="tesis")
     facultad = models.ForeignKey(
         Facultad, on_delete=models.PROTECT, related_name="tesis"
     )
+    escuela = models.ForeignKey(Escuela, on_delete=models.PROTECT, related_name="tesis")
     grado = models.ForeignKey(Grado, on_delete=models.PROTECT, related_name="tesis")
 
     # Archivos
@@ -81,6 +83,13 @@ class Tesis(models.Model):
     )
     ocde = models.ForeignKey(
         OCDE,
+        on_delete=models.PROTECT,
+        related_name="tesis",
+        null=True,
+        blank=True,
+    )
+    coleccion = models.ForeignKey(
+        Coleccion,
         on_delete=models.PROTECT,
         related_name="tesis",
         null=True,

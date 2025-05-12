@@ -91,30 +91,30 @@
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.carrera.id_for_label }}" class="form-label">Carrera <span class="text-danger">*</span></label>
-                                    {{ form.carrera }}
-                                    <div class="invalid-feedback">{{ form.carrera.errors }}</div>
+                                    <label for="{{ form.escuela.id_for_label }}" class="form-label">Escuela <span class="text-danger">*</span></label>
+                                    {{ form.escuela }}
+                                    <div class="invalid-feedback">{{ form.escuela.errors }}</div>
                                 </div>
                                 
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="{{ form.disciplina.id_for_label }}" class="form-label">Disciplina <span class="text-danger">*</span></label>
                                     {{ form.disciplina }}
                                     <div class="invalid-feedback">{{ form.disciplina.errors }}</div>
                                 </div>
                                 
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="{{ form.nivel.id_for_label }}" class="form-label">Nivel <span class="text-danger">*</span></label>
                                     {{ form.nivel }}
                                     <div class="invalid-feedback">{{ form.nivel.errors }}</div>
                                 </div>
                                 
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="{{ form.tipo.id_for_label }}" class="form-label">Tipo de Tesis <span class="text-danger">*</span></label>
                                     {{ form.tipo }}
                                     <div class="invalid-feedback">{{ form.tipo.errors }}</div>
                                 </div>
                                 
-                                <div class="col-md-12 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="{{ form.grado.id_for_label }}" class="form-label">Grado Académico <span class="text-danger">*</span></label>
                                     {{ form.grado }}
                                     <div class="invalid-feedback">{{ form.grado.errors }}</div>
@@ -191,13 +191,17 @@
                                     <div class="invalid-feedback">{{ form.tipo_publicacion.errors }}</div>
                                     <small class="form-text text-muted">Seleccione el tipo de publicación según DRIVER 2.0</small>
                                 </div>
-                            </div>
 
-                            <div class="row g-3">
-                                <div class="col-md-4 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="{{ form.ocde.id_for_label }}" class="form-label">OCDE</label>
                                     {{ form.ocde }}
                                     <div class="invalid-feedback">{{ form.ocde.errors }}</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.coleccion.id_for_label }}" class="form-label">Colección</label>
+                                    {{ form.coleccion }}
+                                    <div class="invalid-feedback">{{ form.coleccion.errors }}</div>
                                 </div>
                             </div>
                         </div>

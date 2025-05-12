@@ -120,7 +120,7 @@ class ExportacionTesisView(BaseMixin, FormView):
 
             # Información básica
             row["id"] = tesis.id
-            row["collection"] = "Tesis"
+            row["collection"] = tesis.coleccion.uri
 
             # Asesores
             asesores = []
@@ -136,8 +136,8 @@ class ExportacionTesisView(BaseMixin, FormView):
 
             # Fechas (formato ISO)
             fecha_actual = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
-            row["dc.date.accessioned"] = fecha_actual
-            row["dc.date.available"] = fecha_actual
+            # row["dc.date.accessioned"] = fecha_actual
+            # row["dc.date.available"] = fecha_actual
             row["dc.date.issued"] = f"{tesis.anio_emision}"
 
             # Resúmenes
@@ -157,23 +157,17 @@ class ExportacionTesisView(BaseMixin, FormView):
                 f"Submitted by {tesis.autores.first().nombres if tesis.autores.exists() else 'Unknown'} on {fecha_actual}"
             )
             row["dc.format[es_PE]"] = "application/pdf"
-            row["dc.identifier.other[]"] = f"T-{tesis.id}"
-            row["dc.identifier.uri[]"] = (
-                f"http://repositorio.universidad.edu.pe/handle/{tesis.id}"
-            )
+            row["dc.identifier.other[]"] = ""
+            row["dc.identifier.uri[]"] = f"https://hdl.handle.net/{tesis.id}"
             row["dc.language.iso[es_PE]"] = "spa"
-            row["dc.publisher.country[es_PE]"] = "Perú"
-            row["dc.publisher[es_PE]"] = "Universidad Nacional"
-            row["dc.rights.uri[*]"] = (
-                "http://creativecommons.org/licenses/by-nc-nd/4.0/"
-            )
-            row["dc.rights[*]"] = (
-                "Atribución-NoComercial-SinDerivadas 4.0 Internacional"
-            )
-            row["dc.subject.ocde[es_PE]"] = tesis.disciplina.nombre
-            row["dc.subject[es_PE]"] = tesis.disciplina.nombre
+            row["dc.publisher.country[es_PE]"] = "PE"
+            row["dc.publisher[es_PE]"] = "Universidad Nacional de la Amazonia Peruana"
+            row["dc.rights.uri[*]"] = tesis.licencia.uri
+            row["dc.rights[*]"] = tesis.tipo_acceso.nombre
+            row["dc.subject.ocde[es_PE]"] = tesis.ocde.uri
+            row["dc.subject[es_PE]"] = ""  # TODO: estas seran las palabras clave
             row["dc.title[es_PE]"] = tesis.titulo
-            row["dc.type[es_PE]"] = "Tesis"
+            row["dc.type[es_PE]"] = tesis.tipo_publicacion.url
 
             # Campos RENATI
             # DNI de asesores
@@ -195,7 +189,7 @@ class ExportacionTesisView(BaseMixin, FormView):
                 dnis_autores.append(autor.dni)
             row["renati.author.dni"] = "|".join(dnis_autores)
 
-            row["renati.discipline[es_PE]"] = tesis.disciplina.nombre
+            row["renati.discipline[es_PE]"] = tesis.disciplina.codigo
 
             # Jurados
             jurados = []
@@ -203,10 +197,12 @@ class ExportacionTesisView(BaseMixin, FormView):
                 jurados.append(f"{jurado.apellidos}, {jurado.nombres}")
             row["renati.juror"] = "|".join(jurados)
 
-            row["renati.level[es_PE]"] = tesis.nivel.nombre
-            row["renati.type[es_PE]"] = tesis.tipo.nombre
+            row["renati.level[es_PE]"] = tesis.grado.uri
+            row["renati.type[es_PE]"] = tesis.tipo_tesis.uri
             row["thesis.degree.discipline[es_PE]"] = tesis.disciplina.nombre
-            row["thesis.degree.grantor[es_PE]"] = tesis.facultad.nombre
+            row["thesis.degree.grantor[es_PE]"] = (
+                f"Universidad Nacional de la Amazonia Peruana. {tesis.grado.nombre}"
+            )
             row["thesis.degree.name[es_PE]"] = tesis.grado.nombre
 
             data.append(row)

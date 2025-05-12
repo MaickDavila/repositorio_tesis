@@ -10,9 +10,6 @@ class Jurado(models.Model):
     apellidos = models.CharField(max_length=100)
     dni = models.CharField(max_length=8, unique=True, null=True, blank=True)
     correo_electronico = models.EmailField(unique=True, null=True, blank=True)
-    especialidad = models.CharField(max_length=100)
-    grado_academico = models.CharField(max_length=100)
-    institucion = models.CharField(max_length=100)
 
     class Meta:
         verbose_name = "Jurado"

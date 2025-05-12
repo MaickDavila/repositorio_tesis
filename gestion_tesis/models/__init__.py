@@ -15,6 +15,7 @@ from .licencia import Licencia
 from .ocde import OCDE
 from .coleccion import Coleccion
 from .tipo_publicacion import TipoPublicacion
+from .escuela import Escuela
 
 __all__ = [
     "Autor",
@@ -35,4 +36,5 @@ __all__ = [
     "OCDE",
     "Coleccion",
     "TipoPublicacion",
+    "Escuela",
 ]
