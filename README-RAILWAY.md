@@ -42,8 +42,8 @@ git push origin main
 En Railway, ve a la sección "Variables" y configura las siguientes variables:
 
 - `DEBUG`: False
-- `SECRET_KEY`: Una clave secreta segura
-- `ALLOWED_HOSTS`: .railway.app,tu-dominio-personalizado.com
+- `SECRET_KEY`: Una clave secreta segura (genera una nueva para producción)
+- `ALLOWED_HOSTS`: .railway.app,tu-dominio-personalizado.com (opcional, ya configurado por defecto)
 
 ### 5. Agregar una base de datos PostgreSQL (opcional)
 
@@ -81,13 +81,23 @@ railway run python manage.py migrate
 railway run python manage.py createsuperuser
 ```
 
-## Ejecución de migraciones y carga de datos
+## Configuración automática
 
-Después de desplegar, necesitarás ejecutar las migraciones y cargar datos iniciales:
+El proyecto ahora incluye configuración automática que se ejecuta en cada despliegue:
+
+- ✅ **Migraciones automáticas**: Se ejecutan automáticamente al desplegar
+- ✅ **Archivos estáticos**: Se recopilan automáticamente
+- ✅ **Superusuario**: Se crea automáticamente (admin/admin123)
+- ✅ **Datos iniciales**: Se cargan automáticamente si no existen
+
+### Configuración manual (si es necesario)
+
+Si necesitas ejecutar comandos manualmente:
 
 1. Ve a la sección "Settings" > "Services" > "Generate Command"
 2. Ejecuta las migraciones: `python manage.py migrate`
 3. Carga datos iniciales: `python manage.py shell -c "exec(open('data_load.py').read())"`
+4. Crear superusuario: `python manage.py createsuperuser`
 
 ## Problemas comunes
 
@@ -99,4 +109,4 @@ Después de desplegar, necesitarás ejecutar las migraciones y cargar datos inic
 
 - [Documentación oficial de Railway](https://docs.railway.app/)
 - [Guía de Django en Railway](https://docs.railway.app/guides/django)
-- [Documentación de Django](https://docs.djangoproject.com/) 
+- [Documentación de Django](https://docs.djangoproject.com/)
