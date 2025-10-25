@@ -6,27 +6,31 @@ import os
 import sys
 import django
 
+
 def check_environment():
     """Verifica la configuración del entorno"""
     print("🔍 Diagnóstico de Railway")
     print("=" * 40)
-    
+
     # Variables de entorno
     print(f"PORT: {os.getenv('PORT', 'No definido')}")
     print(f"DEBUG: {os.getenv('DEBUG', 'No definido')}")
-    print(f"SECRET_KEY: {'Definido' if os.getenv('SECRET_KEY') else 'No definido'}")
-    print(f"DATABASE_URL: {'Definido' if os.getenv('DATABASE_URL') else 'No definido'}")
-    
+    print(
+        f"SECRET_KEY: {'Definido' if os.getenv('SECRET_KEY') else 'No definido'}")
+    print(
+        f"DATABASE_URL: {'Definido' if os.getenv('DATABASE_URL') else 'No definido'}")
+
     # Configurar Django
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'repositorio_tesis.settings')
-    
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE',
+                          'repositorio_tesis.settings')
+
     try:
         django.setup()
         print("✅ Django configurado correctamente")
     except Exception as e:
         print(f"❌ Error configurando Django: {e}")
         return False
-    
+
     # Verificar configuración
     try:
         from django.conf import settings
@@ -36,7 +40,7 @@ def check_environment():
     except Exception as e:
         print(f"❌ Error en configuración: {e}")
         return False
-    
+
     # Verificar base de datos
     try:
         from django.db import connection
@@ -45,9 +49,10 @@ def check_environment():
     except Exception as e:
         print(f"❌ Error de base de datos: {e}")
         return False
-    
+
     print("✅ Diagnóstico completado - Todo parece estar bien")
     return True
+
 
 if __name__ == '__main__':
     if check_environment():
@@ -55,7 +60,7 @@ if __name__ == '__main__':
         import subprocess
         port = os.getenv('PORT', '8000')
         subprocess.run([
-            'gunicorn', 
+            'gunicorn',
             'repositorio_tesis.wsgi:application',
             '--bind', f'0.0.0.0:{port}',
             '--workers', '1',

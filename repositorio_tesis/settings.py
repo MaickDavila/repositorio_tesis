@@ -54,9 +54,13 @@ DJANGO_APPS = [
 # Aplicaciones de terceros
 THIRD_PARTY_APPS = []
 
-# Configuración condicional para django-browser-reload
-if DEBUG and HOT_RELOAD:
-    THIRD_PARTY_APPS.append("django_browser_reload")
+# Configuración condicional para django-browser-reload (solo si está disponible)
+try:
+    import django_browser_reload
+    if DEBUG and HOT_RELOAD:
+        THIRD_PARTY_APPS.append("django_browser_reload")
+except ImportError:
+    pass
 
 # Aplicaciones locales
 LOCAL_APPS = [
@@ -83,10 +87,13 @@ try:
 except ImportError:
     pass
 
-# Agregar middleware de django-browser-reload solo si DEBUG y HOT_RELOAD están activados
-if DEBUG and HOT_RELOAD:
-    MIDDLEWARE.append(
-        "django_browser_reload.middleware.BrowserReloadMiddleware")
+# Agregar middleware de django-browser-reload solo si está disponible y activado
+try:
+    import django_browser_reload
+    if DEBUG and HOT_RELOAD:
+        MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
+except ImportError:
+    pass
 
 ROOT_URLCONF = "repositorio_tesis.urls"
 
