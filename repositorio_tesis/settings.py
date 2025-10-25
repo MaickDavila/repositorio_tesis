@@ -25,15 +25,34 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-*04(u*olpp299q2o3ny%$%m193q4*1&%y!xn9ceq294rfs9jj0"
+SECRET_KEY = os.getenv(
+    'SECRET_KEY', "django-insecure-*04(u*olpp299q2o3ny%$%m193q4*1&%y!xn9ceq294rfs9jj0")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
 # Configuración para hot reload
 HOT_RELOAD = True
 
-ALLOWED_HOSTS = []
+# Configuración de ALLOWED_HOSTS para desarrollo y producción
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    '.railway.app',  # Permite todos los subdominios de Railway
+    'web-production-8a8ae.up.railway.app',  # Tu dominio específico de Railway
+]
+
+# Agregar hosts dinámicos desde variables de entorno
+if os.getenv('RAILWAY_STATIC_URL'):
+    ALLOWED_HOSTS.append(os.getenv('RAILWAY_STATIC_URL'))
+
+# Agregar el host de Railway si está disponible
+if os.getenv('RAILWAY_PUBLIC_DOMAIN'):
+    ALLOWED_HOSTS.append(os.getenv('RAILWAY_PUBLIC_DOMAIN'))
+
+# En producción, permitir todos los hosts si es necesario (solo para Railway)
+if os.getenv('RAILWAY_ENVIRONMENT'):
+    ALLOWED_HOSTS.append('*')
 
 
 # Application definition
@@ -67,6 +86,7 @@ LOCAL_APPS = [
 # Combinamos todas las aplicaciones
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
+# Configuración de middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -76,8 +96,16 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
+
+# Agregar django_browser_reload solo en desarrollo
+if DEBUG and HOT_RELOAD:
+    try:
+        import django_browser_reload
+        MIDDLEWARE.append(
+            "django_browser_reload.middleware.BrowserReloadMiddleware")
+    except ImportError:
+        pass
 
 ROOT_URLCONF = "repositorio_tesis.urls"
 
@@ -103,12 +131,21 @@ WSGI_APPLICATION = "repositorio_tesis.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Configuración de base de datos
+if os.getenv('DATABASE_URL'):
+    # Usar PostgreSQL en producción (Railway)
+    import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.parse(os.getenv('DATABASE_URL'))
     }
-}
+else:
+    # Usar SQLite en desarrollo
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
