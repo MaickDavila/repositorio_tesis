@@ -54,6 +54,30 @@ if os.getenv('RAILWAY_PUBLIC_DOMAIN'):
 if os.getenv('RAILWAY_ENVIRONMENT'):
     ALLOWED_HOSTS.append('*')
 
+# Configuración de CSRF para Railway
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-8a8ae.up.railway.app',
+    'https://*.railway.app',
+]
+
+# Agregar orígenes dinámicos desde variables de entorno
+if os.getenv('RAILWAY_STATIC_URL'):
+    CSRF_TRUSTED_ORIGINS.append(f"https://{os.getenv('RAILWAY_STATIC_URL')}")
+
+if os.getenv('RAILWAY_PUBLIC_DOMAIN'):
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN')}")
+
+# Configuraciones adicionales de CSRF para producción
+CSRF_COOKIE_SECURE = not DEBUG  # Solo en HTTPS en producción
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_SAMESITE = 'Lax'
+
+# Configuraciones de seguridad adicionales
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+
 
 # Application definition
 
