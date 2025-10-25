@@ -18,35 +18,38 @@ class CustomLoginView(View):
     No utiliza las vistas basadas en clase de autenticación de Django.
     """
     template_name = 'auth/login.html'
-    
+
     def get(self, request):
         # Si el usuario ya está autenticado, redirigir a la página principal
         if request.user.is_authenticated:
             return redirect('home')
-        
+
         form = LoginForm()
         return render(request, self.template_name, {'form': form})
-    
+
     def post(self, request):
         form = LoginForm(data=request.POST)
-        
+
         if form.is_valid():
             username = form.cleaned_data.get('username')
             password = form.cleaned_data.get('password')
-            
+
             # Autenticar al usuario
             user = authenticate(username=username, password=password)
-            
+
             if user is not None:
                 # Iniciar sesión
                 login(request, user)
-                messages.success(request, f'¡Bienvenido al Repositorio de Tesis, {username}!')
+                messages.success(
+                    request, f'¡Bienvenido al Repositorio de Tesis, {username}!')
                 return redirect('home')
             else:
-                messages.error(request, 'Credenciales inválidas. Por favor, verifica tu usuario y contraseña.')
+                messages.error(
+                    request, 'Credenciales inválidas. Por favor, verifica tu usuario y contraseña.')
         else:
-            messages.error(request, 'Por favor, corrige los errores en el formulario.')
-        
+            messages.error(
+                request, 'Por favor, corrige los errores en el formulario.')
+
         return render(request, self.template_name, {'form': form})
 
 
@@ -54,14 +57,16 @@ class CustomLogoutView(View):
     """
     Vista personalizada para cerrar sesión.
     """
+
     def get(self, request):
         # Redirigir a post para evitar problemas con GET
         return redirect('home')
-    
+
     def post(self, request):
         username = request.user.username
         logout(request)
-        messages.info(request, f'Has cerrado sesión exitosamente. ¡Hasta pronto, {username}!')
+        messages.info(
+            request, f'Has cerrado sesión exitosamente. ¡Hasta pronto, {username}!')
         return redirect('auth:login')
 
 
@@ -72,14 +77,14 @@ class HomeView(BaseMixin, TemplateView):
     Muestra estadísticas y datos reales del sistema.
     """
     template_name = 'home.html'
-    
+
     breadcrumbs = [
         {'title': 'Inicio', 'url': None, 'icon': 'fa-home'}
     ]
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        
+
         # Obtener estadísticas para el dashboard
         context['stats'] = {
             'tesis_count': Tesis.objects.count(),
@@ -87,18 +92,19 @@ class HomeView(BaseMixin, TemplateView):
             'facultad_count': Facultad.objects.count(),
             'carrera_count': Carrera.objects.count(),
         }
-        
+
         # Obtener las 5 facultades con más tesis
         context['top_facultades'] = Facultad.objects.annotate(
-            tesis_count=Count('carreras__tesis')
+            tesis_count=Count('tesis', distinct=True)
         ).order_by('-tesis_count')[:5]
-        
+
         # Obtener las 5 disciplinas más populares
         context['top_disciplinas'] = Disciplina.objects.annotate(
             tesis_count=Count('tesis')
         ).order_by('-tesis_count')[:5]
-        
+
         # Obtener las 5 tesis más recientes
-        context['recent_tesis'] = Tesis.objects.all().order_by('-fecha_creacion')[:5]
-        
+        context['recent_tesis'] = Tesis.objects.all().order_by(
+            '-fecha_creacion')[:5]
+
         return context
