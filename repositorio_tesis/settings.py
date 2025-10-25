@@ -109,10 +109,19 @@ WSGI_APPLICATION = "repositorio_tesis.wsgi.application"
 # Configuración de base de datos para Railway (PostgreSQL) o desarrollo (SQLite)
 if os.getenv("DATABASE_URL"):
     # Configuración para Railway con PostgreSQL
-    import dj_database_url
-    DATABASES = {
-        "default": dj_database_url.parse(os.getenv("DATABASE_URL"))
-    }
+    try:
+        import dj_database_url
+        DATABASES = {
+            "default": dj_database_url.parse(os.getenv("DATABASE_URL"))
+        }
+    except ImportError:
+        # Fallback a SQLite si dj_database_url no está disponible
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.sqlite3",
+                "NAME": BASE_DIR / "db.sqlite3",
+            }
+        }
 else:
     # Configuración para desarrollo con SQLite
     DATABASES = {
