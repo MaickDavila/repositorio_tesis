@@ -25,18 +25,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv(
-    "SECRET_KEY", "django-insecure-*04(u*olpp299q2o3ny%$%m193q4*1&%y!xn9ceq294rfs9jj0")
+SECRET_KEY = "django-insecure-*04(u*olpp299q2o3ny%$%m193q4*1&%y!xn9ceq294rfs9jj0"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+DEBUG = True
 
 # Configuración para hot reload
-HOT_RELOAD = os.getenv("HOT_RELOAD", "False").lower() == "true"
+HOT_RELOAD = True
 
-# Configuración de hosts permitidos para Railway
-ALLOWED_HOSTS = os.getenv(
-    "ALLOWED_HOSTS", "localhost,127.0.0.1,.railway.app").split(",")
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -72,28 +69,15 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
-
-# Agregar WhiteNoise solo si está disponible
-try:
-    import whitenoise
-    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
-except ImportError:
-    pass
-
-# Agregar middleware de django-browser-reload solo si está disponible y activado
-try:
-    import django_browser_reload
-    if DEBUG and HOT_RELOAD:
-        MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
-except ImportError:
-    pass
 
 ROOT_URLCONF = "repositorio_tesis.urls"
 
@@ -119,30 +103,12 @@ WSGI_APPLICATION = "repositorio_tesis.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Configuración de base de datos para Railway (PostgreSQL) o desarrollo (SQLite)
-if os.getenv("DATABASE_URL"):
-    # Configuración para Railway con PostgreSQL
-    try:
-        import dj_database_url
-        DATABASES = {
-            "default": dj_database_url.parse(os.getenv("DATABASE_URL"))
-        }
-    except ImportError:
-        # Fallback a SQLite si dj_database_url no está disponible
-        DATABASES = {
-            "default": {
-                "ENGINE": "django.db.backends.sqlite3",
-                "NAME": BASE_DIR / "db.sqlite3",
-            }
-        }
-else:
-    # Configuración para desarrollo con SQLite
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
+}
 
 
 # Password validation
@@ -183,25 +149,12 @@ STATIC_URL = "static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 
-# Configuración para archivos estáticos en producción (solo si WhiteNoise está disponible)
-try:
-    import whitenoise
-    STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-except ImportError:
-    pass
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Media files
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
-# Configuración de seguridad para producción
-if not DEBUG:
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    X_FRAME_OPTIONS = "DENY"
-    SECURE_HSTS_SECONDS = 31536000
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

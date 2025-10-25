@@ -1,1 +1,0 @@
-web: bash scripts/railway_start.sh && gunicorn repositorio_tesis.wsgi:application --bind 0.0.0.0:$PORT
