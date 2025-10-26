@@ -46,7 +46,16 @@ class Command(BaseCommand):
         if not options['skip_migrations']:
             self.stdout.write("📦 Ejecutando migraciones...")
             try:
-                call_command('migrate', verbosity=2)
+                # Primero verificar el estado de las migraciones
+                call_command('showmigrations', verbosity=1)
+
+                # Ejecutar migraciones
+                call_command('migrate', verbosity=2, interactive=False)
+
+                # Verificar que no hay migraciones pendientes
+                self.stdout.write("🔍 Verificando migraciones pendientes...")
+                call_command('showmigrations', verbosity=1)
+
                 self.stdout.write("✅ Migraciones completadas exitosamente")
             except Exception as e:
                 self.stdout.write(
