@@ -35,6 +35,10 @@ python manage.py showmigrations --plan | grep -E "\[ \]" && {
 echo "📊 Cargando datos iniciales..."
 python manage.py load_initial_data
 
+# Crear superusuario inicial
+echo "👤 Creando superusuario inicial..."
+python manage.py create_initial_superuser
+
 # Verificar que las tablas existen
 echo "🔍 Verificando tablas creadas..."
 python manage.py dbshell --command="SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE '%auth%';"

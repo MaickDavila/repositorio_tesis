@@ -82,6 +82,21 @@ class Command(BaseCommand):
         else:
             self.stdout.write("⏭️  Saltando carga de datos iniciales...")
 
+        # Crear superusuario inicial
+        self.stdout.write("👤 Creando superusuario inicial...")
+        try:
+            call_command('create_initial_superuser',
+                         username='maick',
+                         email='maick@example.com',
+                         password='djmaickxd')
+            self.stdout.write("✅ Superusuario inicial creado exitosamente")
+        except Exception as e:
+            self.stdout.write(
+                self.style.ERROR(f"❌ Error creando superusuario: {str(e)}")
+            )
+            if not options['force']:
+                sys.exit(1)
+
         # Verificar que las tablas existen
         self.stdout.write("🔍 Verificando tablas creadas...")
         try:
