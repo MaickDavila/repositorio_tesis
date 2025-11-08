@@ -48,106 +48,126 @@ class TesisForm(forms.ModelForm):
         ]
         widgets = {
             "titulo": forms.TextInput(
-                attrs={"class": "form-control", "placeholder": "Título de la tesis"}
+                attrs={"class": "form-control",
+                       "placeholder": "Título de la tesis", "required": True}
             ),
             "anio_emision": forms.NumberInput(
-                attrs={"class": "form-control", "placeholder": "Año de emisión"}
+                attrs={"class": "form-control",
+                       "placeholder": "Año de emisión", "required": True}
             ),
             "autores": forms.SelectMultiple(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione los autores",
+                    "required": True
                 }
             ),
             "asesores": forms.SelectMultiple(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione los asesores",
+                    "required": True
                 }
             ),
             "jurados": forms.SelectMultiple(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione los jurados",
+                    "required": True
                 }
             ),
             "disciplina": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione una disciplina",
+                    "required": True
                 }
             ),
             "nivel": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione un nivel",
+                    "required": True
                 }
             ),
             "tipo": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione un tipo de tesis",
+                    "required": True
                 }
             ),
             "escuela": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione una escuela",
+                    "required": True
                 }
             ),
             "facultad": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione una facultad",
+                    "required": True
                 }
             ),
             "grado": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione un grado",
+                    "required": True
                 }
             ),
             "tesis_pdf": forms.FileInput(
-                attrs={"class": "form-control", "accept": "application/pdf"}
+                attrs={"class": "form-control",
+                       "accept": "application/pdf", "required": True}
             ),
             "formulario_autorizacion_pdf": forms.FileInput(
-                attrs={"class": "form-control", "accept": "application/pdf"}
+                attrs={"class": "form-control",
+                       "accept": "application/pdf", "required": True}
             ),
             "constancia_similitud_pdf": forms.FileInput(
-                attrs={"class": "form-control", "accept": "application/pdf"}
+                attrs={"class": "form-control",
+                       "accept": "application/pdf", "required": True}
             ),
             "acta_conformidad_pdf": forms.FileInput(
-                attrs={"class": "form-control", "accept": "application/pdf"}
+                attrs={"class": "form-control",
+                       "accept": "application/pdf", "required": True}
             ),
             "estado": forms.Select(attrs={"class": "form-control select2"}),
             "tipo_acceso": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione el tipo de acceso",
+                    "required": True
                 }
             ),
             "licencia": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione la licencia",
+                    "required": True
                 }
             ),
             "tipo_publicacion": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione el tipo de publicación",
+                    "required": True
                 }
             ),
             "ocde": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione el OCDE",
+                    "required": True
                 }
             ),
             "coleccion": forms.Select(
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione la colección",
+                    "required": True
                 }
             ),
         }

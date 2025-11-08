@@ -1,0 +1,1225 @@
+{
+  "timestamp": "1762634419.454628",
+  "total_pdfs": 10,
+  "patterns_tested": [
+    "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?=\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$))",
+    "(?:^|\\n)\\s*FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?=\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|\\n|$))",
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$|\\n))"
+  ],
+  "results_by_pattern": {
+    "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS DE LA EDUCACIÓN Y HUMANIDADES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias de la Educación y Humanidades",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS DE LA EDUCACIÓN Y HUMANIDADES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias de la Educación y Humanidades",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS DE LA EDUCACIÓN Y HUMANIDADES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias de la Educación y Humanidades",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS DE LA EDUCACIÓN Y HUMANIDADES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias de la Educación y Humanidades",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 63.64
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 63.64
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 63.64
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 63.64
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?=\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "(?:^|\\n)\\s*FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": null,
+        "has_exact_match": false,
+        "best_match": null
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": null,
+        "has_exact_match": false,
+        "best_match": null
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?=\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|\\n|$))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ],
+    "FACULTAD\\s+DE\\s+([A-ZÁÉÍÓÚÑ\\s]+?)(?:\\s+(?:ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL|ACADÉMICA|UNIVERSITARIA|DE|Y|$|\\n))": [
+      {
+        "pdf_name": "Boris_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Grace_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Guillermo_Tesis_Doctorado_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Hedmer_Tesis_Maestría_2025.pdf",
+        "extracted": "CIENCIAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Biológicas",
+          "match_type": "parcial",
+          "score": 42.11
+        }
+      },
+      {
+        "pdf_name": "Jassery_Tesis_Título_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+        "extracted": "CIENCIAS ECONÓMICAS",
+        "has_exact_match": false,
+        "best_match": {
+          "facultad": "Ciencias Económicas y de Negocios",
+          "match_type": "parcial",
+          "score": 57.58
+        }
+      },
+      {
+        "pdf_name": "Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+        "extracted": "ENFERMERÍA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Enfermería",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Olga_Tesis_Título_2025.pdf",
+        "extracted": "INGENIERÍA QUÍMICA",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ingeniería Química",
+          "match_type": "exacta",
+          "score": 100
+        }
+      },
+      {
+        "pdf_name": "Paul_Tesis_Título_2025.pdf",
+        "extracted": "CIENCIAS FORESTALES",
+        "has_exact_match": true,
+        "best_match": {
+          "facultad": "Ciencias Forestales",
+          "match_type": "exacta",
+          "score": 100
+        }
+      }
+    ]
+  },
+  "results_by_pdf": {
+    "Boris_Tesis_Doctorado_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Boris_Tesis_Doctorado_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "facultad": "Ciencias Económicas y de Negocios",
+        "match_type": "exacta"
+      }
+    },
+    "Federico_Exam.Suf.Prof_Titulo_2015.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Federico_Exam.Suf.Prof_Titulo_2015.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "facultad": "Ciencias Económicas y de Negocios",
+        "match_type": "exacta"
+      }
+    },
+    "Grace_Tesis_Título_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Grace_Tesis_Título_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS FORESTALES",
+        "facultad": "Ciencias Forestales",
+        "match_type": "exacta"
+      }
+    },
+    "Guillermo_Tesis_Doctorado_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Guillermo_Tesis_Doctorado_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "facultad": "Ciencias Económicas y de Negocios",
+        "match_type": "exacta"
+      }
+    },
+    "Hedmer_Tesis_Maestría_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Hedmer_Tesis_Maestría_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS DE LA EDUCACIÓN Y HUMANIDADES",
+        "facultad": "Ciencias de la Educación y Humanidades",
+        "match_type": "exacta"
+      }
+    },
+    "Jassery_Tesis_Título_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Jassery_Tesis_Título_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "ENFERMERÍA",
+        "facultad": "Enfermería",
+        "match_type": "exacta"
+      }
+    },
+    "Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Lisandro_TrabajoDeInvestigación_Maestría_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS ECONÓMICAS Y DE NEGOCIOS",
+        "facultad": "Ciencias Económicas y de Negocios",
+        "match_type": "exacta"
+      }
+    },
+    "Melissa_TrabajoAcademico_Especialidad_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Melissa_TrabajoAcademico_Especialidad_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "ENFERMERÍA",
+        "facultad": "Enfermería",
+        "match_type": "exacta"
+      }
+    },
+    "Olga_Tesis_Título_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Olga_Tesis_Título_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "INGENIERÍA QUÍMICA",
+        "facultad": "Ingeniería Química",
+        "match_type": "exacta"
+      }
+    },
+    "Paul_Tesis_Título_2025.pdf": {
+      "pdf_path": "/Volumes/Desarrollo/otros/repositorio_tesis/scripts/tesis/Paul_Tesis_Título_2025.pdf",
+      "best_pattern": "FACULTAD DE ([\\w\\s]+?) (ESCUELA|MAESTRÍA|DOCTORADO|PROFESIONAL)",
+      "best_result": {
+        "extracted": "CIENCIAS FORESTALES",
+        "facultad": "Ciencias Forestales",
+        "match_type": "exacta"
+      }
+    }
+  }
+}

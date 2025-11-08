@@ -83,6 +83,22 @@ class PDFExtractorBase(ABC):
             # Limpiar espacios, guiones iniciales/finales y caracteres especiales
             value = value.strip("- ")
             value = re.sub(r'[_\s"\u201C\u201D\u0022]+', " ", value).strip()
+            
+            # Limpiar palabras comunes que no son parte del nombre de la facultad
+            # Estas palabras suelen aparecer después del nombre de la facultad
+            words_to_remove = [
+                r'\bSEGUNDA\s+ESPECIALIDAD\b',
+                r'\bESPECIALIDAD\b',
+                r'\bPROFESIONAL\b',
+                r'\bACADÉMICA\b',
+                r'\bUNIVERSITARIA\b',
+            ]
+            for word_pattern in words_to_remove:
+                value = re.sub(word_pattern, '', value, flags=re.IGNORECASE)
+            
+            # Normalizar espacios múltiples
+            value = re.sub(r'\s+', ' ', value).strip()
+            
             return value if value else None
         return None
 

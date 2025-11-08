@@ -61,19 +61,19 @@
                             <h3><i class="fas fa-info-circle me-2"></i>Información Básica</h3>
                             <div class="row g-3">
                                 <div class="col-md-12 mb-3">
-                                    <label for="{{ form.titulo.id_for_label }}" class="form-label">Título de la Tesis <span class="text-danger">*</span></label>
+                                    {{ form.titulo.label_tag }}
                                     {{ form.titulo }}
                                     <div class="invalid-feedback">{{ form.titulo.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.anio_emision.id_for_label }}" class="form-label">Año de Emisión <span class="text-danger">*</span></label>
+                                    {{ form.anio_emision.label_tag }}
                                     {{ form.anio_emision }}
                                     <div class="invalid-feedback">{{ form.anio_emision.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.estado.id_for_label }}" class="form-label">Estado</label>
+                                    {{ form.estado.label_tag }}
                                     {{ form.estado }}
                                     <div class="invalid-feedback">{{ form.estado.errors }}</div>
                                 </div>
@@ -85,37 +85,37 @@
                             <h3><i class="fas fa-university me-2"></i>Información Académica</h3>
                             <div class="row g-3">
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.facultad.id_for_label }}" class="form-label">Facultad <span class="text-danger">*</span></label>
+                                    {{ form.facultad.label_tag }}
                                     {{ form.facultad }}
                                     <div class="invalid-feedback">{{ form.facultad.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.escuela.id_for_label }}" class="form-label">Escuela <span class="text-danger">*</span></label>
+                                    {{ form.escuela.label_tag }}
                                     {{ form.escuela }}
                                     <div class="invalid-feedback">{{ form.escuela.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.disciplina.id_for_label }}" class="form-label">Disciplina <span class="text-danger">*</span></label>
+                                    {{ form.disciplina.label_tag }}
                                     {{ form.disciplina }}
                                     <div class="invalid-feedback">{{ form.disciplina.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.nivel.id_for_label }}" class="form-label">Nivel <span class="text-danger">*</span></label>
+                                    {{ form.nivel.label_tag }}
                                     {{ form.nivel }}
                                     <div class="invalid-feedback">{{ form.nivel.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.tipo.id_for_label }}" class="form-label">Tipo de Tesis <span class="text-danger">*</span></label>
+                                    {{ form.tipo.label_tag }}
                                     {{ form.tipo }}
                                     <div class="invalid-feedback">{{ form.tipo.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.grado.id_for_label }}" class="form-label">Grado Académico <span class="text-danger">*</span></label>
+                                    {{ form.grado.label_tag }}
                                     {{ form.grado }}
                                     <div class="invalid-feedback">{{ form.grado.errors }}</div>
                                 </div>
@@ -128,7 +128,7 @@
                             <div class="row gap-3">
                                 <!-- Campo Autores -->
                                 <div class="col-md-12">
-                                    <label for="id_autores" class="form-label">Autores <span class="text-danger">*</span></label>
+                                    {{ form.autores.label_tag }}
                                     <div class="input-group">
                                         {{ form.autores }}
                                         <button type="button" id="btn-new-autor" class="btn btn-outline-primary">
@@ -141,7 +141,7 @@
                                 
                                 <!-- Campo Asesores -->
                                 <div class="col-md-12">
-                                    <label for="id_asesores" class="form-label">Asesores <span class="text-danger">*</span></label>
+                                    {{ form.asesores.label_tag }}
                                     <div class="input-group">
                                         {{ form.asesores }}
                                         <button type="button" id="btn-new-asesor" class="btn btn-outline-primary">
@@ -154,7 +154,7 @@
                                 
                                 <!-- Campo Jurados -->
                                 <div class="col-md-12">
-                                    <label for="id_jurados" class="form-label">Jurados</label>
+                                    {{ form.jurados.label_tag }}
                                     <div class="input-group">
                                         {{ form.jurados }}
                                         <button type="button" id="btn-new-jurado" class="btn btn-outline-primary">
@@ -172,34 +172,34 @@
                             <h3><i class="fas fa-lock me-2"></i>Acceso/Licencia/Tipo Publicación/OCDE</h3>
                             <div class="row g-3">
                                 <div class="col-md-4 mb-3">
-                                    <label for="{{ form.tipo_acceso.id_for_label }}" class="form-label">Tipo de Acceso</label>
+                                    {{ form.tipo_acceso.label_tag }}
                                     {{ form.tipo_acceso }}
                                     <div class="invalid-feedback">{{ form.tipo_acceso.errors }}</div>
                                     <small class="form-text text-muted">Seleccione el tipo de acceso para la tesis</small>
                                 </div>
                                 
                                 <div class="col-md-4 mb-3">
-                                    <label for="{{ form.licencia.id_for_label }}" class="form-label">Licencia</label>
+                                    {{ form.licencia.label_tag }}
                                     {{ form.licencia }}
                                     <div class="invalid-feedback">{{ form.licencia.errors }}</div>
                                     <small class="form-text text-muted">Seleccione la licencia aplicable</small>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
-                                    <label for="{{ form.tipo_publicacion.id_for_label }}" class="form-label">Tipo de Publicación</label>
+                                    {{ form.tipo_publicacion.label_tag }}
                                     {{ form.tipo_publicacion }}
                                     <div class="invalid-feedback">{{ form.tipo_publicacion.errors }}</div>
                                     <small class="form-text text-muted">Seleccione el tipo de publicación según DRIVER 2.0</small>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.ocde.id_for_label }}" class="form-label">OCDE</label>
+                                    {{ form.ocde.label_tag }}
                                     {{ form.ocde }}
                                     <div class="invalid-feedback">{{ form.ocde.errors }}</div>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.coleccion.id_for_label }}" class="form-label">Colección</label>
+                                    {{ form.coleccion.label_tag }}
                                     {{ form.coleccion }}
                                     <div class="invalid-feedback">{{ form.coleccion.errors }}</div>
                                 </div>
@@ -217,7 +217,7 @@
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.tesis_pdf.id_for_label }}" class="form-label">Documento de Tesis (PDF) <span class="text-danger">*</span></label>
+                                    {{ form.tesis_pdf.label_tag }}
                                     <div class="file-upload-container">
                                         {{ form.tesis_pdf }}
                                         <div class="invalid-feedback">{{ form.tesis_pdf.errors }}</div>
@@ -233,7 +233,7 @@
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.formulario_autorizacion_pdf.id_for_label }}" class="form-label">Formulario de Autorización (PDF) <span class="text-danger">*</span></label>
+                                    {{ form.formulario_autorizacion_pdf.label_tag }}
                                     <div class="file-upload-container">
                                         {{ form.formulario_autorizacion_pdf }}
                                         <div class="invalid-feedback">{{ form.formulario_autorizacion_pdf.errors }}</div>
@@ -249,7 +249,7 @@
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.constancia_similitud_pdf.id_for_label }}" class="form-label">Constancia de Similitud (PDF) <span class="text-danger">*</span></label>
+                                    {{ form.constancia_similitud_pdf.label_tag }}
                                     <div class="file-upload-container">
                                         {{ form.constancia_similitud_pdf }}
                                         <div class="invalid-feedback">{{ form.constancia_similitud_pdf.errors }}</div>
@@ -265,7 +265,7 @@
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
-                                    <label for="{{ form.acta_conformidad_pdf.id_for_label }}" class="form-label">Acta de Conformidad (PDF) <span class="text-danger">*</span></label>
+                                    {{ form.acta_conformidad_pdf.label_tag }}
                                     <div class="file-upload-container">
                                         {{ form.acta_conformidad_pdf }}
                                         <div class="invalid-feedback">{{ form.acta_conformidad_pdf.errors }}</div>
@@ -300,9 +300,7 @@
                                         
                                         <div class="row">
                                             <div class="col-md-4 mb-3">
-                                                <label for="{{ resumen_form.idioma.id_for_label }}" class="form-label">
-                                                    <i class="fas fa-language text-primary me-2"></i>Idioma
-                                                </label>
+                                                {{ resumen_form.idioma.label_tag }}
                                                 {{ resumen_form.idioma }}
                                                 {% if resumen_form.idioma.errors %}
                                                 <div class="invalid-feedback d-block">
@@ -313,9 +311,7 @@
                                             
                                             <div class="col-md-8 mb-3">
                                                 <div class="d-flex justify-content-between">
-                                                    <label for="{{ resumen_form.contenido.id_for_label }}" class="form-label">
-                                                        <i class="fas fa-align-left text-primary me-2"></i>Contenido del Resumen
-                                                    </label>
+                                                    {{ resumen_form.contenido.label_tag }}
                                                     
                                                     <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
                                                     {% if not forloop.last and resumen_form.instance.pk %}
