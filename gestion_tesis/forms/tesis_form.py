@@ -33,7 +33,6 @@ class TesisForm(forms.ModelForm):
             "nivel",
             "tipo",
             "facultad",
-            "escuela",
             "grado",
             "tesis_pdf",
             "formulario_autorizacion_pdf",
@@ -94,13 +93,6 @@ class TesisForm(forms.ModelForm):
                 attrs={
                     "class": "form-control select2",
                     "data-placeholder": "Seleccione un tipo de tesis",
-                    "required": True
-                }
-            ),
-            "escuela": forms.Select(
-                attrs={
-                    "class": "form-control select2",
-                    "data-placeholder": "Seleccione una escuela",
                     "required": True
                 }
             ),

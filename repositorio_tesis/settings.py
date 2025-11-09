@@ -76,7 +76,8 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 # Configuraciones de seguridad adicionales
 SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
-X_FRAME_OPTIONS = 'DENY'
+# Permitir iframes del mismo origen (necesario para mostrar PDFs en iframes)
+X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 
 # Application definition

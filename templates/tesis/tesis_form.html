@@ -5,6 +5,8 @@
 {% if object %}Editar Tesis{% else %}Nueva Tesis{% endif %} | Repositorio de Tesis
 {% endblock title %}
 
+{% block main_class %}class="container-fluid px-0"{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
@@ -222,39 +224,81 @@
     </div>
 </div>
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-lg-10">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <h2 class="card-title h4 mb-0">
-                        <i class="fas fa-{% if object %}edit{% else %}plus-circle{% endif %} me-2"></i>
-                        {% if object %}Editar Tesis{% else %}Registrar Nueva Tesis{% endif %}
-                    </h2>
+<div class="full-width-form-container px-2 px-lg-3">
+    <div class="row">
+        <div class="col-12 mb-2">
+            <h2 class="h4 mb-0">
+                <i class="fas fa-{% if object %}edit{% else %}plus-circle{% endif %} me-2"></i>
+                {% if object %}Editar Tesis{% else %}Registrar Nueva Tesis{% endif %}
+            </h2>
+        </div>
+    </div>
+    
+    <form method="post" enctype="multipart/form-data" id="tesis-form" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        {% if form.errors %}
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-danger" role="alert">
+                    <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores en el formulario</h5>
+                    <ul class="mb-0 mt-2">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
                 </div>
-                <div class="card-body">
-                    <form method="post" enctype="multipart/form-data" id="tesis-form" class="needs-validation" novalidate>
-                        {% csrf_token %}
-                        
-                        {% if form.errors %}
-                        <div class="alert alert-danger" role="alert">
-                            <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores en el formulario</h5>
-                            <ul class="mb-0 mt-2">
-                                {% for field in form %}
-                                    {% for error in field.errors %}
-                                        <li>{{ field.label }}: {{ error }}</li>
-                                    {% endfor %}
-                                {% endfor %}
-                                {% for error in form.non_field_errors %}
-                                    <li>{{ error }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% endif %}
-                        
-                        <!-- Información básica -->
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="row g-3">
+            <!-- Columna Izquierda: Formulario -->
+            <div class="col-lg-5 col-xl-5">
+                <!-- Sistema de Tabs para el Formulario -->
+                <ul class="nav nav-tabs form-tabs mb-3" id="formTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="basica-tab" data-bs-toggle="tab" data-bs-target="#basica-pane" type="button" role="tab" aria-controls="basica-pane" aria-selected="true">
+                            <i class="fas fa-info-circle me-1"></i>
+                            <span class="tab-label">Información Básica</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="academica-tab" data-bs-toggle="tab" data-bs-target="#academica-pane" type="button" role="tab" aria-controls="academica-pane" aria-selected="false">
+                            <i class="fas fa-university me-1"></i>
+                            <span class="tab-label">Información Académica</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="personas-tab" data-bs-toggle="tab" data-bs-target="#personas-pane" type="button" role="tab" aria-controls="personas-pane" aria-selected="false">
+                            <i class="fas fa-users me-1"></i>
+                            <span class="tab-label">Personas</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="acceso-tab" data-bs-toggle="tab" data-bs-target="#acceso-pane" type="button" role="tab" aria-controls="acceso-pane" aria-selected="false">
+                            <i class="fas fa-lock me-1"></i>
+                            <span class="tab-label">Acceso/Licencia</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="resumenes-tab" data-bs-toggle="tab" data-bs-target="#resumenes-pane" type="button" role="tab" aria-controls="resumenes-pane" aria-selected="false">
+                            <i class="fas fa-file-alt me-1"></i>
+                            <span class="tab-label">Resúmenes</span>
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Contenido de los Tabs del Formulario -->
+                <div class="tab-content" id="formTabContent">
+                    <!-- Tab Información Básica -->
+                    <div class="tab-pane fade show active" id="basica-pane" role="tabpanel" aria-labelledby="basica-tab">
                         <div class="form-section">
-                            <h3><i class="fas fa-info-circle me-2"></i>Información Básica</h3>
                             <div class="row g-3">
                                 <div class="col-md-12 mb-3">
                                     {{ form.titulo.label_tag }}
@@ -275,21 +319,16 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Información académica -->
+                    </div>
+                    
+                    <!-- Tab Información Académica -->
+                    <div class="tab-pane fade" id="academica-pane" role="tabpanel" aria-labelledby="academica-tab">
                         <div class="form-section">
-                            <h3><i class="fas fa-university me-2"></i>Información Académica</h3>
                             <div class="row g-3">
                                 <div class="col-md-6 mb-3">
                                     {{ form.facultad.label_tag }}
                                     {{ form.facultad }}
                                     <div class="invalid-feedback">{{ form.facultad.errors }}</div>
-                                </div>
-                                
-                                <div class="col-md-6 mb-3">
-                                    {{ form.escuela.label_tag }}
-                                    {{ form.escuela }}
-                                    <div class="invalid-feedback">{{ form.escuela.errors }}</div>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
@@ -317,10 +356,11 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Personas involucradas -->
+                    </div>
+                    
+                    <!-- Tab Personas Involucradas -->
+                    <div class="tab-pane fade" id="personas-pane" role="tabpanel" aria-labelledby="personas-tab">
                         <div class="form-section">
-                            <h3><i class="fas fa-users me-2"></i>Personas Involucradas</h3>
                             <div class="row gap-3">
                                 <!-- Campo Autores -->
                                 <div class="col-md-12">
@@ -362,10 +402,11 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Estado y Acceso -->
+                    </div>
+                    
+                    <!-- Tab Acceso/Licencia -->
+                    <div class="tab-pane fade" id="acceso-pane" role="tabpanel" aria-labelledby="acceso-tab">
                         <div class="form-section">
-                            <h3><i class="fas fa-lock me-2"></i>Acceso/Licencia/Tipo Publicación/OCDE</h3>
                             <div class="row g-3">
                                 <div class="col-md-4 mb-3">
                                     {{ form.tipo_acceso.label_tag }}
@@ -401,174 +442,320 @@
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Documentación -->
+                    </div>
+                    
+                    <!-- Tab Resúmenes -->
+                    <div class="tab-pane fade" id="resumenes-pane" role="tabpanel" aria-labelledby="resumenes-tab">
                         <div class="form-section">
-                            <h3><i class="fas fa-file-pdf me-2"></i>Documentación</h3>
-                            <div class="row g-3">
-                                <div class="col-12 mb-3">
-                                    <div class="d-flex gap-2 flex-wrap">
-                                        <button type="button" class="btn btn-primary" id="btn-extract-data">
-                                            <i class="fas fa-magic me-2"></i>Extraer Datos de PDFs
-                                        </button>
-                                        <button type="button" class="btn btn-success" id="btn-upload-all-pdfs">
-                                            <i class="fas fa-upload me-2"></i>Subir Todos los PDFs
-                                        </button>
-                                    </div>
-                                    <input type="file" id="upload-all-pdfs-input" multiple accept="application/pdf" style="display: none;">
-                                    <small class="form-text text-muted d-block mt-2">
-                                        <i class="fas fa-info-circle me-1"></i>
-                                        El sistema detectará automáticamente cada archivo según su nombre:
-                                        <strong>Tesis</strong>, <strong>Autorización</strong>, <strong>Similitud</strong>, <strong>Conformidad</strong>
-                                    </small>
-                                </div>
-                                
-                                <div class="col-md-6 mb-3">
-                                    {{ form.tesis_pdf.label_tag }}
-                                    <div class="file-upload-container">
-                                        {{ form.tesis_pdf }}
-                                        <div class="invalid-feedback">{{ form.tesis_pdf.errors }}</div>
-                                        <div class="file-preview" id="tesis_pdf_preview">
-                                            <i class="fas fa-file-pdf"></i>
-                                            <span class="file-name"></span>
-                                            <div class="file-actions">
-                                                <a class="btn btn-sm btn-outline-secondary view-btn" href="#" target="_blank"><i class="fas fa-eye"></i></a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="fas fa-times"></i></button>
+                            <p class="text-muted small mb-3">Agregue resúmenes de la tesis en diferentes idiomas</p>
+                            {{ resumen_formset.management_form }}
+                            
+                            <div id="resumen-formset">
+                                {% for resumen_form in resumen_formset %}
+                                <div class="resumen-form mb-4 p-3 border rounded {% if forloop.last %}last-form{% endif %}">
+                                    {{ resumen_form.id }}
+                                    
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            {{ resumen_form.idioma.label_tag }}
+                                            {{ resumen_form.idioma }}
+                                            {% if resumen_form.idioma.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ resumen_form.idioma.errors }}
                                             </div>
+                                            {% endif %}
                                         </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="col-md-6 mb-3">
-                                    {{ form.formulario_autorizacion_pdf.label_tag }}
-                                    <div class="file-upload-container">
-                                        {{ form.formulario_autorizacion_pdf }}
-                                        <div class="invalid-feedback">{{ form.formulario_autorizacion_pdf.errors }}</div>
-                                        <div class="file-preview" id="formulario_autorizacion_pdf_preview">
-                                            <i class="fas fa-file-pdf"></i>
-                                            <span class="file-name"></span>
-                                            <div class="file-actions">
-                                                <a class="btn btn-sm btn-outline-secondary view-btn" href="#" target="_blank"><i class="fas fa-eye"></i></a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="fas fa-times"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="col-md-6 mb-3">
-                                    {{ form.constancia_similitud_pdf.label_tag }}
-                                    <div class="file-upload-container">
-                                        {{ form.constancia_similitud_pdf }}
-                                        <div class="invalid-feedback">{{ form.constancia_similitud_pdf.errors }}</div>
-                                        <div class="file-preview" id="constancia_similitud_pdf_preview">
-                                            <i class="fas fa-file-pdf"></i>
-                                            <span class="file-name"></span>
-                                            <div class="file-actions">
-                                                <a class="btn btn-sm btn-outline-secondary view-btn" href="#" target="_blank"><i class="fas fa-eye"></i></a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="fas fa-times"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="col-md-6 mb-3">
-                                    {{ form.acta_conformidad_pdf.label_tag }}
-                                    <div class="file-upload-container">
-                                        {{ form.acta_conformidad_pdf }}
-                                        <div class="invalid-feedback">{{ form.acta_conformidad_pdf.errors }}</div>
-                                        <div class="file-preview" id="acta_conformidad_pdf_preview">
-                                            <i class="fas fa-file-pdf"></i>
-                                            <span class="file-name"></span>
-                                            <div class="file-actions">
-                                                <a class="btn btn-sm btn-outline-secondary view-btn" href="#" target="_blank"><i class="fas fa-eye"></i></a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="fas fa-times"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Antes del botón de submit, después de los demás campos del formulario -->
-                        <div class="card mb-4 shadow-sm">
-                            <div class="card-header bg-white">
-                                <h4 class="card-title mb-0">
-                                    <i class="fas fa-file-alt text-primary me-2"></i>Resúmenes
-                                </h4>
-                                <p class="text-muted small mb-0">Agregue resúmenes de la tesis en diferentes idiomas</p>
-                            </div>
-                            <div class="card-body">
-                                {{ resumen_formset.management_form }}
-                                
-                                <div id="resumen-formset">
-                                    {% for resumen_form in resumen_formset %}
-                                    <div class="resumen-form mb-4 p-3 border rounded {% if forloop.last %}last-form{% endif %}">
-                                        {{ resumen_form.id }}
                                         
-                                        <div class="row">
-                                            <div class="col-md-4 mb-3">
-                                                {{ resumen_form.idioma.label_tag }}
-                                                {{ resumen_form.idioma }}
-                                                {% if resumen_form.idioma.errors %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ resumen_form.idioma.errors }}
+                                        <div class="col-md-8 mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                {{ resumen_form.contenido.label_tag }}
+                                                
+                                                <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
+                                                {% if not forloop.last and resumen_form.instance.pk %}
+                                                <div class="form-check">
+                                                    {{ resumen_form.DELETE.as_hidden }}
+                                                    <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
+                                                        <i class="fas fa-trash-alt me-1"></i>Eliminar
+                                                    </button>
                                                 </div>
                                                 {% endif %}
                                             </div>
                                             
-                                            <div class="col-md-8 mb-3">
-                                                <div class="d-flex justify-content-between">
-                                                    {{ resumen_form.contenido.label_tag }}
-                                                    
-                                                    <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
-                                                    {% if not forloop.last and resumen_form.instance.pk %}
-                                                    <div class="form-check">
-                                                        {{ resumen_form.DELETE.as_hidden }}
-                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
-                                                            <i class="fas fa-trash-alt me-1"></i>Eliminar
-                                                        </button>
-                                                    </div>
-                                                    {% endif %}
-                                                </div>
-                                                
-                                                {{ resumen_form.contenido }}
-                                                {% if resumen_form.contenido.errors %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ resumen_form.contenido.errors }}
-                                                </div>
-                                                {% endif %}
+                                            {{ resumen_form.contenido }}
+                                            {% if resumen_form.contenido.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {{ resumen_form.contenido.errors }}
                                             </div>
+                                            {% endif %}
                                         </div>
-                                        
-                                        <!-- Campos ocultos -->
-                                        {% for hidden in resumen_form.hidden_fields %}
-                                        {{ hidden }}
-                                        {% endfor %}
                                     </div>
+                                    
+                                    <!-- Campos ocultos -->
+                                    {% for hidden in resumen_form.hidden_fields %}
+                                    {{ hidden }}
                                     {% endfor %}
                                 </div>
-                                
-                                <div class="text-center">
-                                    <button type="button" id="add-resumen" class="btn btn-outline-primary">
-                                        <i class="fas fa-plus me-1"></i>Agregar otro resumen
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="button" id="add-resumen" class="btn btn-outline-primary">
+                                    <i class="fas fa-plus me-1"></i>Agregar otro resumen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-4 mb-4">
+                    <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Volver
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>{% if object %}Actualizar{% else %}Guardar{% endif %} Tesis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Columna Derecha: Documentación PDF -->
+            <div class="col-lg-7 col-xl-7">
+                <div class="pdf-preview-section sticky-top" style="top: 20px;">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white py-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-title h5 mb-0">
+                                    <i class="fas fa-file-pdf me-2"></i>Documentación PDF
+                                </h3>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btn-extract-data">
+                                        <i class="fas fa-magic me-1"></i>Extraer Datos
+                                    </button>
+                                    <button type="button" class="btn btn-success btn-sm" id="btn-upload-all-pdfs">
+                                        <i class="fas fa-upload me-1"></i>Subir Todos
                                     </button>
                                 </div>
                             </div>
+                            <input type="file" id="upload-all-pdfs-input" multiple accept="application/pdf" style="display: none;">
                         </div>
-                        
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
-                                <i class="fas fa-arrow-left me-1"></i>Volver
-                            </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save me-1"></i>{% if object %}Actualizar{% else %}Guardar{% endif %} Tesis
-                            </button>
+                        <div class="card-body">
+                            <!-- Campos de archivos ocultos (necesarios para el formulario) -->
+                            <div style="display: none;">
+                                {% if object %}
+                                    {% if object.tesis_pdf %}
+                                    <input type="file" name="tesis_pdf" id="id_tesis_pdf" accept="application/pdf" 
+                                           data-existing-file="true" 
+                                           data-existing-file-name="{{ object.tesis_pdf.name }}" 
+                                           data-existing-file-url="{{ object.tesis_pdf.url }}">
+                                    {% else %}
+                                    {{ form.tesis_pdf }}
+                                    {% endif %}
+                                    
+                                    {% if object.formulario_autorizacion_pdf %}
+                                    <input type="file" name="formulario_autorizacion_pdf" id="id_formulario_autorizacion_pdf" accept="application/pdf" 
+                                           data-existing-file="true" 
+                                           data-existing-file-name="{{ object.formulario_autorizacion_pdf.name }}" 
+                                           data-existing-file-url="{{ object.formulario_autorizacion_pdf.url }}">
+                                    {% else %}
+                                    {{ form.formulario_autorizacion_pdf }}
+                                    {% endif %}
+                                    
+                                    {% if object.constancia_similitud_pdf %}
+                                    <input type="file" name="constancia_similitud_pdf" id="id_constancia_similitud_pdf" accept="application/pdf" 
+                                           data-existing-file="true" 
+                                           data-existing-file-name="{{ object.constancia_similitud_pdf.name }}" 
+                                           data-existing-file-url="{{ object.constancia_similitud_pdf.url }}">
+                                    {% else %}
+                                    {{ form.constancia_similitud_pdf }}
+                                    {% endif %}
+                                    
+                                    {% if object.acta_conformidad_pdf %}
+                                    <input type="file" name="acta_conformidad_pdf" id="id_acta_conformidad_pdf" accept="application/pdf" 
+                                           data-existing-file="true" 
+                                           data-existing-file-name="{{ object.acta_conformidad_pdf.name }}" 
+                                           data-existing-file-url="{{ object.acta_conformidad_pdf.url }}">
+                                    {% else %}
+                                    {{ form.acta_conformidad_pdf }}
+                                    {% endif %}
+                                {% else %}
+                                    {{ form.tesis_pdf }}
+                                    {{ form.formulario_autorizacion_pdf }}
+                                    {{ form.constancia_similitud_pdf }}
+                                    {{ form.acta_conformidad_pdf }}
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Sistema de Tabs para PDFs -->
+                            <ul class="nav nav-tabs pdf-tabs mb-2" id="pdfTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="tesis-tab" data-bs-toggle="tab" data-bs-target="#tesis-pane" type="button" role="tab" aria-controls="tesis-pane" aria-selected="true">
+                                        <i class="fas fa-file-pdf text-danger me-1"></i>
+                                        <span class="tab-label">{{ form.tesis_pdf.label }}</span>
+                                        <span class="badge bg-success ms-1 pdf-badge" id="tesis-badge" style="display: none;">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="autorizacion-tab" data-bs-toggle="tab" data-bs-target="#autorizacion-pane" type="button" role="tab" aria-controls="autorizacion-pane" aria-selected="false">
+                                        <i class="fas fa-file-pdf text-danger me-1"></i>
+                                        <span class="tab-label">{{ form.formulario_autorizacion_pdf.label }}</span>
+                                        <span class="badge bg-success ms-1 pdf-badge" id="autorizacion-badge" style="display: none;">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="similitud-tab" data-bs-toggle="tab" data-bs-target="#similitud-pane" type="button" role="tab" aria-controls="similitud-pane" aria-selected="false">
+                                        <i class="fas fa-file-pdf text-danger me-1"></i>
+                                        <span class="tab-label">{{ form.constancia_similitud_pdf.label }}</span>
+                                        <span class="badge bg-success ms-1 pdf-badge" id="similitud-badge" style="display: none;">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="conformidad-tab" data-bs-toggle="tab" data-bs-target="#conformidad-pane" type="button" role="tab" aria-controls="conformidad-pane" aria-selected="false">
+                                        <i class="fas fa-file-pdf text-danger me-1"></i>
+                                        <span class="tab-label">{{ form.acta_conformidad_pdf.label }}</span>
+                                        <span class="badge bg-success ms-1 pdf-badge" id="conformidad-badge" style="display: none;">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                    </button>
+                                </li>
+                            </ul>
+                            
+                            <!-- Contenido de los Tabs -->
+                            <div class="tab-content" id="pdfTabContent">
+                                <!-- Tab Tesis PDF -->
+                                <div class="tab-pane fade show active" id="tesis-pane" role="tabpanel" aria-labelledby="tesis-tab">
+                                    <div class="pdf-tab-content">
+                                        <div class="mb-2">
+                                            <button type="button" class="btn btn-outline-primary btn-sm w-100 compact-upload-btn" onclick="document.getElementById('id_tesis_pdf').click()">
+                                                <i class="fas fa-upload me-1"></i>Seleccionar Tesis PDF
+                                            </button>
+                                            <div class="invalid-feedback d-block">{{ form.tesis_pdf.errors }}</div>
+                                        </div>
+                                        <div class="pdf-preview-card" id="tesis_pdf_preview_card" style="display: none;">
+                                            <div class="pdf-preview-header">
+                                                <span class="pdf-preview-name" id="tesis_pdf_name"></span>
+                                                <div class="pdf-preview-actions">
+                                                    <button type="button" class="btn btn-sm btn-outline-danger pdf-remove-btn" data-input="id_tesis_pdf">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="pdf-preview-embed">
+                                                <iframe id="tesis_pdf_viewer" src="" frameborder="0"></iframe>
+                                            </div>
+                                        </div>
+                                        <div class="pdf-empty-state" id="tesis-empty-state">
+                                            <div class="text-center py-5">
+                                                <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted mb-0">No hay archivo seleccionado</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tab Formulario Autorización PDF -->
+                                <div class="tab-pane fade" id="autorizacion-pane" role="tabpanel" aria-labelledby="autorizacion-tab">
+                                    <div class="pdf-tab-content">
+                                        <div class="mb-2">
+                                            <button type="button" class="btn btn-outline-primary btn-sm w-100 compact-upload-btn" onclick="document.getElementById('id_formulario_autorizacion_pdf').click()">
+                                                <i class="fas fa-upload me-1"></i>Seleccionar Autorización PDF
+                                            </button>
+                                            <div class="invalid-feedback d-block">{{ form.formulario_autorizacion_pdf.errors }}</div>
+                                        </div>
+                                        <div class="pdf-preview-card" id="formulario_autorizacion_pdf_preview_card" style="display: none;">
+                                            <div class="pdf-preview-header">
+                                                <span class="pdf-preview-name" id="formulario_autorizacion_pdf_name"></span>
+                                                <div class="pdf-preview-actions">
+                                                    <button type="button" class="btn btn-sm btn-outline-danger pdf-remove-btn" data-input="id_formulario_autorizacion_pdf">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="pdf-preview-embed">
+                                                <iframe id="formulario_autorizacion_pdf_viewer" src="" frameborder="0"></iframe>
+                                            </div>
+                                        </div>
+                                        <div class="pdf-empty-state" id="autorizacion-empty-state">
+                                            <div class="text-center py-5">
+                                                <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted mb-0">No hay archivo seleccionado</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tab Constancia Similitud PDF -->
+                                <div class="tab-pane fade" id="similitud-pane" role="tabpanel" aria-labelledby="similitud-tab">
+                                    <div class="pdf-tab-content">
+                                        <div class="mb-2">
+                                            <button type="button" class="btn btn-outline-primary btn-sm w-100 compact-upload-btn" onclick="document.getElementById('id_constancia_similitud_pdf').click()">
+                                                <i class="fas fa-upload me-1"></i>Seleccionar Similitud PDF
+                                            </button>
+                                            <div class="invalid-feedback d-block">{{ form.constancia_similitud_pdf.errors }}</div>
+                                        </div>
+                                        <div class="pdf-preview-card" id="constancia_similitud_pdf_preview_card" style="display: none;">
+                                            <div class="pdf-preview-header">
+                                                <span class="pdf-preview-name" id="constancia_similitud_pdf_name"></span>
+                                                <div class="pdf-preview-actions">
+                                                    <button type="button" class="btn btn-sm btn-outline-danger pdf-remove-btn" data-input="id_constancia_similitud_pdf">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="pdf-preview-embed">
+                                                <iframe id="constancia_similitud_pdf_viewer" src="" frameborder="0"></iframe>
+                                            </div>
+                                        </div>
+                                        <div class="pdf-empty-state" id="similitud-empty-state">
+                                            <div class="text-center py-5">
+                                                <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted mb-0">No hay archivo seleccionado</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Tab Acta Conformidad PDF -->
+                                <div class="tab-pane fade" id="conformidad-pane" role="tabpanel" aria-labelledby="conformidad-tab">
+                                    <div class="pdf-tab-content">
+                                        <div class="mb-2">
+                                            <button type="button" class="btn btn-outline-primary btn-sm w-100 compact-upload-btn" onclick="document.getElementById('id_acta_conformidad_pdf').click()">
+                                                <i class="fas fa-upload me-1"></i>Seleccionar Conformidad PDF
+                                            </button>
+                                            <div class="invalid-feedback d-block">{{ form.acta_conformidad_pdf.errors }}</div>
+                                        </div>
+                                        <div class="pdf-preview-card" id="acta_conformidad_pdf_preview_card" style="display: none;">
+                                            <div class="pdf-preview-header">
+                                                <span class="pdf-preview-name" id="acta_conformidad_pdf_name"></span>
+                                                <div class="pdf-preview-actions">
+                                                    <button type="button" class="btn btn-sm btn-outline-danger pdf-remove-btn" data-input="id_acta_conformidad_pdf">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="pdf-preview-embed">
+                                                <iframe id="acta_conformidad_pdf_viewer" src="" frameborder="0"></iframe>
+                                            </div>
+                                        </div>
+                                        <div class="pdf-empty-state" id="conformidad-empty-state">
+                                            <div class="text-center py-5">
+                                                <i class="fas fa-file-pdf fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted mb-0">No hay archivo seleccionado</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 </div>
 {% endblock content %}
 

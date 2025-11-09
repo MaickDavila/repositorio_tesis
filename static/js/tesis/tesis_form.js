@@ -5,7 +5,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   initSelect2();
-  initFacultadEscuelaDependency();
   initCreateEntityButtons();
   initPDFExtraction();
   initFilePreviews();
@@ -34,30 +33,9 @@ function initSelect2() {
 }
 
 /**
- * Maneja la dependencia entre Facultad y Escuela
- * Cuando se selecciona una facultad, se limpia la selección de escuela
- * para que el usuario seleccione una escuela de la facultad elegida
+ * Función eliminada: initFacultadEscuelaDependency
+ * El campo escuela ha sido removido del formulario
  */
-function initFacultadEscuelaDependency() {
-  const facultadSelect = $("#id_facultad");
-  const escuelaSelect = $("#id_escuela");
-
-  if (facultadSelect.length && escuelaSelect.length) {
-    const originalOptions = escuelaSelect.html();
-
-    facultadSelect.on("change", function () {
-      const facultadId = $(this).val();
-
-      if (facultadId) {
-        const currentValue = escuelaSelect.val();
-
-        if (currentValue) {
-          escuelaSelect.val("").trigger("change");
-        }
-      }
-    });
-  }
-}
 
 /**
  * Inicializa los botones para crear nuevas entidades (autores, asesores, jurados)
@@ -657,64 +635,150 @@ function showExtractedDataModal(data) {
  */
 function initFilePreviews() {
   const fileInputs = [
-    { id: "id_tesis_pdf", previewId: "tesis_pdf_preview" },
+    {
+      id: "id_tesis_pdf",
+      previewCardId: "tesis_pdf_preview_card",
+      nameId: "tesis_pdf_name",
+      viewerId: "tesis_pdf_viewer",
+      emptyStateId: "tesis-empty-state",
+      tabId: "tesis-tab",
+      badgeId: "tesis-badge",
+    },
     {
       id: "id_formulario_autorizacion_pdf",
-      previewId: "formulario_autorizacion_pdf_preview",
+      previewCardId: "formulario_autorizacion_pdf_preview_card",
+      nameId: "formulario_autorizacion_pdf_name",
+      viewerId: "formulario_autorizacion_pdf_viewer",
+      emptyStateId: "autorizacion-empty-state",
+      tabId: "autorizacion-tab",
+      badgeId: "autorizacion-badge",
     },
     {
       id: "id_constancia_similitud_pdf",
-      previewId: "constancia_similitud_pdf_preview",
+      previewCardId: "constancia_similitud_pdf_preview_card",
+      nameId: "constancia_similitud_pdf_name",
+      viewerId: "constancia_similitud_pdf_viewer",
+      emptyStateId: "similitud-empty-state",
+      tabId: "similitud-tab",
+      badgeId: "similitud-badge",
     },
     {
       id: "id_acta_conformidad_pdf",
-      previewId: "acta_conformidad_pdf_preview",
+      previewCardId: "acta_conformidad_pdf_preview_card",
+      nameId: "acta_conformidad_pdf_name",
+      viewerId: "acta_conformidad_pdf_viewer",
+      emptyStateId: "conformidad-empty-state",
+      tabId: "conformidad-tab",
+      badgeId: "conformidad-badge",
     },
   ];
 
   fileInputs.forEach(function (fileConfig) {
     const input = document.getElementById(fileConfig.id);
-    const preview = document.getElementById(fileConfig.previewId);
+    const previewCard = document.getElementById(fileConfig.previewCardId);
+    const nameElement = document.getElementById(fileConfig.nameId);
+    const viewerElement = document.getElementById(fileConfig.viewerId);
+    const emptyState = document.getElementById(fileConfig.emptyStateId);
+    const tabButton = document.getElementById(fileConfig.tabId);
+    const badge = document.getElementById(fileConfig.badgeId);
 
-    if (!input || !preview) return;
+    if (!input || !previewCard || !nameElement || !viewerElement) return;
 
-    preview.style.display = "none";
+    // Función para actualizar el estado visual
+    function updateFileState(hasFile) {
+      if (hasFile) {
+        previewCard.style.display = "block";
+        if (emptyState) emptyState.style.display = "none";
+        if (badge) badge.style.display = "inline-block";
+      } else {
+        previewCard.style.display = "none";
+        if (emptyState) emptyState.style.display = "flex";
+        if (badge) badge.style.display = "none";
+      }
+    }
 
+    // Inicializar estado vacío
+    updateFileState(false);
+
+    // Manejar cambio de archivo
     input.addEventListener("change", function () {
       if (this.files && this.files.length > 0) {
         const file = this.files[0];
         const fileName = file.name;
         const fileUrl = URL.createObjectURL(file);
 
-        preview.style.display = "block";
-        preview.querySelector(".file-name").textContent = fileName;
+        // Mostrar la tarjeta de previsualización
+        nameElement.textContent = fileName;
 
-        const viewBtn = preview.querySelector(".view-btn");
-        if (viewBtn) {
-          viewBtn.href = fileUrl;
-          viewBtn.target = "_blank";
+        // Cargar el PDF en el iframe con parámetros de zoom
+        // Agregar parámetros para mejor visualización
+        const pdfUrl = fileUrl + "#zoom=page-fit&toolbar=1&navpanes=1";
+        viewerElement.src = pdfUrl;
+
+        // Limpiar URL anterior si existe
+        if (viewerElement.dataset.objectUrl) {
+          URL.revokeObjectURL(viewerElement.dataset.objectUrl);
         }
+        viewerElement.dataset.objectUrl = fileUrl;
 
-        const removeBtn = preview.querySelector(".remove-btn");
-        if (removeBtn) {
-          removeBtn.onclick = function () {
-            input.value = "";
-            preview.style.display = "none";
-            URL.revokeObjectURL(fileUrl);
-          };
+        // Actualizar estado visual
+        updateFileState(true);
+
+        // Activar el tab correspondiente
+        if (tabButton) {
+          const tab = new bootstrap.Tab(tabButton);
+          tab.show();
         }
       } else {
-        preview.style.display = "none";
+        updateFileState(false);
+        if (viewerElement.dataset.objectUrl) {
+          URL.revokeObjectURL(viewerElement.dataset.objectUrl);
+          delete viewerElement.dataset.objectUrl;
+        }
+        viewerElement.src = "";
       }
     });
 
-    if (input.dataset.existingFile) {
-      preview.style.display = "block";
-      preview.querySelector(".file-name").textContent =
-        input.dataset.existingFileName || "Archivo existente";
-      const viewBtn = preview.querySelector(".view-btn");
-      if (viewBtn && input.dataset.existingFileUrl) {
-        viewBtn.href = input.dataset.existingFileUrl;
+    // Manejar botón de eliminar
+    const removeBtn = previewCard.querySelector(
+      `.pdf-remove-btn[data-input="${fileConfig.id}"]`
+    );
+    if (removeBtn) {
+      removeBtn.addEventListener("click", function () {
+        input.value = "";
+        updateFileState(false);
+        if (viewerElement.dataset.objectUrl) {
+          URL.revokeObjectURL(viewerElement.dataset.objectUrl);
+          delete viewerElement.dataset.objectUrl;
+        }
+        viewerElement.src = "";
+      });
+    }
+
+    // Manejar archivos existentes (para edición)
+    if (input.dataset.existingFile === "true") {
+      const fileName = input.dataset.existingFileName || "Archivo existente";
+      const fileUrl = input.dataset.existingFileUrl;
+
+      if (fileName && fileName !== "None") {
+        nameElement.textContent = fileName.split("/").pop() || fileName;
+      }
+
+      if (fileUrl && fileUrl !== "None") {
+        // Agregar parámetros para mejor visualización del PDF
+        const pdfUrl = fileUrl + "#zoom=page-fit&toolbar=1&navpanes=1";
+        viewerElement.src = pdfUrl;
+      }
+
+      updateFileState(true);
+
+      // Activar el tab correspondiente si hay archivo
+      if (tabButton && fileUrl && fileUrl !== "None") {
+        // Pequeño delay para asegurar que el tab se active correctamente
+        setTimeout(function () {
+          const tab = new bootstrap.Tab(tabButton);
+          tab.show();
+        }, 100);
       }
     }
   });
@@ -727,14 +791,14 @@ function initResumenFormset() {
   const formsetContainer = $("#resumen-formset");
   const addButton = $("#add-resumen");
   const totalFormsInput = $("#id_resumen_set-TOTAL_FORMS");
+  const form = document.getElementById("tesis-form");
 
   if (!formsetContainer.length || !addButton.length) return;
 
   const idiomaTemplate = $("#idioma-template").find("select").first();
 
-  let formCount = formsetContainer.find(".resumen-form").length;
-
   function updateFormCount() {
+    // Contar TODOS los formularios (incluyendo los marcados para eliminar)
     const totalForms = formsetContainer.find(".resumen-form").length;
     if (totalFormsInput.length) {
       totalFormsInput.val(totalForms);
@@ -742,22 +806,47 @@ function initResumenFormset() {
   }
 
   function updateFormNames() {
+    // Actualizar TODOS los formularios con índices secuenciales (0, 1, 2, ...)
+    // Django necesita índices secuenciales para procesar correctamente el formset
     formsetContainer.find(".resumen-form").each(function (index) {
-      const form = $(this);
-      form.find("input, select, textarea").each(function () {
-        const name = $(this).attr("name");
+      const formElement = $(this);
+
+      // Actualizar todos los campos del formulario
+      formElement.find("input, select, textarea").each(function () {
+        const $field = $(this);
+        const name = $field.attr("name");
+
         if (name) {
-          const newName = name.replace(/-\d+-/, `-${index}-`);
-          $(this).attr("name", newName);
-          $(this).attr("id", `id_${newName}`);
+          // Reemplazar el índice en el nombre del campo
+          // Formato esperado: resumen_set-0-idioma, resumen_set-1-contenido, etc.
+          const newName = name.replace(
+            /resumen_set-\d+-/,
+            `resumen_set-${index}-`
+          );
+          $field.attr("name", newName);
+
+          // Actualizar el ID también
+          const newId = `id_${newName.replace(/\[/g, "_").replace(/\]/g, "")}`;
+          $field.attr("id", newId);
         }
       });
     });
+
+    // Actualizar el contador total
     updateFormCount();
+  }
+
+  // Actualizar nombres e índices antes de enviar el formulario
+  if (form) {
+    form.addEventListener("submit", function () {
+      updateFormNames();
+    });
   }
 
   addButton.on("click", function () {
     const lastForm = formsetContainer.find(".resumen-form").last();
+
+    if (!lastForm.length) return;
 
     const lastIdiomaSelect = lastForm.find('select[name$="-idioma"]');
     if (
@@ -784,19 +873,48 @@ function initResumenFormset() {
     lastForm.removeClass("last-form");
     newForm.addClass("last-form");
 
-    const newIndex = formCount;
+    // Obtener el siguiente índice basado en el número actual de formularios
+    const currentFormCount = formsetContainer.find(".resumen-form").length;
+    const newIndex = currentFormCount;
+
+    // Actualizar todos los campos del nuevo formulario
     newForm.find("input, select, textarea").each(function () {
-      const name = $(this).attr("name");
+      const $field = $(this);
+      const name = $field.attr("name");
+
       if (name) {
-        const newName = name.replace(/-\d+-/, `-${newIndex}-`);
-        $(this).attr("name", newName);
-        $(this).attr("id", `id_${newName}`);
-        $(this).val("");
+        // Reemplazar el índice en el nombre
+        const newName = name.replace(
+          /resumen_set-\d+-/,
+          `resumen_set-${newIndex}-`
+        );
+        $field.attr("name", newName);
+
+        // Actualizar el ID
+        const newId = `id_${newName.replace(/\[/g, "_").replace(/\]/g, "")}`;
+        $field.attr("id", newId);
+
+        // Limpiar valores (excepto campos ocultos como id y DELETE)
+        if ($field.attr("type") !== "hidden") {
+          if ($field.is("input[type='text'], textarea")) {
+            $field.val("");
+          } else if ($field.is("select")) {
+            $field.val("");
+          }
+        }
       }
     });
 
+    // Remover el campo DELETE y el botón de eliminar del nuevo formulario
+    // (solo los formularios nuevos no tienen DELETE)
     newForm.find('input[name$="-DELETE"]').remove();
     newForm.find(".delete-resumen").parent().remove();
+
+    // Asegurarse de que el campo id esté vacío (formulario nuevo)
+    const idField = newForm.find('input[name$="-id"]');
+    if (idField.length) {
+      idField.val("");
+    }
 
     formsetContainer.append(newForm);
 
@@ -818,7 +936,6 @@ function initResumenFormset() {
       });
     }
 
-    formCount++;
     updateFormCount();
 
     newForm[0].scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -827,15 +944,32 @@ function initResumenFormset() {
   formsetContainer.on("click", ".delete-resumen", function () {
     const form = $(this).closest(".resumen-form");
     const deleteInput = form.find('input[name$="-DELETE"]');
+    const idField = form.find('input[name$="-id"]');
+    const hasId = idField.length && idField.val() && idField.val() !== "";
 
-    if (deleteInput.length) {
-      deleteInput.val("on");
+    if (hasId) {
+      // Formulario existente: marcar para eliminar pero mantenerlo en el DOM
+      if (deleteInput.length) {
+        deleteInput.val("on");
+      } else {
+        // Crear el campo DELETE si no existe
+        const deleteInputName = idField.attr("name").replace("-id", "-DELETE");
+        form.append(
+          `<input type="hidden" name="${deleteInputName}" value="on">`
+        );
+      }
       form.hide();
+      // Actualizar nombres para mantener índices secuenciales
+      updateFormNames();
     } else {
+      // Formulario nuevo: simplemente eliminarlo
       form.remove();
       updateFormNames();
     }
   });
+
+  // Inicializar el contador al cargar
+  updateFormCount();
 
   formsetContainer.find("select.select2").each(function () {
     if (!$(this).hasClass("select2-hidden-accessible")) {
@@ -858,41 +992,134 @@ function initFormValidation() {
   form.addEventListener(
     "submit",
     function (event) {
-      if (!form.checkValidity()) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
+      let hasErrors = false;
+      const errors = [];
 
       form.classList.add("was-validated");
 
-      const resumenForms = $(".resumen-form:visible");
+      // Validar campos del formulario
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+        hasErrors = true;
+
+        // Recopilar errores de campos inválidos (evitar duplicados)
+        const invalidFields = form.querySelectorAll(":invalid");
+        const seenErrors = new Set();
+
+        invalidFields.forEach(function (field) {
+          // Obtener el label del campo
+          let label = "Campo";
+          if (field.labels && field.labels.length > 0) {
+            label = field.labels[0].textContent.trim();
+          } else if (field.getAttribute("name")) {
+            // Intentar obtener el label desde el atributo name
+            const nameAttr = field.getAttribute("name");
+            const labelElement = form.querySelector(`label[for="${field.id}"]`);
+            if (labelElement) {
+              label = labelElement.textContent.trim();
+            } else {
+              label = nameAttr
+                .replace(/_/g, " ")
+                .replace(/\b\w/g, (l) => l.toUpperCase());
+            }
+          }
+
+          let errorMessage = "";
+          if (field.validity.valueMissing) {
+            errorMessage = `${label}: Este campo es requerido`;
+          } else if (field.validity.typeMismatch) {
+            errorMessage = `${label}: Formato inválido`;
+          } else if (field.validity.patternMismatch) {
+            errorMessage = `${label}: No cumple con el formato requerido`;
+          } else if (field.validationMessage) {
+            errorMessage = `${label}: ${field.validationMessage}`;
+          }
+
+          // Evitar duplicados
+          if (errorMessage && !seenErrors.has(errorMessage)) {
+            seenErrors.add(errorMessage);
+            errors.push(errorMessage);
+          }
+        });
+      }
+
+      // Validar resúmenes
+      const resumenForms = $("#resumen-formset .resumen-form");
       let hasValidResumen = false;
 
       resumenForms.each(function () {
-        const idioma = $(this).find('select[name$="-idioma"]').val();
-        const contenido = $(this).find('textarea[name$="-contenido"]').val();
+        // Verificar que el formulario no esté marcado para eliminar
+        const deleteInput = $(this).find('input[name$="-DELETE"]');
+        const isMarkedForDelete =
+          deleteInput.length > 0 && deleteInput.val() === "on";
 
+        // Si está marcado para eliminar, saltarlo
+        if (isMarkedForDelete) {
+          return true; // continue
+        }
+
+        // Obtener valores directamente del DOM (funciona aunque el tab esté inactivo)
+        const idiomaSelect = $(this).find('select[name$="-idioma"]');
+        const contenidoTextarea = $(this).find('textarea[name$="-contenido"]');
+
+        const idioma = idiomaSelect.val();
+        const contenido = contenidoTextarea.val();
+
+        // Verificar que tenga ambos campos válidos
         if (idioma && contenido && contenido.trim() !== "") {
           hasValidResumen = true;
-          return false;
+          return false; // break
         }
       });
 
       if (!hasValidResumen) {
         event.preventDefault();
-        if (typeof Swal !== "undefined") {
+        hasErrors = true;
+        errors.push(
+          "Resumen requerido: Por favor, agregue al menos un resumen con idioma y contenido."
+        );
+      }
+
+      // Mostrar errores en toasts
+      if (hasErrors && errors.length > 0) {
+        // Verificar si showToast está disponible (definida en alerts.js)
+        if (typeof showToast !== "undefined") {
+          // Si hay muchos errores, mostrar un resumen primero
+          if (errors.length > 5) {
+            showToast(
+              `Hay ${errors.length} errores en el formulario. Revise los campos marcados.`,
+              "error"
+            );
+
+            // Mostrar los primeros 5 errores con delay más corto
+            errors.slice(0, 5).forEach(function (error, index) {
+              setTimeout(function () {
+                showToast(error, "error");
+              }, (index + 1) * 2500); // Delay de 2.5 segundos entre cada toast
+            });
+          } else {
+            // Mostrar cada error en un toast con delay progresivo
+            errors.forEach(function (error, index) {
+              setTimeout(function () {
+                showToast(error, "error");
+              }, index * 2500); // Delay de 2.5 segundos entre cada toast
+            });
+          }
+        } else if (typeof Swal !== "undefined") {
+          // Fallback a modal si showToast no está disponible
           Swal.fire({
-            icon: "warning",
-            title: "Resumen requerido",
-            text: "Por favor, agregue al menos un resumen con idioma y contenido.",
+            icon: "error",
+            title: "Errores en el formulario",
+            html:
+              "<ul style='text-align: left; margin-top: 1rem;'><li>" +
+              errors.join("</li><li>") +
+              "</li></ul>",
             confirmButtonText: "Entendido",
           });
         } else {
-          alert(
-            "Por favor, agregue al menos un resumen con idioma y contenido."
-          );
+          alert("Errores:\n" + errors.join("\n"));
         }
-        return false;
       }
     },
     false

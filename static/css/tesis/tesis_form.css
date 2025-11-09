@@ -1,3 +1,301 @@
+/* Layout de dos columnas - Aprovechar todo el ancho */
+.full-width-form-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Asegurar que el main use todo el ancho */
+main.container-fluid {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Layout de dos columnas */
+.pdf-preview-section {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.pdf-preview-section .card {
+    height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.pdf-preview-section .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+.pdf-preview-section .card-header {
+    padding: 0.75rem 1rem;
+}
+
+.pdf-preview-section .card-header .d-flex {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pdf-preview-section .card-header h3 {
+    margin: 0;
+}
+
+/* Responsive: en pantallas pequeñas, los botones van debajo */
+@media (max-width: 575.98px) {
+    .pdf-preview-section .card-header .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    
+    .pdf-preview-section .card-header .d-flex > div:last-child {
+        width: 100%;
+    }
+    
+    .pdf-preview-section .card-header .d-flex > div:last-child .btn {
+        width: 100%;
+    }
+}
+
+/* Optimizar espacio en pantallas grandes */
+@media (min-width: 1200px) {
+    .pdf-preview-section .card-header {
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .pdf-preview-section .card-body {
+        padding: 0.75rem;
+    }
+}
+
+/* Responsive: en pantallas pequeñas, el sticky se desactiva */
+@media (max-width: 991.98px) {
+    .pdf-preview-section {
+        position: relative;
+        top: 0;
+        max-height: none;
+    }
+    
+    .pdf-preview-section .card {
+        height: auto;
+    }
+}
+
+/* Estilos para tabs de PDFs */
+.pdf-tabs {
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Estilos para tabs del formulario */
+.form-tabs {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.form-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.form-tabs .nav-link:hover {
+    color: #495057;
+    border-bottom-color: #dee2e6;
+}
+
+.form-tabs .nav-link.active {
+    color: #0d6efd;
+    border-bottom-color: #0d6efd;
+    font-weight: 500;
+}
+
+.form-tabs .tab-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+    display: inline-block;
+}
+
+.pdf-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.pdf-tabs .nav-link:hover {
+    color: #495057;
+    border-bottom-color: #dee2e6;
+}
+
+.pdf-tabs .nav-link.active {
+    color: #0d6efd;
+    border-bottom-color: #0d6efd;
+    font-weight: 500;
+}
+
+.pdf-tabs .tab-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px;
+    display: inline-block;
+}
+
+/* Botón de selección compacto */
+.compact-upload-btn {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.8rem !important;
+    line-height: 1.4;
+}
+
+.pdf-tabs .pdf-badge {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.35rem;
+}
+
+.pdf-tab-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.pdf-tab-content > .mb-3:first-child {
+    flex-shrink: 0;
+}
+
+.pdf-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 600px;
+}
+
+.pdf-preview-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+
+/* Estilos para previsualización de PDFs */
+.pdf-preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pdf-preview-item {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 1rem;
+}
+
+.pdf-preview-item:last-child {
+    border-bottom: none;
+}
+
+.pdf-preview-card {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    overflow: hidden;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.pdf-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    flex-shrink: 0;
+}
+
+.pdf-preview-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #212529;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.pdf-preview-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.pdf-preview-embed {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    display: flex;
+}
+
+.pdf-preview-embed iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    border: none;
+    display: block;
+    flex: 1;
+}
+
+/* Responsive: ajustar altura del visor en pantallas pequeñas */
+@media (max-width: 991.98px) {
+    .pdf-preview-section .card {
+        height: auto;
+    }
+    
+    .pdf-tab-content {
+        min-height: 500px;
+    }
+    
+    .pdf-empty-state {
+        min-height: 500px;
+    }
+    
+    .pdf-preview-embed {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pdf-tab-content {
+        min-height: 400px;
+    }
+    
+    .pdf-empty-state {
+        min-height: 400px;
+    }
+    
+    .pdf-preview-embed {
+        min-height: 400px;
+    }
+}
+
+/* Estilos legacy para compatibilidad */
 .file-upload-container {
     position: relative;
     margin-bottom: 1rem;
@@ -40,17 +338,49 @@
 }
 
 .form-section {
-    margin-bottom: 2rem;
-    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
     border-radius: 0.5rem;
     background-color: #fff;
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 
+/* Optimizar espacio en pantallas grandes */
+@media (min-width: 1200px) {
+    .form-section {
+        padding: 1rem;
+    }
+    
+    .form-tabs .nav-link {
+        padding: 0.5rem 1rem;
+    }
+    
+    .pdf-tabs .nav-link {
+        padding: 0.4rem 0.75rem;
+    }
+}
+
 .form-section h3 {
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid #dee2e6;
+    font-size: 1.1rem;
+}
+
+/* Reducir márgenes en campos del formulario */
+.form-section .mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+/* Optimizar tabs para pantallas grandes */
+@media (min-width: 1200px) {
+    .form-tabs .tab-label {
+        max-width: 150px;
+    }
+    
+    .pdf-tabs .tab-label {
+        max-width: 120px;
+    }
 }
 
 .select2-container--bootstrap-5 .select2-selection {

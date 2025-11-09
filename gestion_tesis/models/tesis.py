@@ -37,13 +37,17 @@ class Tesis(models.Model):
     disciplina = models.ForeignKey(
         Disciplina, on_delete=models.PROTECT, related_name="tesis"
     )
-    nivel = models.ForeignKey(Nivel, on_delete=models.PROTECT, related_name="tesis")
-    tipo = models.ForeignKey(TipoTesis, on_delete=models.PROTECT, related_name="tesis")
+    nivel = models.ForeignKey(
+        Nivel, on_delete=models.PROTECT, related_name="tesis")
+    tipo = models.ForeignKey(
+        TipoTesis, on_delete=models.PROTECT, related_name="tesis")
     facultad = models.ForeignKey(
         Facultad, on_delete=models.PROTECT, related_name="tesis"
     )
-    escuela = models.ForeignKey(Escuela, on_delete=models.PROTECT, related_name="tesis")
-    grado = models.ForeignKey(Grado, on_delete=models.PROTECT, related_name="tesis")
+    escuela = models.ForeignKey(
+        Escuela, on_delete=models.PROTECT, related_name="tesis", null=True, blank=True)
+    grado = models.ForeignKey(
+        Grado, on_delete=models.PROTECT, related_name="tesis")
 
     # Archivos
     tesis_pdf = models.FileField(upload_to=tesis_file_path)

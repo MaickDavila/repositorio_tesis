@@ -31,7 +31,7 @@
         {% include 'components/header.html' %}
     {% endif %}
 
-    <main class="container">
+    <main {% block main_class %}class="container"{% endblock %}>
         <!-- Incluir breadcrumbs -->
         {% include 'components/breadcrumbs.html' %}
         {% block content %}{% endblock %}
