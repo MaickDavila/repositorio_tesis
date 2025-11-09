@@ -26,7 +26,6 @@ media/*
 !media/.gitkeep
 
 # Static
-/static/
 /staticfiles/
 
 # Desarrollo
