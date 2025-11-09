@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
+import re
 
 from gestion_tesis.serializers.pdf_extractor_serializer import PDFExtractorSerializer
 from gestion_tesis.utils.pdf_extractor import create_pdf_extractor
@@ -84,25 +85,170 @@ class PDFExtractorAPIView(APIView):
                 merged_data["jury"].append(jury)
                 jury_ids.add(jury["id"])
 
-        # Unificar valores no encontrados
-        merged_data["new_values"]["authors"] = list(
-            set(
-                thesis_data.get("new_values", {}).get("authors", [])
-                + auth_data.get("new_values", {}).get("authors", [])
-            )
-        )
-        merged_data["new_values"]["advisors"] = list(
-            set(
-                thesis_data.get("new_values", {}).get("advisors", [])
-                + auth_data.get("new_values", {}).get("advisors", [])
-            )
-        )
-        merged_data["new_values"]["jury"] = list(
-            set(
-                thesis_data.get("new_values", {}).get("jury", [])
-                + auth_data.get("new_values", {}).get("jury", [])
-            )
-        )
+        # Unificar valores no encontrados, pero filtrar los que ya fueron encontrados
+        from gestion_tesis.models import Autor, Asesor, Jurado
+        from gestion_tesis.utils.text_normalizer import normalize_text_preserve_accents, normalize_text
+        
+        # Función auxiliar para validar nombres (evitar títulos como "DR.")
+        def is_valid_name(name):
+            if not name or len(name.strip()) < 3:
+                return False
+            name_upper = name.strip().upper()
+            invalid = ["DR.", "DR", "ECON.", "ECON", "ING.", "ING", "LIC.", "LIC", 
+                      "MAG.", "MAG", "MSC.", "MSC", "PHD.", "PHD", "PROF.", "PROF"]
+            if name_upper in invalid:
+                return False
+            return bool(re.search(r'[A-ZÁÉÍÓÚÑ]', name_upper))
+        
+        # Función auxiliar para limpiar títulos
+        def clean_name_from_titles(name):
+            if not name:
+                return ""
+            name_clean = name.strip()
+            titles = [r"^DR\.?\s+", r"^ECON\.?\s+", r"^ING\.?\s+", r"^LIC\.?\s+",
+                     r"^MAG\.?\s+", r"^MSC\.?\s+", r"^PHD\.?\s+", r"^PROF\.?\s+"]
+            for title_pattern in titles:
+                name_clean = re.sub(title_pattern, "", name_clean, flags=re.IGNORECASE)
+            return name_clean.strip()
+        
+        # Filtrar autores en new_values que ya fueron encontrados
+        new_authors = []
+        found_author_names = {author["full_name"] for author in merged_data["authors"]}
+        found_author_ids = {author["id"] for author in merged_data["authors"]}
+        
+        for author_name in set(
+            thesis_data.get("new_values", {}).get("authors", [])
+            + auth_data.get("new_values", {}).get("authors", [])
+        ):
+            # Validar que no sea solo un título
+            if not is_valid_name(author_name):
+                continue
+                
+            # Verificar si este nombre corresponde a un autor ya encontrado
+            is_found = False
+            
+            # Comparar con nombres encontrados
+            author_name_normalized = normalize_text_preserve_accents(author_name)
+            for found_name in found_author_names:
+                found_name_normalized = normalize_text_preserve_accents(found_name)
+                if author_name_normalized == found_name_normalized:
+                    is_found = True
+                    break
+            
+            # Si no se encontró con tildes, intentar sin tildes
+            if not is_found:
+                author_name_no_accents = normalize_text(author_name)
+                for found_name in found_author_names:
+                    found_name_no_accents = normalize_text(found_name)
+                    if author_name_no_accents == found_name_no_accents:
+                        is_found = True
+                        break
+            
+            # También verificar directamente en la BD por si acaso
+            if not is_found:
+                author = Autor.get_by_full_name(author_name)
+                if author and author.id in found_author_ids:
+                    is_found = True
+            
+            if not is_found:
+                new_authors.append(author_name)
+        
+        merged_data["new_values"]["authors"] = new_authors
+        
+        # Filtrar asesores en new_values que ya fueron encontrados
+        new_advisors = []
+        found_advisor_names = {advisor["full_name"] for advisor in merged_data["advisors"]}
+        found_advisor_ids = {advisor["id"] for advisor in merged_data["advisors"]}
+        
+        for advisor_name in set(
+            thesis_data.get("new_values", {}).get("advisors", [])
+            + auth_data.get("new_values", {}).get("advisors", [])
+        ):
+            # Validar que no sea solo un título
+            if not is_valid_name(advisor_name):
+                continue
+            
+            # Limpiar títulos del nombre
+            advisor_name_clean = clean_name_from_titles(advisor_name)
+            
+            # Si después de limpiar no es válido, saltar
+            if not is_valid_name(advisor_name_clean):
+                continue
+            
+            is_found = False
+            
+            # Comparar el nombre limpio con los encontrados
+            advisor_name_normalized = normalize_text_preserve_accents(advisor_name_clean)
+            for found_name in found_advisor_names:
+                found_name_normalized = normalize_text_preserve_accents(found_name)
+                if advisor_name_normalized == found_name_normalized:
+                    is_found = True
+                    break
+            
+            if not is_found:
+                advisor_name_no_accents = normalize_text(advisor_name_clean)
+                for found_name in found_advisor_names:
+                    found_name_no_accents = normalize_text(found_name)
+                    if advisor_name_no_accents == found_name_no_accents:
+                        is_found = True
+                        break
+            
+            if not is_found:
+                advisor = Asesor.get_by_full_name(advisor_name_clean)
+                if advisor and advisor.id in found_advisor_ids:
+                    is_found = True
+            
+            if not is_found:
+                new_advisors.append(advisor_name_clean)
+        
+        merged_data["new_values"]["advisors"] = new_advisors
+        
+        # Filtrar jurados en new_values que ya fueron encontrados
+        new_jury = []
+        found_jury_names = {jury["full_name"] for jury in merged_data["jury"]}
+        found_jury_ids = {jury["id"] for jury in merged_data["jury"]}
+        
+        for jury_name in set(
+            thesis_data.get("new_values", {}).get("jury", [])
+            + auth_data.get("new_values", {}).get("jury", [])
+        ):
+            # Validar que no sea solo un título
+            if not is_valid_name(jury_name):
+                continue
+            
+            # Limpiar títulos del nombre
+            jury_name_clean = clean_name_from_titles(jury_name)
+            
+            # Si después de limpiar no es válido, saltar
+            if not is_valid_name(jury_name_clean):
+                continue
+            
+            is_found = False
+            
+            jury_name_normalized = normalize_text_preserve_accents(jury_name_clean)
+            for found_name in found_jury_names:
+                found_name_normalized = normalize_text_preserve_accents(found_name)
+                if jury_name_normalized == found_name_normalized:
+                    is_found = True
+                    break
+            
+            if not is_found:
+                jury_name_no_accents = normalize_text(jury_name_clean)
+                for found_name in found_jury_names:
+                    found_name_no_accents = normalize_text(found_name)
+                    if jury_name_no_accents == found_name_no_accents:
+                        is_found = True
+                        break
+            
+            if not is_found:
+                jury = Jurado.get_by_full_name(jury_name_clean)
+                if jury and jury.id in found_jury_ids:
+                    is_found = True
+            
+            if not is_found:
+                new_jury.append(jury_name_clean)
+        
+        merged_data["new_values"]["jury"] = new_jury
 
         return merged_data
 

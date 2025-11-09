@@ -24,3 +24,24 @@ def normalize_text(text: str) -> str:
     # Normalizar espacios
     text = " ".join(text.split())
     return text
+
+
+def normalize_text_preserve_accents(text: str) -> str:
+    """
+    Normaliza el texto preservando acentos y tildes, solo normaliza espacios y mayúsculas.
+
+    Args:
+        text (str): Texto a normalizar
+
+    Returns:
+        str: Texto normalizado preservando acentos
+    """
+    if not text:
+        return ""
+    # Convertir a minúsculas (preserva tildes)
+    text = text.lower()
+    # Normalizar espacios múltiples
+    text = " ".join(text.split())
+    # Eliminar solo caracteres especiales que no sean letras con acentos
+    text = re.sub(r"[^\w\s]", "", text, flags=re.UNICODE)
+    return text.strip()

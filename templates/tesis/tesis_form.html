@@ -18,10 +18,206 @@
 </div>
 
 <!-- Modal para datos extraídos -->
-<div class="modal fade" id="extractedDataModal" tabindex="-1" aria-labelledby="extractedDataModalLabel" aria-hidden="true">
+<div class="modal fade" id="extractedDataModal" tabindex="-1" aria-labelledby="extractedDataModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <!-- El contenido se llenará dinámicamente -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear Autor -->
+<div class="modal fade" id="createAutorModal" tabindex="-1" aria-labelledby="createAutorModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createAutorModalLabel">
+                    <i class="fas fa-user-plus me-2"></i>Crear Nuevo Autor
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-create-autor">
+                    <div class="mb-3">
+                        <label for="autor-nombres" class="form-label">Nombres <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="autor-nombres" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="autor-apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="autor-apellidos" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="autor-dni" class="form-label">DNI <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="autor-dni" maxlength="8" pattern="[0-9]{8}" required>
+                        <small class="form-text text-muted">8 dígitos numéricos</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="autor-email" class="form-label">Correo Electrónico <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="autor-email" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-save-autor">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear Asesor -->
+<div class="modal fade" id="createAsesorModal" tabindex="-1" aria-labelledby="createAsesorModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createAsesorModalLabel">
+                    <i class="fas fa-user-tie me-2"></i>Crear Nuevo Asesor
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-create-asesor">
+                    <div class="mb-3">
+                        <label for="asesor-nombres" class="form-label">Nombres <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="asesor-nombres" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="asesor-apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="asesor-apellidos" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="asesor-dni" class="form-label">DNI <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="asesor-dni" maxlength="8" pattern="[0-9]{8}" required>
+                        <small class="form-text text-muted">8 dígitos numéricos</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="asesor-email" class="form-label">Correo Electrónico <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="asesor-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="asesor-orcid" class="form-label">ORCID (opcional)</label>
+                        <input type="text" class="form-control" id="asesor-orcid" placeholder="0000-0000-0000-0000">
+                        <small class="form-text text-muted">Formato: 0000-0000-0000-0000</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-save-asesor">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear Jurado -->
+<div class="modal fade" id="createJuradoModal" tabindex="-1" aria-labelledby="createJuradoModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createJuradoModalLabel">
+                    <i class="fas fa-gavel me-2"></i>Crear Nuevo Jurado
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-create-jurado">
+                    <div class="mb-3">
+                        <label for="jurado-nombres" class="form-label">Nombres <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jurado-nombres" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-apellidos" class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jurado-apellidos" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-dni" class="form-label">DNI (opcional)</label>
+                        <input type="text" class="form-control" id="jurado-dni" maxlength="8" pattern="[0-9]{8}">
+                        <small class="form-text text-muted">8 dígitos numéricos</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-email" class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="jurado-email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-especialidad" class="form-label">Especialidad <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jurado-especialidad" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-grado" class="form-label">Grado Académico <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jurado-grado" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="jurado-institucion" class="form-label">Institución <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jurado-institucion" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-save-jurado">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear Facultad -->
+<div class="modal fade" id="createFacultadModal" tabindex="-1" aria-labelledby="createFacultadModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createFacultadModalLabel">
+                    <i class="fas fa-university me-2"></i>Crear Nueva Facultad
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-create-facultad">
+                    <div class="mb-3">
+                        <label for="facultad-nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="facultad-nombre" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-save-facultad">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear Tipo de Tesis -->
+<div class="modal fade" id="createTipoTesisModal" tabindex="-1" aria-labelledby="createTipoTesisModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createTipoTesisModalLabel">
+                    <i class="fas fa-book me-2"></i>Crear Nuevo Tipo de Tesis
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-create-tipo-tesis">
+                    <div class="mb-3">
+                        <label for="tipo-tesis-nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="tipo-tesis-nombre" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btn-save-tipo-tesis">
+                    <i class="fas fa-save me-2"></i>Guardar
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -211,9 +407,20 @@
                             <h3><i class="fas fa-file-pdf me-2"></i>Documentación</h3>
                             <div class="row g-3">
                                 <div class="col-12 mb-3">
-                                    <button type="button" class="btn btn-primary" id="btn-extract-data">
-                                        <i class="fas fa-magic me-2"></i>Extraer Datos de PDFs
-                                    </button>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button type="button" class="btn btn-primary" id="btn-extract-data">
+                                            <i class="fas fa-magic me-2"></i>Extraer Datos de PDFs
+                                        </button>
+                                        <button type="button" class="btn btn-success" id="btn-upload-all-pdfs">
+                                            <i class="fas fa-upload me-2"></i>Subir Todos los PDFs
+                                        </button>
+                                    </div>
+                                    <input type="file" id="upload-all-pdfs-input" multiple accept="application/pdf" style="display: none;">
+                                    <small class="form-text text-muted d-block mt-2">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        El sistema detectará automáticamente cada archivo según su nombre:
+                                        <strong>Tesis</strong>, <strong>Autorización</strong>, <strong>Similitud</strong>, <strong>Conformidad</strong>
+                                    </small>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">

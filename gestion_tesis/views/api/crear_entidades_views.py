@@ -82,6 +82,7 @@ def crear_asesor(request):
         nombres = data.get("nombres")
         dni = data.get("dni")
         email = data.get("email")
+        orcid = data.get("orcid")
 
         if not all([apellidos, nombres, dni, email]):
             return JsonResponse(
@@ -90,7 +91,11 @@ def crear_asesor(request):
             )
 
         asesor = Asesor.objects.create(
-            apellidos=apellidos, nombres=nombres, dni=dni, correo_electronico=email
+            apellidos=apellidos,
+            nombres=nombres,
+            dni=dni,
+            correo_electronico=email,
+            orcid=orcid if orcid else None,
         )
         return JsonResponse(
             {

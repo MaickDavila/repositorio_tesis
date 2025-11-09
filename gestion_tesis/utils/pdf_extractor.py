@@ -102,6 +102,109 @@ class PDFExtractorBase(ABC):
             return value if value else None
         return None
 
+    def _is_valid_name(self, name: str) -> bool:
+        """
+        Valida si un nombre es válido (no es solo un título o prefijo).
+
+        Args:
+            name (str): Nombre a validar
+
+        Returns:
+            bool: True si es un nombre válido, False si es solo un título/prefijo
+        """
+        if not name or not name.strip():
+            return False
+        
+        name_upper = name.strip().upper()
+        
+        # Lista de títulos/prefijos comunes que no son nombres válidos
+        invalid_prefixes = [
+            "DR.", "DR", "DOCTOR", "DOCTORA",
+            "ECON.", "ECON", "ECONOMISTA",
+            "ING.", "ING", "INGENIERO", "INGENIERA",
+            "LIC.", "LIC", "LICENCIADO", "LICENCIADA",
+            "MAG.", "MAG", "MAGISTER", "MAGÍSTER",
+            "MSC.", "MSC", "MASTER",
+            "PHD.", "PHD", "PH.D", "PH.D.",
+            "PROF.", "PROF", "PROFESOR", "PROFESORA",
+            "SR.", "SR", "SEÑOR",
+            "SRA.", "SRA", "SEÑORA",
+            "SRTA.", "SRTA", "SEÑORITA",
+        ]
+        
+        # Verificar si el nombre completo es solo un título
+        if name_upper in invalid_prefixes:
+            return False
+        
+        # Verificar si el nombre empieza con un título seguido de punto o espacio
+        for prefix in invalid_prefixes:
+            if name_upper.startswith(prefix + ".") or name_upper.startswith(prefix + " "):
+                # Si después del título solo hay espacios o está vacío, no es válido
+                remaining = name_upper[len(prefix):].strip()
+                if not remaining or len(remaining) < 3:
+                    return False
+        
+        # El nombre debe tener al menos 3 caracteres y al menos una letra
+        if len(name.strip()) < 3:
+            return False
+        
+        # Debe contener al menos una letra (no solo números o símbolos)
+        if not re.search(r'[A-ZÁÉÍÓÚÑ]', name_upper):
+            return False
+        
+        return True
+
+    def _clean_name_from_titles(self, name: str) -> str:
+        """
+        Limpia un nombre removiendo títulos y prefijos comunes.
+
+        Args:
+            name (str): Nombre a limpiar
+
+        Returns:
+            str: Nombre limpio sin títulos
+        """
+        if not name:
+            return ""
+        
+        name_clean = name.strip()
+        
+        # Lista de títulos/prefijos a remover (con regex)
+        titles = [
+            r"^DR\.?\s+",
+            r"^DOCTOR\.?\s+",
+            r"^DOCTORA\.?\s+",
+            r"^ECON\.?\s+",
+            r"^ECONOMISTA\.?\s+",
+            r"^ING\.?\s+",
+            r"^INGENIERO\.?\s+",
+            r"^INGENIERA\.?\s+",
+            r"^LIC\.?\s+",
+            r"^LICENCIADO\.?\s+",
+            r"^LICENCIADA\.?\s+",
+            r"^MAG\.?\s+",
+            r"^MAGISTER\.?\s+",
+            r"^MAGÍSTER\.?\s+",
+            r"^MSC\.?\s+",
+            r"^MASTER\.?\s+",
+            r"^PHD\.?\s+",
+            r"^PH\.D\.?\s+",
+            r"^PROF\.?\s+",
+            r"^PROFESOR\.?\s+",
+            r"^PROFESORA\.?\s+",
+            r"^SR\.?\s+",
+            r"^SEÑOR\.?\s+",
+            r"^SRA\.?\s+",
+            r"^SEÑORA\.?\s+",
+            r"^SRTA\.?\s+",
+            r"^SEÑORITA\.?\s+",
+        ]
+        
+        for title_pattern in titles:
+            name_clean = re.sub(title_pattern, "", name_clean, flags=re.IGNORECASE)
+        
+        return name_clean.strip()
+
     @abstractmethod
     def extract_data(self) -> Dict[str, Union[str, List[str], Dict]]:
         """
@@ -272,6 +375,10 @@ class ThesisExtractor(PDFExtractorBase):
             # Convertir a objetos del modelo
             author_list = []
             for author_name in authors:
+                # Validar que el nombre no sea solo un título/prefijo
+                if not self._is_valid_name(author_name):
+                    continue
+                    
                 author = Autor().get_by_full_name(author_name)
                 if author:
                     author_list.append({"id": author.id, "full_name": author.full_name})
@@ -281,14 +388,23 @@ class ThesisExtractor(PDFExtractorBase):
 
             advisor_list = []
             for advisor_name in advisors:
-                advisor = Asesor().get_by_full_name(advisor_name)
+                # Validar que el nombre no sea solo un título/prefijo
+                if not self._is_valid_name(advisor_name):
+                    continue
+                    
+                # Limpiar prefijos/títulos del nombre
+                advisor_name_clean = self._clean_name_from_titles(advisor_name)
+                
+                advisor = Asesor().get_by_full_name(advisor_name_clean)
                 if advisor:
                     advisor_list.append(
                         {"id": advisor.id, "full_name": advisor.full_name}
                     )
                     print(f"Asesor encontrado: {advisor.full_name}")
                 else:
-                    data["new_values"]["advisors"].append(advisor_name)
+                    # Solo agregar a new_values si el nombre limpio es válido
+                    if self._is_valid_name(advisor_name_clean):
+                        data["new_values"]["advisors"].append(advisor_name_clean)
 
             # Extraer resúmenes
             abstracts = []

@@ -1,6 +1,6 @@
 from django.db import models
-from django.core.exceptions import ObjectDoesNotExist
-from gestion_tesis.utils.text_normalizer import normalize_text
+from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
+from gestion_tesis.utils.text_normalizer import normalize_text, normalize_text_preserve_accents
 
 
 class Jurado(models.Model):
@@ -29,28 +29,120 @@ class Jurado(models.Model):
 
     @classmethod
     def get_by_dni(cls, dni):
-        """Busca un jurado por su DNI"""
-        try:
-            return cls.objects.get(dni=dni)
-        except ObjectDoesNotExist:
+        """Busca un jurado por su DNI. Si hay múltiples, retorna el primero."""
+        if not dni:
             return None
+        # Usar filter().first() para evitar MultipleObjectsReturned
+        # Retorna None si no hay resultados, o el primero si hay múltiples
+        return cls.objects.filter(dni=dni).first()
 
     @classmethod
     def get_by_full_name(cls, full_name):
-        """Busca un jurado por su nombre completo"""
+        """Busca un jurado por su nombre completo usando comparación flexible de palabras"""
+        if not full_name:
+            return None
+        
         try:
-            # Normalizar el texto de búsqueda
-            nombre_busqueda = normalize_text(full_name)
+            # Limpiar el nombre de búsqueda
+            full_name_clean = " ".join(full_name.split()).strip()
 
             # Obtener todos los jurados
             jurados = cls.objects.all()
 
-            # Buscar coincidencia normalizada
-            for jurado in jurados:
-                jurado_nombre = f"{jurado.nombres} {jurado.apellidos}"
-                if normalize_text(jurado_nombre) == nombre_busqueda:
-                    return jurado
+            mejor_coincidencia = None
+            mejor_puntuacion = 0
+
+            # PRIMERA PASADA: Comparación preservando tildes
+            nombre_busqueda_con_tildes = normalize_text_preserve_accents(full_name_clean)
+            palabras_busqueda_con_tildes = set(nombre_busqueda_con_tildes.split())
+
+            if palabras_busqueda_con_tildes:
+                for jurado in jurados:
+                    combinaciones = [
+                        f"{jurado.nombres} {jurado.apellidos}",
+                        f"{jurado.apellidos} {jurado.nombres}",
+                        f"{jurado.apellidos}, {jurado.nombres}",
+                        jurado.nombre_completo,
+                    ]
+
+                    for combinacion in combinaciones:
+                        if not combinacion:
+                            continue
+
+                        combinacion_clean = " ".join(combinacion.split()).strip()
+
+                        if full_name_clean.lower() == combinacion_clean.lower():
+                            return jurado
+
+                        combinacion_con_tildes = normalize_text_preserve_accents(combinacion_clean)
+                        palabras_combinacion_con_tildes = set(combinacion_con_tildes.split())
+
+                        palabras_coincidentes = palabras_busqueda_con_tildes.intersection(
+                            palabras_combinacion_con_tildes)
+                        total_palabras = len(
+                            palabras_busqueda_con_tildes.union(palabras_combinacion_con_tildes))
+
+                        if total_palabras > 0:
+                            puntuacion = len(palabras_coincidentes) / total_palabras
+
+                            if len(palabras_coincidentes) == len(palabras_busqueda_con_tildes) and len(palabras_coincidentes) == len(palabras_combinacion_con_tildes):
+                                return jurado
+
+                            if puntuacion > mejor_puntuacion:
+                                mejor_puntuacion = puntuacion
+                                mejor_coincidencia = jurado
+
+            # SEGUNDA PASADA: Si no se encontró con tildes, intentar sin tildes (fallback)
+            if not mejor_coincidencia or mejor_puntuacion < 0.8:
+                nombre_busqueda_sin_tildes = normalize_text(full_name_clean)
+                palabras_busqueda_sin_tildes = set(nombre_busqueda_sin_tildes.split())
+
+                if palabras_busqueda_sin_tildes:
+                    mejor_coincidencia_sin_tildes = None
+                    mejor_puntuacion_sin_tildes = 0
+
+                    for jurado in jurados:
+                        combinaciones = [
+                            f"{jurado.nombres} {jurado.apellidos}",
+                            f"{jurado.apellidos} {jurado.nombres}",
+                            f"{jurado.apellidos}, {jurado.nombres}",
+                            jurado.nombre_completo,
+                        ]
+
+                        for combinacion in combinaciones:
+                            if not combinacion:
+                                continue
+
+                            combinacion_clean = " ".join(combinacion.split()).strip()
+                            combinacion_sin_tildes = normalize_text(combinacion_clean)
+                            palabras_combinacion_sin_tildes = set(combinacion_sin_tildes.split())
+
+                            palabras_coincidentes = palabras_busqueda_sin_tildes.intersection(
+                                palabras_combinacion_sin_tildes)
+                            total_palabras = len(
+                                palabras_busqueda_sin_tildes.union(palabras_combinacion_sin_tildes))
+
+                            if total_palabras > 0:
+                                puntuacion = len(palabras_coincidentes) / total_palabras
+
+                                if len(palabras_coincidentes) == len(palabras_busqueda_sin_tildes) and len(palabras_coincidentes) == len(palabras_combinacion_sin_tildes):
+                                    return jurado
+
+                                if puntuacion > mejor_puntuacion_sin_tildes:
+                                    mejor_puntuacion_sin_tildes = puntuacion
+                                    mejor_coincidencia_sin_tildes = jurado
+
+                    if mejor_coincidencia_sin_tildes and mejor_puntuacion_sin_tildes > mejor_puntuacion:
+                        mejor_coincidencia = mejor_coincidencia_sin_tildes
+                        mejor_puntuacion = mejor_puntuacion_sin_tildes
+
+            if mejor_coincidencia and mejor_puntuacion >= 0.8:
+                return mejor_coincidencia
 
             return None
-        except cls.DoesNotExist:
+        except Exception as e:
+            # Log del error para debugging (opcional)
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Error en get_by_full_name para '{full_name}': {str(e)}")
             return None
