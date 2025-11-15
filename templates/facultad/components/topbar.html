@@ -11,22 +11,19 @@
 
         <div class="topbar-actions">
             <div class="dropdown">
-                <button class="btn btn-link text-dark dropdown-toggle" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-user-circle me-2"></i>
+                <button class="btn btn-link text-dark dropdown-toggle d-flex align-items-center" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar-small me-2">
+                        {{ user|user_display_name|slice:":1"|upper }}
+                    </div>
                     <span class="d-none d-md-inline">
                         {{ user|user_display_name }}
-                        {% if user|user_facultad %}
-                            <small class="text-muted d-block" style="font-size: 0.75rem;">
-                                <i class="fas fa-university me-1"></i>{{ user|user_facultad }}
-                            </small>
-                        {% endif %}
                     </span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuDropdown">
                     <li class="px-3 py-2">
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
-                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-size: 1.2rem;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center user-avatar-small" style="width: 40px; height: 40px; font-size: 1.2rem;">
                                     {{ user|user_display_name|slice:":1"|upper }}
                                 </div>
                             </div>
@@ -44,7 +41,7 @@
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
-                        <a class="dropdown-item" href="{% url 'auth:profile' %}">
+                        <a class="dropdown-item" href="{% url 'facultad:profile' %}">
                             <i class="fas fa-user-cog me-2"></i>Mi Perfil
                         </a>
                     </li>
@@ -59,4 +56,3 @@
         </div>
     </div>
 </header>
-

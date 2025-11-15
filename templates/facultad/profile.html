@@ -1,0 +1,234 @@
+{% extends 'base_facultad.html' %}
+{% load role_utils %}
+
+{% block title %}Mi Perfil | Repositorio de Tesis{% endblock %}
+
+{% block page_title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h4 class="card-title mb-0 d-flex align-items-center">
+                        <i class="fas fa-user-circle text-primary me-2"></i>Mi Perfil
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="profile-avatar mb-3">
+                                <div class="avatar-circle">
+                                    {{ user|user_display_name|slice:":1"|upper }}
+                                </div>
+                            </div>
+                            <h5>{{ user.get_full_name|default:user.username }}</h5>
+                            <p class="text-muted"><i class="fas fa-envelope me-1"></i>{{ user.email|default:"Sin correo registrado" }}</p>
+                            <p class="text-muted"><i class="fas fa-user me-1"></i>Usuario: {{ user.username }}</p>
+                            {% if user|user_facultad %}
+                            <p class="text-muted">
+                                <i class="fas fa-university me-1"></i>Facultad: {{ user|user_facultad }}
+                            </p>
+                            {% endif %}
+                            <p class="text-muted"><i class="fas fa-calendar-alt me-1"></i>Miembro desde: {{ user.date_joined|date:"d/m/Y" }}</p>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="nav nav-tabs mb-4" id="profile-tab" role="tablist">
+                                <button class="nav-link {% if active_tab == 'perfil' %}active{% endif %}" id="profile-info-tab" data-bs-toggle="tab" data-bs-target="#profile-info" type="button" role="tab" aria-controls="profile-info" aria-selected="{% if active_tab == 'perfil' %}true{% else %}false{% endif %}">
+                                    <i class="fas fa-user-edit me-2"></i>Datos Personales
+                                </button>
+                                <button class="nav-link {% if active_tab == 'password' %}active{% endif %}" id="profile-password-tab" data-bs-toggle="tab" data-bs-target="#profile-password" type="button" role="tab" aria-controls="profile-password" aria-selected="{% if active_tab == 'password' %}true{% else %}false{% endif %}">
+                                    <i class="fas fa-key me-2"></i>Cambiar Contraseña
+                                </button>
+                            </div>
+                            
+                            <div class="tab-content" id="profile-tab-content">
+                                <!-- Pestaña de Información Personal -->
+                                <div class="tab-pane fade {% if active_tab == 'perfil' %}show active{% endif %}" id="profile-info" role="tabpanel" aria-labelledby="profile-info-tab">
+                                    <form method="post" id="profile-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="active_tab" value="perfil">
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ profile_form.first_name.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-user-tag text-primary me-2"></i>{{ profile_form.first_name.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ profile_form.first_name }}
+                                                {% if profile_form.first_name.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in profile_form.first_name.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ profile_form.last_name.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-user-tag text-primary me-2"></i>{{ profile_form.last_name.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ profile_form.last_name }}
+                                                {% if profile_form.last_name.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in profile_form.last_name.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ profile_form.email.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-envelope text-primary me-2"></i>{{ profile_form.email.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ profile_form.email }}
+                                                {% if profile_form.email.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in profile_form.email.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-9 offset-md-3">
+                                                <button type="submit" name="profile_submit" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Guardar Cambios
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <!-- Pestaña de Cambio de Contraseña -->
+                                <div class="tab-pane fade {% if active_tab == 'password' %}show active{% endif %}" id="profile-password" role="tabpanel" aria-labelledby="profile-password-tab">
+                                    <form method="post" id="password-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="active_tab" value="password">
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ password_form.old_password.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-lock text-primary me-2"></i>{{ password_form.old_password.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ password_form.old_password }}
+                                                {% if password_form.old_password.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in password_form.old_password.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ password_form.new_password1.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-key text-primary me-2"></i>{{ password_form.new_password1.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ password_form.new_password1 }}
+                                                {% if password_form.new_password1.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in password_form.new_password1.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                                <div class="form-text">
+                                                    {{ password_form.new_password1.help_text }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3 row">
+                                            <label for="{{ password_form.new_password2.id_for_label }}" class="col-md-3 col-form-label">
+                                                <i class="fas fa-key text-primary me-2"></i>{{ password_form.new_password2.label }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                {{ password_form.new_password2 }}
+                                                {% if password_form.new_password2.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {% for error in password_form.new_password2.errors %}
+                                                    {{ error }}
+                                                    {% endfor %}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-9 offset-md-3">
+                                                <button type="submit" name="password_submit" class="btn btn-primary">
+                                                    <i class="fas fa-save me-2"></i>Cambiar Contraseña
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .avatar-circle {
+        width: 100px;
+        height: 100px;
+        background-color: var(--bs-primary);
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+        font-weight: 600;
+        margin: 0 auto;
+    }
+    
+    #profile-tab .nav-link {
+        color: #495057;
+        padding: 0.75rem 1rem;
+    }
+    
+    #profile-tab .nav-link.active {
+        color: var(--bs-primary);
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mantener la pestaña activa después de un envío de formulario
+        const activeTab = '{{ active_tab }}';
+        const tabElement = document.querySelector('#profile-' + activeTab + '-tab');
+        if (tabElement) {
+            const tab = new bootstrap.Tab(tabElement);
+            tab.show();
+        }
+        
+        // Mostrar tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>
+{% endblock %}
+
