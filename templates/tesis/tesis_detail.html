@@ -63,52 +63,60 @@
 {% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="container-fluid py-4">
     <!-- Encabezado con título y acciones -->
-    <div class="tesis-header shadow-sm">
-        <div class="d-flex justify-content-between align-items-start mb-3">
-            <h1 class="h3 mb-0">{{ tesis.titulo }}</h1>
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+                <i class="fas fa-book text-primary me-2"></i>Detalle de la Tesis
+            </h4>
             <div>
-                <a href="{% url 'tesis:editar' tesis.id %}" class="btn btn-sm btn-outline-primary me-2">
+                <a href="{% url 'tesis:editar' tesis.id %}" class="btn btn-outline-secondary btn-sm">
                     <i class="fas fa-edit me-1"></i>Editar
                 </a>
-                <button id="btnEliminarTesis" class="btn btn-sm btn-outline-danger">
+                <button id="btnEliminarTesis" class="btn btn-outline-danger btn-sm ms-2">
                     <i class="fas fa-trash-alt me-1"></i>Eliminar
                 </button>
             </div>
         </div>
-        
-        <p class="text-muted mb-2">Año de emisión: {{ tesis.anio_emision }}</p>
-        
-        <div class="tesis-meta">
-            <!-- Estado de la tesis -->
-            {% if tesis.estado == 'pendiente' %}
-            <span class="badge badge-estado-pendiente">
-                <i class="fas fa-hourglass-half me-1"></i>Pendiente
-            </span>
-            {% elif tesis.estado == 'aprobada' %}
-            <span class="badge badge-estado-aprobada">
-                <i class="fas fa-check-circle me-1"></i>Aprobada
-            </span>
-            {% elif tesis.estado == 'observada' %}
-            <span class="badge badge-estado-observada">
-                <i class="fas fa-exclamation-circle me-1"></i>Observada
-            </span>
-            {% endif %}
+        <div class="card-body">
+            <h3 class="mb-3">{{ tesis.titulo }}</h3>
+            <p class="text-muted mb-3">Año de emisión: {{ tesis.anio_emision }}</p>
             
-            <!-- Meta información -->
-            <span class="badge bg-info text-white">
-                <i class="fas fa-graduation-cap me-1"></i>{{ tesis.tipo.nombre }}
-            </span>
-            <span class="badge bg-secondary">
-                <i class="fas fa-university me-1"></i>{{ tesis.facultad.nombre }}
-            </span>
-            <span class="badge bg-primary">
-                <i class="fas fa-book me-1"></i>{{ tesis.disciplina.nombre }}
-            </span>
-            <span class="badge bg-dark">
-                <i class="fas fa-award me-1"></i>{{ tesis.grado.nombre }}
-            </span>
+            <div class="d-flex flex-wrap gap-2">
+                <!-- Estado de la tesis -->
+                {% if tesis.estado == 'pendiente' %}
+                <span class="badge badge-estado-pendiente">
+                    <i class="fas fa-hourglass-half me-1"></i>Pendiente
+                </span>
+                {% elif tesis.estado == 'aprobada' %}
+                <span class="badge badge-estado-aprobada">
+                    <i class="fas fa-check-circle me-1"></i>Aprobada
+                </span>
+                {% elif tesis.estado == 'observada' %}
+                <span class="badge badge-estado-observada">
+                    <i class="fas fa-exclamation-circle me-1"></i>Observada
+                </span>
+                {% elif tesis.estado == 'rechazada' %}
+                <span class="badge bg-secondary">
+                    <i class="fas fa-times-circle me-1"></i>Rechazada
+                </span>
+                {% endif %}
+                
+                <!-- Meta información -->
+                <span class="badge bg-info text-white">
+                    <i class="fas fa-graduation-cap me-1"></i>{{ tesis.tipo.nombre }}
+                </span>
+                <span class="badge bg-secondary">
+                    <i class="fas fa-university me-1"></i>{{ tesis.facultad.nombre }}
+                </span>
+                <span class="badge bg-primary">
+                    <i class="fas fa-book me-1"></i>{{ tesis.disciplina.nombre }}
+                </span>
+                <span class="badge bg-dark">
+                    <i class="fas fa-award me-1"></i>{{ tesis.grado.nombre }}
+                </span>
+            </div>
         </div>
     </div>
     
@@ -118,9 +126,9 @@
             <!-- Sección de Autores -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-user-graduate me-2"></i>Autores
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-graduate text-primary me-2"></i>Autores
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -150,9 +158,9 @@
             <!-- Sección de Información Académica -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-university me-2"></i>Información Académica
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-university text-primary me-2"></i>Información Académica
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -187,9 +195,9 @@
             <!-- Sección de Asesores y Jurados -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-users me-2"></i>Asesores y Jurados
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-users text-primary me-2"></i>Asesores y Jurados
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="mb-4">
@@ -247,9 +255,9 @@
             <!-- Sección de Resúmenes -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-file-alt me-2"></i>Resúmenes
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt text-primary me-2"></i>Resúmenes
+                    </h5>
                 </div>
                 <div class="card-body">
                     {% if resumenes %}
@@ -284,9 +292,9 @@
             <!-- Documentos -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-file-pdf me-2"></i>Documentos
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-pdf text-primary me-2"></i>Documentos
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="mb-4 document-card p-3 border rounded">
@@ -354,9 +362,9 @@
             <!-- Metadatos -->
             <div class="card mb-4 shadow-sm">
                 <div class="card-header bg-white">
-                    <h3 class="section-title mb-0">
-                        <i class="fas fa-info-circle me-2"></i>Metadatos
-                    </h3>
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle text-primary me-2"></i>Metadatos
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="mb-3">

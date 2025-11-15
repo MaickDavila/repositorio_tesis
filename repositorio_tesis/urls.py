@@ -22,7 +22,6 @@ from django.conf.urls.static import static
 from gestion_tesis.views.auth_views import HomeView
 
 urlpatterns = [
-    path("admin/solicitudes/", include("gestion_tesis.urls.admin_solicitud_urls")),
     path("admin/", admin.site.urls),
     path("", HomeView.as_view(), name="home"),
     path("auth/", include("gestion_tesis.urls.auth_urls")),
@@ -36,7 +35,8 @@ urlpatterns = [
     path("jurados/", include("gestion_tesis.urls.jurado_urls")),
     path("exportacion/", include("gestion_tesis.urls.exportacion_urls")),
     path("facultad/", include("gestion_tesis.urls.facultad_urls")),
-    path("solicitudes/", include("gestion_tesis.urls.solicitud_urls")),
+    path("facultad/solicitudes/", include("gestion_tesis.urls.solicitud_urls")),
+    path("solicitudes/", include("gestion_tesis.urls.admin_solicitud_urls")),
 ]
 
 # Configuración para servir archivos estáticos y media durante desarrollo

@@ -61,48 +61,49 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-alt text-primary me-2"></i>Detalle de la Solicitud
+                    </h4>
+                    <div>
+                        {% if solicitud.puede_editarse %}
+                        <a href="{% url 'solicitudes:editar' solicitud.pk %}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-edit me-1"></i>Editar
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'solicitudes:lista' %}" class="btn btn-outline-secondary btn-sm ms-2">
+                            <i class="fas fa-arrow-left me-1"></i>Volver
+                        </a>
+                    </div>
+                </div>
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center flex-wrap">
-                        <div>
-                            <h3 class="mb-2">{{ solicitud.titulo }}</h3>
-                            <div class="d-flex align-items-center gap-3 flex-wrap">
-                                {% if solicitud.estado == 'pendiente' %}
-                                    <span class="badge estado-badge estado-pendiente">
-                                        <i class="fas fa-clock me-1"></i>Pendiente
-                                    </span>
-                                {% elif solicitud.estado == 'aprobada' %}
-                                    <span class="badge estado-badge estado-aprobada">
-                                        <i class="fas fa-check-circle me-1"></i>Aprobada
-                                    </span>
-                                {% elif solicitud.estado == 'observada' %}
-                                    <span class="badge estado-badge estado-observada">
-                                        <i class="fas fa-exclamation-triangle me-1"></i>Observada
-                                    </span>
-                                {% elif solicitud.estado == 'rechazada' %}
-                                    <span class="badge estado-badge estado-rechazada">
-                                        <i class="fas fa-times-circle me-1"></i>Rechazada
-                                    </span>
-                                {% endif %}
-                                <small class="text-muted">
-                                    <i class="fas fa-calendar me-1"></i>
-                                    Creada: {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
-                                </small>
-                                <small class="text-muted">
-                                    <i class="fas fa-building me-1"></i>
-                                    {{ solicitud.facultad.nombre }}
-                                </small>
-                            </div>
-                        </div>
-                        <div class="mt-2 mt-md-0">
-                            {% if solicitud.puede_editarse %}
-                            <a href="{% url 'solicitudes:editar' solicitud.pk %}" class="btn btn-primary me-2">
-                                <i class="fas fa-edit me-1"></i>Editar
-                            </a>
-                            {% endif %}
-                            <a href="{% url 'solicitudes:lista' %}" class="btn btn-outline-secondary">
-                                <i class="fas fa-arrow-left me-1"></i>Volver
-                            </a>
-                        </div>
+                    <h3 class="mb-3">{{ solicitud.titulo }}</h3>
+                    <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+                        {% if solicitud.estado == 'pendiente' %}
+                            <span class="badge estado-badge estado-pendiente">
+                                <i class="fas fa-clock me-1"></i>Pendiente
+                            </span>
+                        {% elif solicitud.estado == 'aprobada' %}
+                            <span class="badge estado-badge estado-aprobada">
+                                <i class="fas fa-check-circle me-1"></i>Aprobada
+                            </span>
+                        {% elif solicitud.estado == 'observada' %}
+                            <span class="badge estado-badge estado-observada">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Observada
+                            </span>
+                        {% elif solicitud.estado == 'rechazada' %}
+                            <span class="badge estado-badge estado-rechazada">
+                                <i class="fas fa-times-circle me-1"></i>Rechazada
+                            </span>
+                        {% endif %}
+                        <small class="text-muted">
+                            <i class="fas fa-calendar me-1"></i>
+                            Creada: {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
+                        </small>
+                        <small class="text-muted">
+                            <i class="fas fa-building me-1"></i>
+                            {{ solicitud.facultad.nombre }}
+                        </small>
                     </div>
                 </div>
             </div>
@@ -114,8 +115,8 @@
         <div class="col-lg-8 mb-4">
             <!-- Información Básica -->
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Información Básica</h5>
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle text-primary me-2"></i>Información Básica</h5>
                 </div>
                 <div class="card-body">
                     <dl class="row mb-0">
@@ -154,8 +155,8 @@
 
             <!-- Documentos PDF -->
             <div class="card shadow-sm mb-4">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="fas fa-file-pdf me-2"></i>Documentos PDF</h5>
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-file-pdf text-primary me-2"></i>Documentos PDF</h5>
                 </div>
                 <div class="card-body">
                     <div class="row">

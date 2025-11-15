@@ -8,52 +8,58 @@
 {% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="h2 mb-0"><i class="fas fa-book me-2"></i>Listado de Tesis</h2>
-        <div class="d-flex align-items-center">
-            <!-- Botones para cambiar entre vista de grid y lista -->
-            <div class="btn-group me-3" role="group" aria-label="Vista">
-                <button type="button" class="view-toggle-btn active" id="grid-view-btn" title="Vista de cuadrícula">
-                    <i class="fas fa-th"></i>
-                </button>
-                <button type="button" class="view-toggle-btn" id="list-view-btn" title="Vista de lista">
-                    <i class="fas fa-list"></i>
-                </button>
-            </div>
-            <a href="{% url 'tesis:crear' %}" class="btn btn-primary">
-                <i class="fas fa-plus me-1"></i>Nueva Tesis
-            </a>
-        </div>
-    </div>
-    
-    <!-- Barra de búsqueda y filtros -->
-    <div class="card mb-4 shadow-sm">
-        <div class="card-body search-form">
-            <form method="get" class="row g-3 align-items-center" id="search-form">
-                <div class="col-lg-6 col-md-5">
-                    <div class="input-group">
-                        <input type="text" name="search" class="form-control" placeholder="Buscar por título, autor, etc." value="{{ request.GET.search|default:'' }}">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-search"></i>
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0"><i class="fas fa-book me-2"></i>Gestión de Tesis</h3>
+                <div class="d-flex align-items-center">
+                    <!-- Botones para cambiar entre vista de grid y lista -->
+                    <div class="btn-group me-3" role="group" aria-label="Vista">
+                        <button type="button" class="btn btn-outline-secondary view-toggle-btn active" id="grid-view-btn" title="Vista de cuadrícula">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary view-toggle-btn" id="list-view-btn" title="Vista de lista">
+                            <i class="fas fa-list"></i>
                         </button>
                     </div>
+                    <a href="{% url 'tesis:crear' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Nueva Tesis
+                    </a>
                 </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <select name="estado" class="form-select filter-select" id="estado-select">
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3" id="search-form">
+                <div class="col-md-4">
+                    <label for="search" class="form-label">Buscar por título, autor, etc.</label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           value="{{ request.GET.search|default:'' }}" placeholder="Buscar...">
+                </div>
+                <div class="col-md-4">
+                    <label for="estado" class="form-label">Filtrar por estado</label>
+                    <select name="estado" class="form-select" id="estado-select">
                         <option value="">Todos los estados</option>
                         <option value="pendiente" {% if request.GET.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
                         <option value="aprobada" {% if request.GET.estado == 'aprobada' %}selected{% endif %}>Aprobada</option>
                         <option value="observada" {% if request.GET.estado == 'observada' %}selected{% endif %}>Observada</option>
+                        <option value="rechazada" {% if request.GET.estado == 'rechazada' %}selected{% endif %}>Rechazada</option>
                     </select>
                 </div>
-                {% if request.GET.search or request.GET.estado %}
-                   <div class="col-lg-3 col-md-3 col-sm-6">
-                        <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary ms-2">
-                            <i class="fas fa-times"></i>
-                        </a>
-                    </div>
-                {% endif %}
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="fas fa-search me-1"></i>Buscar
+                    </button>
+                    {% if request.GET.search or request.GET.estado %}
+                    <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>Limpiar
+                    </a>
+                    {% endif %}
+                </div>
             </form>
         </div>
     </div>
@@ -76,6 +82,8 @@
                             <span class="badge badge-estado-aprobada">Aprobada</span>
                             {% elif tesis.estado == 'observada' %}
                             <span class="badge badge-estado-observada">Observada</span>
+                            {% elif tesis.estado == 'rechazada' %}
+                            <span class="badge badge-estado-rechazada">Rechazada</span>
                             {% endif %}
                             <span class="badge badge-disciplina">{{ tesis.disciplina.nombre }}</span>
                         </div>
@@ -111,100 +119,108 @@
     
     <!-- Vista de lista -->
     <div class="list-view">
-        {% for tesis in tesis_list %}
-        <div class="card tesis-list-item shadow-sm">
-            <div class="card-body p-3">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <h5 class="list-title mb-1">{{ tesis.titulo }}</h5>
-                        <p class="list-info mb-1">
-                            <strong>Año:</strong> {{ tesis.anio_emision }} | 
-                            <strong>Autores:</strong> 
-                            {% for autor in tesis.autores.all|slice:":2" %}
-                                {{ autor.nombre_completo }}{% if not forloop.last %}, {% endif %}
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Año</th>
+                                <th>Autores</th>
+                                <th>Carrera</th>
+                                <th>Facultad</th>
+                                <th>Disciplina</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tesis in tesis_list %}
+                            <tr>
+                                <td><strong>{{ tesis.titulo|truncatewords:10 }}</strong></td>
+                                <td>{{ tesis.anio_emision }}</td>
+                                <td>
+                                    {% for autor in tesis.autores.all|slice:":2" %}
+                                        {{ autor.nombre_completo }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                    {% if tesis.autores.count > 2 %}
+                                        y {{ tesis.autores.count|add:"-2" }} más
+                                    {% endif %}
+                                </td>
+                                <td>{{ tesis.carrera.nombre }}</td>
+                                <td>{{ tesis.facultad.nombre }}</td>
+                                <td>
+                                    <span class="badge badge-disciplina">{{ tesis.disciplina.nombre }}</span>
+                                </td>
+                                <td>
+                                    {% if tesis.estado == 'pendiente' %}
+                                    <span class="badge badge-estado-pendiente">Pendiente</span>
+                                    {% elif tesis.estado == 'aprobada' %}
+                                    <span class="badge badge-estado-aprobada">Aprobada</span>
+                                    {% elif tesis.estado == 'observada' %}
+                                    <span class="badge badge-estado-observada">Observada</span>
+                                    {% elif tesis.estado == 'rechazada' %}
+                                    <span class="badge badge-estado-rechazada">Rechazada</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'tesis:detalle' tesis.id %}" 
+                                           class="btn btn-sm btn-outline-primary" 
+                                           title="Ver detalle">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-danger btn-eliminar-tesis" 
+                                                data-id="{{ tesis.id }}" 
+                                                data-titulo="{{ tesis.titulo }}"
+                                                title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
                             {% endfor %}
-                            {% if tesis.autores.count > 2 %}
-                                y {{ tesis.autores.count|add:"-2" }} más
-                            {% endif %}
-                        </p>
-                        <p class="list-info mb-0">
-                            <strong>Carrera:</strong> {{ tesis.carrera.nombre }} | 
-                            <strong>Facultad:</strong> {{ tesis.facultad.nombre }}
-                        </p>
-                    </div>
-                    <div class="col-md-2 d-flex align-items-center">
-                        <span class="badge badge-disciplina me-2">{{ tesis.disciplina.nombre }}</span>
-                    </div>
-                    <div class="col-md-1 list-state text-center">
-                        {% if tesis.estado == 'pendiente' %}
-                        <span class="badge badge-estado-pendiente py-2 px-3">Pendiente</span>
-                        {% elif tesis.estado == 'aprobada' %}
-                        <span class="badge badge-estado-aprobada py-2 px-3">Aprobada</span>
-                        {% elif tesis.estado == 'observada' %}
-                        <span class="badge badge-estado-observada py-2 px-3">Observada</span>
-                        {% endif %}
-                    </div>
-                    <div class="col-md-3 text-end">
-                        <a href="{% url 'tesis:detalle' tesis.id %}" class="btn btn-sm btn-outline-primary me-1">
-                            <i class="fas fa-eye me-1"></i>Ver detalle
-                        </a>
-                        <button class="btn btn-sm btn-outline-danger btn-eliminar-tesis" 
-                                data-id="{{ tesis.id }}" 
-                                data-titulo="{{ tesis.titulo }}">
-                            <i class="fas fa-trash-alt me-1"></i>Eliminar
-                        </button>
-                    </div>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-        {% endfor %}
     </div>
     
     <!-- Paginación -->
     {% if is_paginated %}
-    <nav class="my-4">
+    <nav aria-label="Paginación de tesis" class="mt-4">
         <ul class="pagination justify-content-center">
             {% if page_obj.has_previous %}
             <li class="page-item">
-                <a class="page-link" href="?page=1" tabindex="-1"><i class="fas fa-angle-double-left"></i></a>
+                <a class="page-link" href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">
+                    <i class="fas fa-angle-double-left"></i>
+                </a>
             </li>
             <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" tabindex="-1"><i class="fas fa-angle-left"></i></a>
-            </li>
-            {% else %}
-            <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1"><i class="fas fa-angle-double-left"></i></a>
-            </li>
-            <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1"><i class="fas fa-angle-left"></i></a>
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">
+                    <i class="fas fa-angle-left"></i>
+                </a>
             </li>
             {% endif %}
-            
-            {% for i in paginator.page_range %}
-                {% if page_obj.number == i %}
-                <li class="page-item active">
-                    <a class="page-link" href="#">{{ i }} <span class="sr-only">(current)</span></a>
-                </li>
-                {% elif i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
-                </li>
-                {% endif %}
-            {% endfor %}
-            
+
+            <li class="page-item active">
+                <span class="page-link">
+                    Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
             {% if page_obj.has_next %}
             <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.next_page_number }}"><i class="fas fa-angle-right"></i></a>
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">
+                    <i class="fas fa-angle-right"></i>
+                </a>
             </li>
             <li class="page-item">
-                <a class="page-link" href="?page={{ paginator.num_pages }}"><i class="fas fa-angle-double-right"></i></a>
-            </li>
-            {% else %}
-            <li class="page-item disabled">
-                <a class="page-link" href="#"><i class="fas fa-angle-right"></i></a>
-            </li>
-            <li class="page-item disabled">
-                <a class="page-link" href="#"><i class="fas fa-angle-double-right"></i></a>
+                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.estado %}&estado={{ request.GET.estado }}{% endif %}">
+                    <i class="fas fa-angle-double-right"></i>
+                </a>
             </li>
             {% endif %}
         </ul>
@@ -212,13 +228,24 @@
     {% endif %}
     
     {% else %}
-    <div class="alert alert-info text-center py-5">
-        <i class="fas fa-info-circle fa-2x mb-3"></i>
-        <h4>No hay tesis registradas</h4>
-        <p>Actualmente no hay tesis en el sistema. Puedes crear una nueva tesis haciendo clic en el botón "Nueva Tesis".</p>
-        <a href="{% url 'tesis:crear' %}" class="btn btn-primary mt-2">
-            <i class="fas fa-plus me-1"></i>Nueva Tesis
-        </a>
+    <div class="card">
+        <div class="card-body">
+            <div class="text-center py-5">
+                <i class="fas fa-book fa-4x text-muted mb-3"></i>
+                <h5 class="text-muted">No se encontraron tesis</h5>
+                {% if request.GET.search or request.GET.estado %}
+                <p>No hay resultados para los filtros aplicados</p>
+                <a href="{% url 'tesis:lista' %}" class="btn btn-outline-primary mt-3">
+                    <i class="fas fa-arrow-left me-1"></i>Ver todas las tesis
+                </a>
+                {% else %}
+                <p>No hay tesis registradas en el sistema</p>
+                <a href="{% url 'tesis:crear' %}" class="btn btn-primary mt-3">
+                    <i class="fas fa-plus me-1"></i>Crear la primera tesis
+                </a>
+                {% endif %}
+            </div>
+        </div>
     </div>
     {% endif %}
 </div>

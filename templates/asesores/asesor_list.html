@@ -1,4 +1,5 @@
 {% extends 'base_admin.html' %}
+{% load static %}
 
 {% block title %}Asesores | Repositorio de Tesis{% endblock %}
 
@@ -6,42 +7,51 @@
 
 {% block content %}
 <div class="container-fluid py-4">
-    <div class="card shadow">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h4 class="mb-0"><i class="fas fa-chalkboard-teacher text-primary me-2"></i>Gestión de Asesores</h4>
-            <a href="{% url 'asesores:crear' %}" class="btn btn-primary">
-                <i class="fas fa-plus me-1"></i>Nuevo Asesor
-            </a>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0"><i class="fas fa-chalkboard-teacher me-2"></i>Gestión de Asesores</h3>
+                <a href="{% url 'asesores:crear' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Nuevo Asesor
+                </a>
+            </div>
         </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
         <div class="card-body">
-            <!-- Barra de búsqueda -->
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <form method="get" class="d-flex">
-                        <div class="input-group">
-                            <input type="text" name="search" class="form-control" placeholder="Buscar por nombre, apellido o DNI..." value="{{ search_query }}">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </div>
-                        {% if search_query %}
-                        <a href="{% url 'asesores:lista' %}" class="btn btn-outline-secondary ms-2">
-                            <i class="fas fa-times"></i>
-                        </a>
-                        {% endif %}
-                    </form>
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="search" class="form-label">Buscar por nombre, apellido o DNI</label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           value="{{ search_query }}" placeholder="Buscar...">
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <span class="text-muted mt-2 d-inline-block">
-                        Total: <strong>{{ paginator.count }}</strong> asesores
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="fas fa-search me-1"></i>Buscar
+                    </button>
+                    {% if search_query %}
+                    <a href="{% url 'asesores:lista' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>Limpiar
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="col-md-4 d-flex align-items-end justify-content-end">
+                    <span class="text-muted">
+                        Total: <strong>{{ paginator.count|default:0 }}</strong> asesores
                     </span>
                 </div>
-            </div>
+            </form>
+        </div>
+    </div>
 
-            <!-- Tabla de asesores -->
+    <!-- Tabla de Asesores -->
+    <div class="card">
+        <div class="card-body">
             {% if asesores %}
             <div class="table-responsive">
-                <table class="table table-modern">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -58,12 +68,16 @@
                             <td>{{ asesor.nombres }}</td>
                             <td>{{ asesor.apellidos }}</td>
                             <td>{{ asesor.dni }}</td>
-                            <td class="text-center">
-                                <div class="btn-group">
-                                    <a href="{% url 'asesores:detalle' asesor.id %}" class="btn btn-sm btn-outline-primary" title="Ver detalle">
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{% url 'asesores:detalle' asesor.id %}" 
+                                       class="btn btn-sm btn-outline-primary" 
+                                       title="Ver detalle">
                                         <i class="fas fa-eye"></i>
                                     </a>
-                                    <a href="{% url 'asesores:editar' asesor.id %}" class="btn btn-sm btn-outline-success" title="Editar">
+                                    <a href="{% url 'asesores:editar' asesor.id %}" 
+                                       class="btn btn-sm btn-outline-secondary" 
+                                       title="Editar">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-asesor" 
@@ -82,67 +96,42 @@
 
             <!-- Paginación -->
             {% if is_paginated %}
-            <nav aria-label="Paginación" class="mt-4">
+            <nav aria-label="Paginación de asesores" class="mt-4">
                 <ul class="pagination justify-content-center">
                     {% if page_obj.has_previous %}
                     <li class="page-item">
-                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Primera">
-                            <span aria-hidden="true">&laquo;&laquo;</span>
+                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}">
+                            <i class="fas fa-angle-double-left"></i>
                         </a>
                     </li>
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Anterior">
-                            <span aria-hidden="true">&laquo;</span>
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" aria-label="Primera">
-                            <span aria-hidden="true">&laquo;&laquo;</span>
-                        </a>
-                    </li>
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" aria-label="Anterior">
-                            <span aria-hidden="true">&laquo;</span>
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                            <i class="fas fa-angle-left"></i>
                         </a>
                     </li>
                     {% endif %}
 
-                    {% for num in paginator.page_range %}
-                        {% if page_obj.number == num %}
-                        <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
-                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                        <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ num }}</a></li>
-                        {% endif %}
-                    {% endfor %}
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
 
                     {% if page_obj.has_next %}
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Siguiente">
-                            <span aria-hidden="true">&raquo;</span>
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                            <i class="fas fa-angle-right"></i>
                         </a>
                     </li>
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}" aria-label="Última">
-                            <span aria-hidden="true">&raquo;&raquo;</span>
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" aria-label="Siguiente">
-                            <span aria-hidden="true">&raquo;</span>
-                        </a>
-                    </li>
-                    <li class="page-item disabled">
-                        <a class="page-link" href="#" aria-label="Última">
-                            <span aria-hidden="true">&raquo;&raquo;</span>
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}">
+                            <i class="fas fa-angle-double-right"></i>
                         </a>
                     </li>
                     {% endif %}
                 </ul>
             </nav>
             {% endif %}
-            
             {% else %}
             <div class="text-center py-5">
                 <i class="fas fa-chalkboard-teacher fa-4x text-muted mb-3"></i>
@@ -237,4 +226,3 @@
     });
 </script>
 {% endblock %}
-
