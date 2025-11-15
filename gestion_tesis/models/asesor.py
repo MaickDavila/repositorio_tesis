@@ -12,7 +12,8 @@ class Asesor(models.Model):
     correo_electronico = models.EmailField(
         verbose_name="Correo Electrónico", blank=True, null=True
     )
-    orcid = models.CharField(verbose_name="ORCID", max_length=19, blank=True, null=True)
+    orcid = models.CharField(verbose_name="ORCID",
+                             max_length=19, blank=True, null=True)
 
     class Meta:
         verbose_name = "Asesor"
@@ -45,7 +46,7 @@ class Asesor(models.Model):
         """Busca un asesor por su nombre completo usando comparación flexible de palabras"""
         if not full_name:
             return None
-        
+
         try:
             # Limpiar el nombre de búsqueda
             full_name_clean = " ".join(full_name.split()).strip()
@@ -57,8 +58,10 @@ class Asesor(models.Model):
             mejor_puntuacion = 0
 
             # PRIMERA PASADA: Comparación preservando tildes
-            nombre_busqueda_con_tildes = normalize_text_preserve_accents(full_name_clean)
-            palabras_busqueda_con_tildes = set(nombre_busqueda_con_tildes.split())
+            nombre_busqueda_con_tildes = normalize_text_preserve_accents(
+                full_name_clean)
+            palabras_busqueda_con_tildes = set(
+                nombre_busqueda_con_tildes.split())
 
             if palabras_busqueda_con_tildes:
                 for asesor in asesores:
@@ -73,13 +76,16 @@ class Asesor(models.Model):
                         if not combinacion:
                             continue
 
-                        combinacion_clean = " ".join(combinacion.split()).strip()
+                        combinacion_clean = " ".join(
+                            combinacion.split()).strip()
 
                         if full_name_clean.lower() == combinacion_clean.lower():
                             return asesor
 
-                        combinacion_con_tildes = normalize_text_preserve_accents(combinacion_clean)
-                        palabras_combinacion_con_tildes = set(combinacion_con_tildes.split())
+                        combinacion_con_tildes = normalize_text_preserve_accents(
+                            combinacion_clean)
+                        palabras_combinacion_con_tildes = set(
+                            combinacion_con_tildes.split())
 
                         palabras_coincidentes = palabras_busqueda_con_tildes.intersection(
                             palabras_combinacion_con_tildes)
@@ -87,7 +93,8 @@ class Asesor(models.Model):
                             palabras_busqueda_con_tildes.union(palabras_combinacion_con_tildes))
 
                         if total_palabras > 0:
-                            puntuacion = len(palabras_coincidentes) / total_palabras
+                            puntuacion = len(
+                                palabras_coincidentes) / total_palabras
 
                             if len(palabras_coincidentes) == len(palabras_busqueda_con_tildes) and len(palabras_coincidentes) == len(palabras_combinacion_con_tildes):
                                 return asesor
@@ -99,7 +106,8 @@ class Asesor(models.Model):
             # SEGUNDA PASADA: Si no se encontró con tildes, intentar sin tildes (fallback)
             if not mejor_coincidencia or mejor_puntuacion < 0.8:
                 nombre_busqueda_sin_tildes = normalize_text(full_name_clean)
-                palabras_busqueda_sin_tildes = set(nombre_busqueda_sin_tildes.split())
+                palabras_busqueda_sin_tildes = set(
+                    nombre_busqueda_sin_tildes.split())
 
                 if palabras_busqueda_sin_tildes:
                     mejor_coincidencia_sin_tildes = None
@@ -117,9 +125,12 @@ class Asesor(models.Model):
                             if not combinacion:
                                 continue
 
-                            combinacion_clean = " ".join(combinacion.split()).strip()
-                            combinacion_sin_tildes = normalize_text(combinacion_clean)
-                            palabras_combinacion_sin_tildes = set(combinacion_sin_tildes.split())
+                            combinacion_clean = " ".join(
+                                combinacion.split()).strip()
+                            combinacion_sin_tildes = normalize_text(
+                                combinacion_clean)
+                            palabras_combinacion_sin_tildes = set(
+                                combinacion_sin_tildes.split())
 
                             palabras_coincidentes = palabras_busqueda_sin_tildes.intersection(
                                 palabras_combinacion_sin_tildes)
@@ -127,7 +138,8 @@ class Asesor(models.Model):
                                 palabras_busqueda_sin_tildes.union(palabras_combinacion_sin_tildes))
 
                             if total_palabras > 0:
-                                puntuacion = len(palabras_coincidentes) / total_palabras
+                                puntuacion = len(
+                                    palabras_coincidentes) / total_palabras
 
                                 if len(palabras_coincidentes) == len(palabras_busqueda_sin_tildes) and len(palabras_coincidentes) == len(palabras_combinacion_sin_tildes):
                                     return asesor
@@ -148,5 +160,6 @@ class Asesor(models.Model):
             # Log del error para debugging (opcional)
             import logging
             logger = logging.getLogger(__name__)
-            logger.error(f"Error en get_by_full_name para '{full_name}': {str(e)}")
+            logger.error(
+                f"Error en get_by_full_name para '{full_name}': {str(e)}")
             return None

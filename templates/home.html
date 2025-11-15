@@ -1,6 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'base_admin.html' %}
+{% load role_utils %}
 
 {% block title %}Inicio | Repositorio de Tesis{% endblock %}
+
+{% block page_title %}Inicio{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -84,6 +87,7 @@
 {% endblock %}
 
 {% block content %}
+<div class="container-fluid py-4">
 <div class="row">
     <div class="col-12 mb-4">
         <div class="card hero-card shadow">
@@ -324,6 +328,7 @@
             </div>
         </div>
     </div>
+</div>
 </div>
 {% endblock %}
 

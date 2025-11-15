@@ -1,11 +1,11 @@
-{% extends "base.html" %}
+{% extends "base_admin.html" %}
 {% load static %}
 
 {% block title %}
 {% if object %}Editar Tesis{% else %}Nueva Tesis{% endif %} | Repositorio de Tesis
 {% endblock title %}
 
-{% block main_class %}class="container-fluid px-0"{% endblock %}
+{% block main_class %} class="container-fluid px-0"{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
@@ -228,35 +228,35 @@
     <div class="row">
         <div class="col-12 mb-2">
             <h2 class="h4 mb-0">
-                <i class="fas fa-{% if object %}edit{% else %}plus-circle{% endif %} me-2"></i>
-                {% if object %}Editar Tesis{% else %}Registrar Nueva Tesis{% endif %}
-            </h2>
-        </div>
+                        <i class="fas fa-{% if object %}edit{% else %}plus-circle{% endif %} me-2"></i>
+                        {% if object %}Editar Tesis{% else %}Registrar Nueva Tesis{% endif %}
+                    </h2>
+                </div>
     </div>
     
-    <form method="post" enctype="multipart/form-data" id="tesis-form" class="needs-validation" novalidate>
-        {% csrf_token %}
-        
-        {% if form.errors %}
+                    <form method="post" enctype="multipart/form-data" id="tesis-form" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
         <div class="row">
             <div class="col-12">
-                <div class="alert alert-danger" role="alert">
-                    <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores en el formulario</h5>
-                    <ul class="mb-0 mt-2">
-                        {% for field in form %}
-                            {% for error in field.errors %}
-                                <li>{{ field.label }}: {{ error }}</li>
-                            {% endfor %}
-                        {% endfor %}
-                        {% for error in form.non_field_errors %}
-                            <li>{{ error }}</li>
-                        {% endfor %}
-                    </ul>
+                        <div class="alert alert-danger" role="alert">
+                            <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores en el formulario</h5>
+                            <ul class="mb-0 mt-2">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li>{{ field.label }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                                {% for error in form.non_field_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
                 </div>
             </div>
-        </div>
-        {% endif %}
-        
+                        </div>
+                        {% endif %}
+                        
         <div class="row g-3">
             <!-- Columna Izquierda: Formulario -->
             <div class="col-lg-5 col-xl-5">
@@ -317,10 +317,10 @@
                                     {{ form.estado }}
                                     <div class="invalid-feedback">{{ form.estado.errors }}</div>
                                 </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    
+                        
                     <!-- Tab Información Académica -->
                     <div class="tab-pane fade" id="academica-pane" role="tabpanel" aria-labelledby="academica-tab">
                         <div class="form-section">
@@ -354,10 +354,10 @@
                                     {{ form.grado }}
                                     <div class="invalid-feedback">{{ form.grado.errors }}</div>
                                 </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    
+                        
                     <!-- Tab Personas Involucradas -->
                     <div class="tab-pane fade" id="personas-pane" role="tabpanel" aria-labelledby="personas-tab">
                         <div class="form-section">
@@ -400,10 +400,10 @@
                                     <div class="invalid-feedback">{{ form.jurados.errors }}</div>
                                     <small class="form-text text-muted">Seleccione los miembros del jurado de la tesis</small>
                                 </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    
+                        
                     <!-- Tab Acceso/Licencia -->
                     <div class="tab-pane fade" id="acceso-pane" role="tabpanel" aria-labelledby="acceso-tab">
                         <div class="form-section">
@@ -440,81 +440,81 @@
                                     {{ form.coleccion }}
                                     <div class="invalid-feedback">{{ form.coleccion.errors }}</div>
                                 </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    
+                        
                     <!-- Tab Resúmenes -->
                     <div class="tab-pane fade" id="resumenes-pane" role="tabpanel" aria-labelledby="resumenes-tab">
                         <div class="form-section">
                             <p class="text-muted small mb-3">Agregue resúmenes de la tesis en diferentes idiomas</p>
-                            {{ resumen_formset.management_form }}
-                            
-                            <div id="resumen-formset">
-                                {% for resumen_form in resumen_formset %}
-                                <div class="resumen-form mb-4 p-3 border rounded {% if forloop.last %}last-form{% endif %}">
-                                    {{ resumen_form.id }}
-                                    
-                                    <div class="row">
-                                        <div class="col-md-4 mb-3">
-                                            {{ resumen_form.idioma.label_tag }}
-                                            {{ resumen_form.idioma }}
-                                            {% if resumen_form.idioma.errors %}
-                                            <div class="invalid-feedback d-block">
-                                                {{ resumen_form.idioma.errors }}
-                                            </div>
-                                            {% endif %}
-                                        </div>
+                                {{ resumen_formset.management_form }}
+                                
+                                <div id="resumen-formset">
+                                    {% for resumen_form in resumen_formset %}
+                                    <div class="resumen-form mb-4 p-3 border rounded {% if forloop.last %}last-form{% endif %}">
+                                        {{ resumen_form.id }}
                                         
-                                        <div class="col-md-8 mb-3">
-                                            <div class="d-flex justify-content-between">
-                                                {{ resumen_form.contenido.label_tag }}
-                                                
-                                                <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
-                                                {% if not forloop.last and resumen_form.instance.pk %}
-                                                <div class="form-check">
-                                                    {{ resumen_form.DELETE.as_hidden }}
-                                                    <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
-                                                        <i class="fas fa-trash-alt me-1"></i>Eliminar
-                                                    </button>
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                {{ resumen_form.idioma.label_tag }}
+                                                {{ resumen_form.idioma }}
+                                                {% if resumen_form.idioma.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {{ resumen_form.idioma.errors }}
                                                 </div>
                                                 {% endif %}
                                             </div>
                                             
-                                            {{ resumen_form.contenido }}
-                                            {% if resumen_form.contenido.errors %}
-                                            <div class="invalid-feedback d-block">
-                                                {{ resumen_form.contenido.errors }}
+                                            <div class="col-md-8 mb-3">
+                                                <div class="d-flex justify-content-between">
+                                                    {{ resumen_form.contenido.label_tag }}
+                                                    
+                                                    <!-- Checkbox para eliminar (solo visible si no es el último formulario) -->
+                                                    {% if not forloop.last and resumen_form.instance.pk %}
+                                                    <div class="form-check">
+                                                        {{ resumen_form.DELETE.as_hidden }}
+                                                        <button type="button" class="btn btn-sm btn-outline-danger delete-resumen">
+                                                            <i class="fas fa-trash-alt me-1"></i>Eliminar
+                                                        </button>
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                                
+                                                {{ resumen_form.contenido }}
+                                                {% if resumen_form.contenido.errors %}
+                                                <div class="invalid-feedback d-block">
+                                                    {{ resumen_form.contenido.errors }}
+                                                </div>
+                                                {% endif %}
                                             </div>
-                                            {% endif %}
                                         </div>
+                                        
+                                        <!-- Campos ocultos -->
+                                        {% for hidden in resumen_form.hidden_fields %}
+                                        {{ hidden }}
+                                        {% endfor %}
                                     </div>
-                                    
-                                    <!-- Campos ocultos -->
-                                    {% for hidden in resumen_form.hidden_fields %}
-                                    {{ hidden }}
                                     {% endfor %}
                                 </div>
-                                {% endfor %}
+                                
+                                <div class="text-center">
+                                    <button type="button" id="add-resumen" class="btn btn-outline-primary">
+                                        <i class="fas fa-plus me-1"></i>Agregar otro resumen
+                                    </button>
                             </div>
-                            
-                            <div class="text-center">
-                                <button type="button" id="add-resumen" class="btn btn-outline-primary">
-                                    <i class="fas fa-plus me-1"></i>Agregar otro resumen
-                                </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                
+                        
                 <div class="d-flex justify-content-between mt-4 mb-4">
-                    <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
-                        <i class="fas fa-arrow-left me-1"></i>Volver
-                    </a>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>{% if object %}Actualizar{% else %}Guardar{% endif %} Tesis
-                    </button>
-                </div>
+                            <a href="{% url 'tesis:lista' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Volver
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>{% if object %}Actualizar{% else %}Guardar{% endif %} Tesis
+                            </button>
+                        </div>
             </div>
             
             <!-- Columna Derecha: Documentación PDF -->

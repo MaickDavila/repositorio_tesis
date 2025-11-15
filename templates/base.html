@@ -28,14 +28,28 @@
 </head>
 <body>
     {% if user.is_authenticated %}
+        {% load role_utils %}
+        {% if user|is_facultad %}
+            {# El layout de facultad se maneja en base_facultad.html #}
+            {# Los templates de facultad deben extender base_facultad.html directamente #}
+        {% elif user|is_admin %}
+            {# El layout de admin se maneja en base_admin.html #}
+            {# Los templates de admin deben extender base_admin.html directamente #}
+        {% else %}
         {% include 'components/header.html' %}
+        {% endif %}
     {% endif %}
 
-    <main {% block main_class %}class="container"{% endblock %}>
+    {% block main_wrapper %}
+    {% load role_utils %}
+    {% if not user.is_authenticated or not user|is_facultad and not user|is_admin %}
+        <main{% block main_class %} class="container"{% endblock %}>
         <!-- Incluir breadcrumbs -->
         {% include 'components/breadcrumbs.html' %}
         {% block content %}{% endblock %}
     </main>
+    {% endif %}
+    {% endblock %}
 
     <!-- Footer moderno y minimalista -->
     <footer class="footer">

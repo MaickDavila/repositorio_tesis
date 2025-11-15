@@ -10,6 +10,7 @@ from django.db.models import Count
 from gestion_tesis.forms import LoginForm
 from gestion_tesis.mixins import BaseMixin
 from gestion_tesis.models import Tesis, Autor, Facultad, Carrera, Disciplina
+from gestion_tesis.utils.role_utils import is_admin, is_facultad, get_user_role
 
 
 class CustomLoginView(View):
@@ -20,8 +21,11 @@ class CustomLoginView(View):
     template_name = 'auth/login.html'
 
     def get(self, request):
-        # Si el usuario ya está autenticado, redirigir a la página principal
+        # Si el usuario ya está autenticado, redirigir según su rol
         if request.user.is_authenticated:
+            role = get_user_role(request.user)
+            if role == 'facultad':
+                return redirect('facultad:dashboard')
             return redirect('home')
 
         form = LoginForm()
@@ -42,6 +46,11 @@ class CustomLoginView(View):
                 login(request, user)
                 messages.success(
                     request, f'¡Bienvenido al Repositorio de Tesis, {username}!')
+
+                # Redirigir según el rol del usuario
+                role = get_user_role(user)
+                if role == 'facultad':
+                    return redirect('facultad:dashboard')
                 return redirect('home')
             else:
                 messages.error(

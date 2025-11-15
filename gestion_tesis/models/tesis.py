@@ -25,6 +25,7 @@ class Tesis(models.Model):
         ("pendiente", "Pendiente"),
         ("aprobada", "Aprobada"),
         ("observada", "Observada"),
+        ("rechazada", "Rechazada"),
     )
 
     titulo = models.CharField(max_length=200)
@@ -124,3 +125,41 @@ class Tesis(models.Model):
             .first()
         )
         return ultima.fecha_exportacion if ultima else None
+
+    def cambiar_estado(self, nuevo_estado, usuario=None, observacion=None):
+        """
+        Cambia el estado de la tesis y registra el cambio en el historial
+
+        Args:
+            nuevo_estado: El nuevo estado ('pendiente', 'aprobada', 'observada', 'rechazada')
+            usuario: Usuario que realiza el cambio
+            observacion: Observación o comentario sobre el cambio
+        """
+        from .tesis_historial import TesisHistorialEstado
+        from django.utils import timezone
+
+        estado_anterior = self.estado
+
+        if nuevo_estado in dict(self.ESTADO_CHOICES).keys():
+            self.estado = nuevo_estado
+            self.save()
+
+            # Registrar en el historial
+            TesisHistorialEstado.objects.create(
+                tesis=self,
+                estado_anterior=estado_anterior,
+                estado_nuevo=nuevo_estado,
+                usuario=usuario,
+                observacion=observacion
+            )
+
+            return True
+        return False
+
+    def obtener_ultimo_cambio_estado(self):
+        """Retorna el último cambio de estado registrado"""
+        return self.historial_estados.first()
+
+    def obtener_observaciones_pendientes(self):
+        """Retorna las observaciones pendientes de resolución"""
+        return self.observaciones.filter(resuelta=False)

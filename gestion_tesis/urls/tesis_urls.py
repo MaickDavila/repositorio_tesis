@@ -7,6 +7,12 @@ from gestion_tesis.views.tesis_views import (
     TesisDeleteView,
     TesisEstadisticasView
 )
+from gestion_tesis.views.tesis_estado_views import (
+    CambiarEstadoTesisView,
+    CrearObservacionTesisView,
+    ResolverObservacionView,
+    CambiarEstadoTesisAjaxView
+)
 
 app_name = 'tesis'
 
@@ -17,4 +23,9 @@ urlpatterns = [
     path('<int:pk>/editar/', TesisUpdateView.as_view(), name='editar'),
     path('<int:pk>/eliminar/', TesisDeleteView.as_view(), name='eliminar'),
     path('estadisticas/', TesisEstadisticasView.as_view(), name='estadisticas'),
+    # URLs para gestión de estado
+    path('<int:pk>/cambiar-estado/', CambiarEstadoTesisView.as_view(), name='cambiar_estado'),
+    path('<int:pk>/cambiar-estado-ajax/', CambiarEstadoTesisAjaxView.as_view(), name='cambiar_estado_ajax'),
+    path('<int:pk>/crear-observacion/', CrearObservacionTesisView.as_view(), name='crear_observacion'),
+    path('observacion/<int:observacion_id>/resolver/', ResolverObservacionView.as_view(), name='resolver_observacion'),
 ]

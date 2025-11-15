@@ -117,8 +117,8 @@ class PDFExtractorAPIView(APIView):
         found_author_ids = {author["id"] for author in merged_data["authors"]}
         
         for author_name in set(
-            thesis_data.get("new_values", {}).get("authors", [])
-            + auth_data.get("new_values", {}).get("authors", [])
+                thesis_data.get("new_values", {}).get("authors", [])
+                + auth_data.get("new_values", {}).get("authors", [])
         ):
             # Validar que no sea solo un título
             if not is_valid_name(author_name):
@@ -161,8 +161,8 @@ class PDFExtractorAPIView(APIView):
         found_advisor_ids = {advisor["id"] for advisor in merged_data["advisors"]}
         
         for advisor_name in set(
-            thesis_data.get("new_values", {}).get("advisors", [])
-            + auth_data.get("new_values", {}).get("advisors", [])
+                thesis_data.get("new_values", {}).get("advisors", [])
+                + auth_data.get("new_values", {}).get("advisors", [])
         ):
             # Validar que no sea solo un título
             if not is_valid_name(advisor_name):
@@ -209,8 +209,8 @@ class PDFExtractorAPIView(APIView):
         found_jury_ids = {jury["id"] for jury in merged_data["jury"]}
         
         for jury_name in set(
-            thesis_data.get("new_values", {}).get("jury", [])
-            + auth_data.get("new_values", {}).get("jury", [])
+                thesis_data.get("new_values", {}).get("jury", [])
+                + auth_data.get("new_values", {}).get("jury", [])
         ):
             # Validar que no sea solo un título
             if not is_valid_name(jury_name):

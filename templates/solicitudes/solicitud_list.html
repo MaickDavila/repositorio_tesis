@@ -1,0 +1,205 @@
+{% extends 'base_facultad.html' %}
+{% load static %}
+
+{% block title %}Solicitudes de Tesis | Facultad{% endblock %}
+
+{% block page_title %}Solicitudes de Tesis{% endblock %}
+
+{% block extra_css %}
+<style>
+    .estado-badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.65rem;
+        font-weight: 500;
+    }
+    .estado-pendiente {
+        background-color: #ffc107;
+        color: #000;
+    }
+    .estado-aprobada {
+        background-color: #28a745;
+        color: #fff;
+    }
+    .estado-observada {
+        background-color: #dc3545;
+        color: #fff;
+    }
+    .estado-rechazada {
+        background-color: #6c757d;
+        color: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">Mis Solicitudes</h3>
+                <a href="{% url 'solicitudes:crear' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Nueva Solicitud
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="search" class="form-label">Buscar por título</label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           value="{{ search_query }}" placeholder="Buscar...">
+                </div>
+                <div class="col-md-4">
+                    <label for="estado" class="form-label">Filtrar por estado</label>
+                    <select class="form-select" id="estado" name="estado">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente" {% if estado_filter == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                        <option value="aprobada" {% if estado_filter == 'aprobada' %}selected{% endif %}>Aprobada</option>
+                        <option value="observada" {% if estado_filter == 'observada' %}selected{% endif %}>Observada</option>
+                        <option value="rechazada" {% if estado_filter == 'rechazada' %}selected{% endif %}>Rechazada</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="fas fa-search me-1"></i>Buscar
+                    </button>
+                    <a href="{% url 'solicitudes:lista' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>Limpiar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de Solicitudes -->
+    <div class="card">
+        <div class="card-body">
+            {% if solicitudes %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Año</th>
+                            <th>Facultad</th>
+                            <th>Estado</th>
+                            <th>Fecha de Envío</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for solicitud in solicitudes %}
+                        <tr>
+                            <td>
+                                <strong>{{ solicitud.titulo|truncatewords:10 }}</strong>
+                            </td>
+                            <td>{{ solicitud.anio_emision|default:"-" }}</td>
+                            <td>{{ solicitud.facultad.nombre }}</td>
+                            <td>
+                                {% if solicitud.estado == 'pendiente' %}
+                                    <span class="badge estado-badge estado-pendiente">
+                                        <i class="fas fa-clock me-1"></i>Pendiente
+                                    </span>
+                                {% elif solicitud.estado == 'aprobada' %}
+                                    <span class="badge estado-badge estado-aprobada">
+                                        <i class="fas fa-check-circle me-1"></i>Aprobada
+                                    </span>
+                                {% elif solicitud.estado == 'observada' %}
+                                    <span class="badge estado-badge estado-observada">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Observada
+                                    </span>
+                                {% elif solicitud.estado == 'rechazada' %}
+                                    <span class="badge estado-badge estado-rechazada">
+                                        <i class="fas fa-times-circle me-1"></i>Rechazada
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
+                                </small>
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{% url 'solicitudes:detalle' solicitud.pk %}" 
+                                       class="btn btn-sm btn-outline-primary" 
+                                       title="Ver detalle">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    {% if solicitud.puede_editarse %}
+                                    <a href="{% url 'solicitudes:editar' solicitud.pk %}" 
+                                       class="btn btn-sm btn-outline-secondary" 
+                                       title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'solicitudes:eliminar' solicitud.pk %}" 
+                                       class="btn btn-sm btn-outline-danger" 
+                                       title="Eliminar"
+                                       onclick="return confirm('¿Está seguro de eliminar esta solicitud?');">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            {% if is_paginated %}
+            <nav aria-label="Paginación de solicitudes" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if estado_filter %}&estado={{ estado_filter }}{% endif %}">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if estado_filter %}&estado={{ estado_filter }}{% endif %}">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if estado_filter %}&estado={{ estado_filter }}{% endif %}">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if estado_filter %}&estado={{ estado_filter }}{% endif %}">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                <p class="text-muted">No hay solicitudes registradas aún.</p>
+                <a href="{% url 'solicitudes:crear' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Crear primera solicitud
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -162,7 +162,7 @@ class ExportacionTesisView(BaseMixin, FormView):
             row["dc.language.iso[es_PE]"] = "spa"
             row["dc.publisher.country[es_PE]"] = "PE"
             row["dc.publisher[es_PE]"] = "Universidad Nacional de la Amazonia Peruana"
-            row["dc.rights.uri[*]"] = tesis.licencia.uri
+            row["dc.rights.uri[*]"] = tesis.licencia.url if tesis.licencia else ""
             row["dc.rights[*]"] = tesis.tipo_acceso.nombre
             row["dc.subject.ocde[es_PE]"] = tesis.ocde.uri
             row["dc.subject[es_PE]"] = ""  # TODO: estas seran las palabras clave
@@ -197,8 +197,10 @@ class ExportacionTesisView(BaseMixin, FormView):
                 jurados.append(f"{jurado.apellidos}, {jurado.nombres}")
             row["renati.juror"] = "|".join(jurados)
 
+            print("TESIS: ", type(tesis))
+
             row["renati.level[es_PE]"] = tesis.grado.uri
-            row["renati.type[es_PE]"] = tesis.tipo_tesis.uri
+            row["renati.type[es_PE]"] = tesis.tipo.uri if tesis.tipo else ""
             row["thesis.degree.discipline[es_PE]"] = tesis.disciplina.nombre
             row["thesis.degree.grantor[es_PE]"] = (
                 f"Universidad Nacional de la Amazonia Peruana. {tesis.grado.nombre}"
@@ -357,6 +359,8 @@ class ExportarTesisPendientesView(BaseMixin, View):
             return response
 
         except Exception as e:
+            import traceback
+            print(traceback.format_exc())
             if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                 # Si es una solicitud AJAX, devolver un error en formato JSON
                 return HttpResponse(

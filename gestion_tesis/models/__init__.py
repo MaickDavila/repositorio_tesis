@@ -16,6 +16,10 @@ from .ocde import OCDE
 from .coleccion import Coleccion
 from .tipo_publicacion import TipoPublicacion
 from .escuela import Escuela
+from .solicitud_tesis import SolicitudTesis
+from .solicitud_historial import SolicitudHistorialEstado, SolicitudObservacion
+from .tesis_historial import TesisHistorialEstado, TesisObservacion
+from .perfil_usuario import PerfilUsuario
 
 __all__ = [
     "Autor",
@@ -37,4 +41,10 @@ __all__ = [
     "Coleccion",
     "TipoPublicacion",
     "Escuela",
+    "SolicitudTesis",
+    "SolicitudHistorialEstado",
+    "SolicitudObservacion",
+    "TesisHistorialEstado",
+    "TesisObservacion",
+    "PerfilUsuario",
 ]

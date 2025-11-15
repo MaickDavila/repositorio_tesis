@@ -1,0 +1,56 @@
+{% load static %}
+{% load role_utils %}
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="{% url 'facultad:dashboard' %}" class="sidebar-brand d-flex align-items-center">
+            <img src="{% static 'img/logo.png' %}" alt="Logo Universidad" class="sidebar-logo">
+            <span class="sidebar-title">Repositorio de Tesis</span>
+        </a>
+        <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{% url 'facultad:dashboard' %}" class="nav-link {% if request.path == '/facultad/dashboard/' %}active{% endif %}">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'solicitudes:lista' %}" class="nav-link {% if '/solicitudes/' in request.path %}active{% endif %}">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Solicitudes</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar">{{ user|user_display_name|slice:":1"|upper }}</div>
+            <div class="user-details">
+                <div class="user-name">{{ user|user_display_name }}</div>
+                <div class="user-role">
+                    {% if user|user_facultad %}
+                        <i class="fas fa-university me-1"></i>{{ user|user_facultad }}
+                    {% else %}
+                        Facultad
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="user-actions">
+            <a href="{% url 'auth:profile' %}" class="btn btn-sm btn-outline-light me-2" title="Mi Perfil">
+                <i class="fas fa-user-cog"></i>
+            </a>
+            <button type="button" class="btn btn-sm btn-outline-light" onclick="document.getElementById('logoutForm').submit();" title="Cerrar Sesión">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+</aside>
+
