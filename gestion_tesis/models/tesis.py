@@ -38,17 +38,18 @@ class Tesis(models.Model):
     disciplina = models.ForeignKey(
         Disciplina, on_delete=models.PROTECT, related_name="tesis"
     )
-    nivel = models.ForeignKey(
-        Nivel, on_delete=models.PROTECT, related_name="tesis")
-    tipo = models.ForeignKey(
-        TipoTesis, on_delete=models.PROTECT, related_name="tesis")
+    nivel = models.ForeignKey(Nivel, on_delete=models.PROTECT, related_name="tesis")
+    tipo = models.ForeignKey(TipoTesis, on_delete=models.PROTECT, related_name="tesis")
+    carrera = models.ForeignKey(
+        Carrera, on_delete=models.PROTECT, related_name="tesis", null=True, blank=True
+    )
     facultad = models.ForeignKey(
         Facultad, on_delete=models.PROTECT, related_name="tesis"
     )
     escuela = models.ForeignKey(
-        Escuela, on_delete=models.PROTECT, related_name="tesis", null=True, blank=True)
-    grado = models.ForeignKey(
-        Grado, on_delete=models.PROTECT, related_name="tesis")
+        Escuela, on_delete=models.PROTECT, related_name="tesis", null=True, blank=True
+    )
+    grado = models.ForeignKey(Grado, on_delete=models.PROTECT, related_name="tesis")
 
     # Archivos
     tesis_pdf = models.FileField(upload_to=tesis_file_path)
@@ -69,7 +70,6 @@ class Tesis(models.Model):
         related_name="tesis_acceso",
         null=True,
         blank=True,
-        default=1,
     )
     licencia = models.ForeignKey(
         Licencia,
@@ -77,7 +77,6 @@ class Tesis(models.Model):
         related_name="tesis_licencia",
         null=True,
         blank=True,
-        default=1,
     )
     tipo_publicacion = models.ForeignKey(
         TipoPublicacion,
@@ -150,7 +149,7 @@ class Tesis(models.Model):
                 estado_anterior=estado_anterior,
                 estado_nuevo=nuevo_estado,
                 usuario=usuario,
-                observacion=observacion
+                observacion=observacion,
             )
 
             return True

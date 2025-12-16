@@ -481,6 +481,14 @@ def main():
     tesis_datos[9]["carrera"] = carreras_obj[7]        # Educación Inicial
     tesis_datos[9]["facultad"] = facultades_obj[5]     # Facultad de Educación
     tesis_datos[9]["grado"] = grados_obj[1]            # Maestro
+
+    # Tesis 11: Cambio Climático - Agronomía
+    tesis_datos[10]["disciplina"] = disciplinas_obj[14] # Edafología
+    tesis_datos[10]["nivel"] = niveles_obj[0]           # Pregrado
+    tesis_datos[10]["tipo"] = tipos_tesis_obj[7]        # Investigación Descriptiva
+    tesis_datos[10]["carrera"] = carreras_obj[21]       # Agronomía
+    tesis_datos[10]["facultad"] = facultades_obj[9]     # Facultad de Agronomía
+    tesis_datos[10]["grado"] = grados_obj[0]            # Bachiller
     
     # Crear las tesis con sus relaciones
     print("Creando tesis...")
