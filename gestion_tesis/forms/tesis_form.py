@@ -112,19 +112,19 @@ class TesisForm(forms.ModelForm):
             ),
             "tesis_pdf": forms.FileInput(
                 attrs={"class": "form-control",
-                       "accept": "application/pdf", "required": True}
+                       "accept": "application/pdf"}
             ),
             "formulario_autorizacion_pdf": forms.FileInput(
                 attrs={"class": "form-control",
-                       "accept": "application/pdf", "required": True}
+                       "accept": "application/pdf"}
             ),
             "constancia_similitud_pdf": forms.FileInput(
                 attrs={"class": "form-control",
-                       "accept": "application/pdf", "required": True}
+                       "accept": "application/pdf"}
             ),
             "acta_conformidad_pdf": forms.FileInput(
                 attrs={"class": "form-control",
-                       "accept": "application/pdf", "required": True}
+                       "accept": "application/pdf"}
             ),
             "estado": forms.Select(attrs={"class": "form-control select2"}),
             "tipo_acceso": forms.Select(
@@ -174,13 +174,29 @@ class TesisForm(forms.ModelForm):
         # mostrar solo los tipos de publicacion que son visibles
         self.fields["tipo_publicacion"].queryset = TipoPublicacion.get_actives()
 
-        # Añadir clases adicionales para los campos de archivo
-        for field_name in [
+        # Configurar campos de archivo
+        pdf_fields = [
             "tesis_pdf",
             "formulario_autorizacion_pdf",
             "constancia_similitud_pdf",
             "acta_conformidad_pdf",
-        ]:
+        ]
+
+        # Si es una edición, los documentos ya cargados no deberían ser obligatorios
+        if self.instance and self.instance.pk:
+            for field_name in pdf_fields:
+                if getattr(self.instance, field_name):
+                    self.fields[field_name].required = False
+                else:
+                    self.fields[field_name].widget.attrs['required'] = True
+        else:
+            # En creación, todos los PDFs son obligatorios
+            for field_name in pdf_fields:
+                self.fields[field_name].required = True
+                self.fields[field_name].widget.attrs['required'] = True
+
+        # Añadir clases adicionales para los campos de archivo
+        for field_name in pdf_fields:
             self.fields[field_name].widget.attrs.update(
                 {"class": "form-control file-upload-input", "data-preview": "true"}
             )

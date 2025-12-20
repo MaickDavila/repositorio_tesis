@@ -1,0 +1,207 @@
+{% extends 'base_admin.html' %}
+{% load static %}
+{% load role_utils %}
+
+{% block title %}Gestión de Usuarios - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid animate__animated animate__fadeIn">
+    <!-- Encabezado de la página -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800">
+                <i class="fas fa-users me-2 text-primary"></i>Gestión de Usuarios
+            </h1>
+            <p class="text-muted small mb-0">Administra los usuarios del sistema y sus permisos.</p>
+        </div>
+        <a href="{% url 'usuarios:crear' %}" class="btn btn-primary shadow-sm hover-elevate">
+            <i class="fas fa-user-plus me-1"></i> Nuevo Usuario
+        </a>
+    </div>
+
+    <!-- Card de Filtros y Búsqueda -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="GET" action="{% url 'usuarios:lista' %}" class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" name="search" class="form-control border-start-0 ps-0" 
+                               placeholder="Buscar por usuario, nombre o correo..." value="{{ search_query }}">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select name="rol" class="form-select">
+                        <option value="">Todos los roles</option>
+                        <option value="admin" {% if rol_filter == 'admin' %}selected{% endif %}>Administrador</option>
+                        <option value="facultad" {% if rol_filter == 'facultad' %}selected{% endif %}>Facultad</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="fas fa-filter me-1"></i> Filtrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Listado de Usuarios -->
+    <div class="card shadow-sm border-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Usuario</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Facultad</th>
+                        <th class="text-center pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in usuarios %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-sm me-3">
+                                    <span class="avatar-title rounded-circle bg-primary-soft text-primary">
+                                        {{ u.username|slice:":1"|upper }}
+                                    </span>
+                                </div>
+                                <div class="fw-bold">{{ u.username }}</div>
+                            </div>
+                        </td>
+                        <td>{{ u.get_full_name|default:"-" }}</td>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            {% with role=u|get_user_role %}
+                                {% if role == 'admin' %}
+                                    <span class="badge bg-danger">Administrador</span>
+                                {% elif role == 'facultad' %}
+                                    <span class="badge bg-info">Facultad</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Sin Rol</span>
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                        <td>
+                            {% if u.perfil.facultad %}
+                                <span class="text-muted small">{{ u.perfil.facultad.nombre }}</span>
+                            {% else %}
+                                <span class="text-muted small">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center pe-4">
+                            <div class="btn-group">
+                                <a href="{% url 'usuarios:editar' u.pk %}" class="btn btn-sm btn-outline-info" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                {% if u != user %}
+                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                        onclick="confirmarEliminacionUsuario('{{ u.pk }}', '{{ u.username }}')" title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <img src="{% static 'img/no-data.svg' %}" alt="No hay datos" style="width: 100px; opacity: 0.5" class="mb-3 d-block mx-auto">
+                            <p class="text-muted">No se encontraron usuarios que coincidan con la búsqueda.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Paginación -->
+        {% if is_paginated %}
+        <div class="card-footer bg-white border-top-0 py-3">
+            {% include 'components/pagination.html' with page_obj=page_obj %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .bg-primary-soft {
+        background-color: rgba(67, 97, 238, 0.1);
+    }
+    .avatar-sm {
+        height: 32px;
+        width: 32px;
+        display: flex;
+        font-size: 0.8rem;
+    }
+    .avatar-title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+    .hover-elevate:hover {
+        transform: translateY(-2px);
+        transition: all 0.2s ease;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function confirmarEliminacionUsuario(id, username) {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: `Vas a eliminar permanentemente al usuario "${username}". Esta acción no se puede deshacer.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`{% url 'usuarios:eliminar' 0 %}`.replace('0', id), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire(
+                            '¡Eliminado!',
+                            data.message,
+                            'success'
+                        ).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire(
+                            'Error',
+                            data.message,
+                            'error'
+                        );
+                    }
+                })
+                .catch(error => {
+                    Swal.fire(
+                        'Error',
+                        'Ocurrió un error al procesar la solicitud.',
+                        'error'
+                    );
+                });
+            }
+        });
+    }
+</script>
+{% endblock %}

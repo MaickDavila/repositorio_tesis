@@ -84,12 +84,14 @@ X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 # Django apps
 DJANGO_APPS = [
+    "daphne",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "channels",
 ]
 
 # Aplicaciones de terceros
@@ -151,6 +153,14 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "repositorio_tesis.wsgi.application"
+ASGI_APPLICATION = "repositorio_tesis.asgi.application"
+
+# Configuración de Channel Layers
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}
 
 
 # Database

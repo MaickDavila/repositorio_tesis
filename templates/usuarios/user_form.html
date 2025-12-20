@@ -1,0 +1,167 @@
+{% extends 'base_admin.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid animate__animated animate__fadeIn">
+    <!-- Breadcrumbs manual (si no usa BaseMixin breadcrumbs) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-0 text-gray-800">
+                        <i class="fas {% if is_create %}fa-user-plus{% else %}fa-user-edit{% endif %} me-2 text-primary"></i>{{ title }}
+                    </h1>
+                    <p class="text-muted small mb-0">{{ subtitle|default:"Completa la información del usuario." }}</p>
+                </div>
+                <a href="{% url 'usuarios:lista' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Volver al listado
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Información del Usuario</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <!-- Nombre de usuario -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.username.id_for_label }}" class="form-label fw-bold">Nombre de usuario</label>
+                                {{ form.username }}
+                                {% if form.username.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.username.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">Único e identificador en el sistema.</div>
+                            </div>
+
+                            <!-- Seleccion de Rol -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.rol.id_for_label }}" class="form-label fw-bold">Rol / Grupo</label>
+                                {{ form.rol }}
+                                {% if form.rol.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.rol.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Nombres -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold">Nombres</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.first_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Apellidos -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold">Apellidos</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.last_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-bold">Correo electrónico</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Facultad (condicional) -->
+                            <div class="col-md-12 mb-3" id="facultad_field_container">
+                                <label for="{{ form.facultad.id_for_label }}" class="form-label fw-bold">Facultad asignada</label>
+                                {{ form.facultad }}
+                                {% if form.facultad.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.facultad.errors.0 }}</div>
+                                {% endif %}
+                                <div class="form-text">{{ form.facultad.help_text }}</div>
+                            </div>
+
+                            {% if is_create %}
+                            <hr class="my-4">
+                            <!-- Contraseñas solo en creación -->
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.password.id_for_label }}" class="form-label fw-bold">Contraseña</label>
+                                {{ form.password }}
+                                {% if form.password.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.password.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.confirm_password.id_for_label }}" class="form-label fw-bold">Confirmar contraseña</label>
+                                {{ form.confirm_password }}
+                                {% if form.confirm_password.errors %}
+                                    <div class="invalid-feedback d-block">{{ form.confirm_password.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-4 d-flex justify-content-end gap-2">
+                            <a href="{% url 'usuarios:lista' %}" class="btn btn-light px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fas fa-save me-1"></i> {{ button_text }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 mb-4 animate__animated animate__fadeInRight">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-info-circle me-2"></i>Información sobre roles</h5>
+                    <div class="list-group list-group-flush mt-3">
+                        <div class="list-group-item px-0">
+                            <h6>Administrador</h6>
+                            <p class="small text-muted mb-0">Tiene acceso completo al panel y puede gestionar todos los recursos del sistema.</p>
+                        </div>
+                        <div class="list-group-item px-0">
+                            <h6>Facultad</h6>
+                            <p class="small text-muted mb-0">Gestiona únicamente las tesis y solicitudes pertenecientes a su facultad asignada.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const rolSelect = document.querySelector('#{{ form.rol.id_for_label }}');
+        const facultadContainer = document.getElementById('facultad_field_container');
+        
+        function toggleFacultadField() {
+            // Buscamos si el texto de la opción seleccionada contiene 'facultad'
+            const selectedText = rolSelect.options[rolSelect.selectedIndex].text.toLowerCase();
+            if (selectedText.includes('facultad')) {
+                facultadContainer.style.display = 'block';
+            } else {
+                facultadContainer.style.display = 'none';
+            }
+        }
+        
+        if (rolSelect) {
+            rolSelect.addEventListener('change', toggleFacultadField);
+            toggleFacultadField(); // Ejecutar al cargar
+        }
+    });
+</script>
+{% endblock %}

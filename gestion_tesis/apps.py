@@ -8,3 +8,4 @@ class GestionTesisConfig(AppConfig):
     def ready(self):
         """Importa las señales cuando la aplicación está lista"""
         import gestion_tesis.signals.tesis_signals  # noqa
+        import gestion_tesis.signals.notification_signals  # noqa

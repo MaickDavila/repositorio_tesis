@@ -20,7 +20,7 @@ def is_facultad(user):
 
 
 @register.filter
-def user_role(user):
+def get_user_role(user):
     """Obtiene el rol del usuario"""
     return role_utils.get_user_role(user)
 
@@ -30,7 +30,7 @@ def user_display_name(user):
     """Obtiene el nombre completo del usuario o el username si no tiene nombre"""
     if not user or not user.is_authenticated:
         return ""
-    
+
     if user.get_full_name():
         return user.get_full_name()
     return user.username
@@ -43,4 +43,3 @@ def user_facultad(user):
     if facultad:
         return facultad.nombre
     return None
-

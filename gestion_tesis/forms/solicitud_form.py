@@ -10,11 +10,11 @@ class SolicitudTesisForm(forms.ModelForm):
     """
     Formulario para crear y editar solicitudes de tesis
     """
-    
+
     class Meta:
         model = SolicitudTesis
-        fields = ['titulo', 'anio_emision', 'facultad', 'tesis_pdf', 
-                  'formulario_autorizacion_pdf', 'constancia_similitud_pdf', 
+        fields = ['titulo', 'anio_emision', 'facultad', 'tesis_pdf',
+                  'formulario_autorizacion_pdf', 'constancia_similitud_pdf',
                   'acta_conformidad_pdf']
         widgets = {
             'titulo': forms.TextInput(attrs={
@@ -37,22 +37,18 @@ class SolicitudTesisForm(forms.ModelForm):
             'tesis_pdf': forms.FileInput(attrs={
                 'class': 'form-control',
                 'accept': 'application/pdf',
-                'required': True
             }),
             'formulario_autorizacion_pdf': forms.FileInput(attrs={
                 'class': 'form-control',
                 'accept': 'application/pdf',
-                'required': True
             }),
             'constancia_similitud_pdf': forms.FileInput(attrs={
                 'class': 'form-control',
                 'accept': 'application/pdf',
-                'required': True
             }),
             'acta_conformidad_pdf': forms.FileInput(attrs={
                 'class': 'form-control',
                 'accept': 'application/pdf',
-                'required': True
             }),
         }
         labels = {
@@ -74,7 +70,7 @@ class SolicitudTesisForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         user = kwargs.pop('user', None)
         super().__init__(*args, **kwargs)
-        
+
         # Si el usuario tiene una facultad asignada, asignarla automáticamente y ocultarla
         if user:
             user_facultad = get_user_facultad(user)
@@ -83,11 +79,31 @@ class SolicitudTesisForm(forms.ModelForm):
                 self.fields['facultad'].initial = user_facultad
                 # Ocultar completamente el campo (se asignará automáticamente)
                 self.fields['facultad'].widget = forms.HiddenInput()
-        
-        # Si es una edición y la solicitud no puede editarse, hacer los campos readonly
+
+        # Si es una edición, los documentos ya cargados no deberían ser obligatorios
+        # y quitamos el atributo 'required' del widget HTML
         if self.instance and self.instance.pk:
+            pdf_fields = [
+                'tesis_pdf', 'formulario_autorizacion_pdf',
+                'constancia_similitud_pdf', 'acta_conformidad_pdf'
+            ]
+            for field_name in pdf_fields:
+                if getattr(self.instance, field_name):
+                    self.fields[field_name].required = False
+                    # Nos aseguramos de que el widget no tenga el atributo HTML required
+                    if 'required' in self.fields[field_name].widget.attrs:
+                        del self.fields[field_name].widget.attrs['required']
+
+            # Si la solicitud no puede editarse por su estado, desactivar todo
             if not self.instance.puede_editarse():
                 for field in self.fields.values():
                     field.widget.attrs['readonly'] = True
                     field.widget.attrs['disabled'] = True
-
+        else:
+            # En creación, forzamos el atributo required en el HTML para los PDFs
+            pdf_fields = [
+                'tesis_pdf', 'formulario_autorizacion_pdf',
+                'constancia_similitud_pdf', 'acta_conformidad_pdf'
+            ]
+            for field_name in pdf_fields:
+                self.fields[field_name].widget.attrs['required'] = True

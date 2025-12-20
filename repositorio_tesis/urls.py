@@ -37,6 +37,7 @@ urlpatterns = [
     path("facultad/", include("gestion_tesis.urls.facultad_urls")),
     path("facultad/solicitudes/", include("gestion_tesis.urls.solicitud_urls")),
     path("solicitudes/", include("gestion_tesis.urls.admin_solicitud_urls")),
+    path("usuarios/", include("gestion_tesis.urls.user_urls")),
 ]
 
 # Configuración para servir archivos estáticos y media durante desarrollo

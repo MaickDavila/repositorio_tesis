@@ -71,6 +71,7 @@
 
                     <form method="post" enctype="multipart/form-data" id="solicitud-form" class="needs-validation" novalidate>
                         {% csrf_token %}
+                        <input type="hidden" name="correccion_detalle" id="id_correccion_detalle">
                         
                         <!-- Información Básica -->
                         <div class="mb-4">
@@ -316,14 +317,71 @@
             });
         });
 
-        // Validación del formulario
+        // Validación y Confirmación del formulario
         const form = document.getElementById('solicitud-form');
         form.addEventListener('submit', function(event) {
             if (!form.checkValidity()) {
                 event.preventDefault();
                 event.stopPropagation();
+                form.classList.add('was-validated');
+                return;
             }
-            form.classList.add('was-validated');
+            
+            event.preventDefault(); // Detener el envío inicial
+            
+            const isUpdate = {% if object %}true{% else %}false{% endif %};
+            const isObserved = {% if object.estado == 'observada' %}true{% else %}false{% endif %};
+            
+            const title = isUpdate ? '¿Actualizar solicitud?' : '¿Enviar nueva solicitud?';
+            let text = isUpdate ? 
+                'Se guardarán los cambios y la solicitud volverá a estado pendiente para revisión.' : 
+                'La solicitud será enviada al administrador para su revisión inicial.';
+
+            const swalOptions = {
+                title: title,
+                text: text,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0d6efd',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, enviar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            };
+
+            if (isObserved) {
+                swalOptions.title = '¿Enviar correcciones?';
+                swalOptions.text = 'Describe brevemente qué cambios realizaste para subsanar las observaciones:';
+                swalOptions.input = 'textarea';
+                swalOptions.inputPlaceholder = 'Ej: Se actualizó el PDF de la tesis con las correcciones del jurado...';
+                swalOptions.inputAttributes = {
+                    'aria-label': 'Descripción de correcciones'
+                };
+                swalOptions.inputValidator = (value) => {
+                    if (!value) {
+                        return '¡Debes explicar qué corregiste!';
+                    }
+                };
+            }
+
+            Swal.fire(swalOptions).then((result) => {
+                if (result.isConfirmed) {
+                    if (isObserved) {
+                        document.getElementById('id_correccion_detalle').value = result.value;
+                    }
+                    
+                    // Mostrar un cargando mientras se suben los archivos
+                    Swal.fire({
+                        title: 'Subiendo documentos...',
+                        html: 'Por favor espera un momento.',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    form.submit();
+                }
+            });
         });
     });
 </script>

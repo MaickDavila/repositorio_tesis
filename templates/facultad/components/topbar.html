@@ -9,7 +9,33 @@
             <h4 class="mb-0">{% block page_title %}Dashboard{% endblock %}</h4>
         </div>
 
-        <div class="topbar-actions">
+        <div class="topbar-actions d-flex align-items-center">
+            <!-- Notificaciones Real-Time -->
+            <div class="dropdown me-3">
+                <button class="btn btn-link text-dark position-relative p-0" type="button" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
+                    <i class="fas fa-bell fa-lg"></i>
+                    <span id="notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.6rem;">
+                        0
+                    </span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="notificationDropdown" style="width: 300px; max-height: 400px; overflow-y: auto;">
+                    <li class="dropdown-header bg-light py-3 border-bottom">
+                        <h6 class="mb-0 text-primary">Notificaciones Recientes</h6>
+                    </li>
+                    <div id="notification-list">
+                        <li class="text-center py-3 text-muted">
+                            <small>No hay notificaciones nuevas</small>
+                        </li>
+                    </div>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-center py-2 text-primary small fw-bold" href="{% url 'solicitudes:lista' %}">
+                            Ver todas las solicitudes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
             <div class="dropdown">
                 <button class="btn btn-link text-dark dropdown-toggle d-flex align-items-center" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                     <div class="user-avatar-small me-2">
