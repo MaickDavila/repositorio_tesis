@@ -420,20 +420,83 @@ textarea.form-control {
 .dropdown-item i {
     width: 1.25rem;
     color: var(--color-primary);
-    margin-right: 0.5rem;
+    margin-right: 0.75rem;
     text-align: center;
     font-size: 1rem;
+    transition: transform 0.2s ease;
 }
 
 .dropdown-item:hover, 
 .dropdown-item:focus {
     background-color: rgba(56, 180, 139, 0.08);
     color: var(--color-primary);
+    padding-left: 1.25rem;
 }
 
 .dropdown-item:hover i, 
 .dropdown-item:focus i {
     color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* Premium Dropdown Styles */
+.dropdown-menu-premium {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem;
+    overflow: hidden;
+    animation: fadeInDown 0.2s ease-out;
+}
+
+.dropdown-header-premium {
+    padding: 1.25rem 1rem;
+    background: linear-gradient(to right, rgba(56, 180, 139, 0.03), transparent);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    margin: -0.5rem -0.5rem 0.5rem -0.5rem;
+}
+
+.dropdown-footer-premium {
+    padding: 0.75rem 1rem;
+    background-color: rgba(56, 180, 139, 0.02);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    margin: 0.5rem -0.5rem -0.5rem -0.5rem;
+}
+
+.notification-item {
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.notification-item:hover {
+    background-color: rgba(56, 180, 139, 0.05);
+}
+
+.user-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .dropdown-divider {

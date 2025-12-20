@@ -46,8 +46,8 @@ class SolicitudListView(SolicitudRequiredMixin, BaseMixin, ListView):
 
     breadcrumbs = [
         {'title': 'Inicio', 'url': reverse_lazy(
-            'facultad:dashboard'), 'icon': 'fa-home'},
-        {'title': 'Solicitudes', 'url': None, 'icon': 'fa-file-alt'}
+            'facultad:dashboard'), 'icon': 'fas fa-home'},
+        {'title': 'Solicitudes', 'url': None, 'icon': 'fas fa-file-alt'}
     ]
 
     def get_queryset(self):
@@ -85,30 +85,14 @@ class SolicitudDetailView(SolicitudRequiredMixin, BaseMixin, DetailView):
     template_name = 'solicitudes/solicitud_detail.html'
     context_object_name = 'solicitud'
 
-    def dispatch(self, request, *args, **kwargs):
-        # Verificar que la solicitud pertenezca a la facultad del usuario
-        solicitud = get_object_or_404(SolicitudTesis, pk=kwargs.get('pk'))
-        user_facultad = get_user_facultad(request.user)
-
-        if not user_facultad:
-            messages.error(
-                request, 'No tienes una facultad asignada. Contacta al administrador para que te asigne una facultad.')
-            return redirect('solicitudes:lista')
-
-        if solicitud.facultad != user_facultad:
-            messages.error(
-                request, 'No tienes permiso para ver esta solicitud. Solo puedes ver solicitudes de tu facultad.')
-            return redirect('solicitudes:lista')
-
-        return super().dispatch(request, *args, **kwargs)
-
     def get_breadcrumbs(self):
+        from django.urls import reverse
         return [
-            {'title': 'Inicio', 'url': reverse_lazy(
-                'facultad:dashboard'), 'icon': 'fa-home'},
-            {'title': 'Solicitudes', 'url': reverse_lazy(
-                'solicitudes:lista'), 'icon': 'fa-file-alt'},
-            {'title': self.object.titulo, 'url': None, 'icon': 'fa-eye'}
+            {'title': 'Inicio', 'url': reverse(
+                'facultad:dashboard'), 'icon': 'fas fa-home'},
+            {'title': 'Mis Solicitudes', 'url': reverse(
+                'solicitudes:lista'), 'icon': 'fas fa-file-alt'},
+            {'title': 'Detalle', 'url': None, 'icon': 'fas fa-eye'}
         ]
 
     def get_context_data(self, **kwargs):
@@ -118,6 +102,7 @@ class SolicitudDetailView(SolicitudRequiredMixin, BaseMixin, DetailView):
         # Obtener observaciones
         context['observaciones'] = self.object.observaciones.all()
         context['observaciones_pendientes'] = self.object.obtener_observaciones_pendientes()
+        context['breadcrumbs'] = self.get_breadcrumbs()
         return context
 
 
@@ -132,10 +117,10 @@ class SolicitudCreateView(SolicitudRequiredMixin, BaseMixin, CreateView):
 
     breadcrumbs = [
         {'title': 'Inicio', 'url': reverse_lazy(
-            'facultad:dashboard'), 'icon': 'fa-home'},
+            'facultad:dashboard'), 'icon': 'fas fa-home'},
         {'title': 'Solicitudes', 'url': reverse_lazy(
-            'solicitudes:lista'), 'icon': 'fa-file-alt'},
-        {'title': 'Nueva Solicitud', 'url': None, 'icon': 'fa-plus'}
+            'solicitudes:lista'), 'icon': 'fas fa-file-alt'},
+        {'title': 'Nueva Solicitud', 'url': None, 'icon': 'fas fa-plus'}
     ]
 
     def get_form_kwargs(self):
@@ -167,11 +152,11 @@ class SolicitudUpdateView(SolicitudRequiredMixin, BaseMixin, UpdateView):
     def get_breadcrumbs(self):
         return [
             {'title': 'Inicio', 'url': reverse_lazy(
-                'facultad:dashboard'), 'icon': 'fa-home'},
+                'facultad:dashboard'), 'icon': 'fas fa-home'},
             {'title': 'Solicitudes', 'url': reverse_lazy(
-                'solicitudes:lista'), 'icon': 'fa-file-alt'},
+                'solicitudes:lista'), 'icon': 'fas fa-file-alt'},
             {'title': f'Editar: {self.object.titulo}',
-                'url': None, 'icon': 'fa-edit'}
+                'url': None, 'icon': 'fas fa-edit'}
         ]
 
     def dispatch(self, request, *args, **kwargs):
@@ -245,10 +230,10 @@ class SolicitudDeleteView(SolicitudRequiredMixin, BaseMixin, DeleteView):
     def get_breadcrumbs(self):
         return [
             {'title': 'Inicio', 'url': reverse_lazy(
-                'facultad:dashboard'), 'icon': 'fa-home'},
+                'facultad:dashboard'), 'icon': 'fas fa-home'},
             {'title': 'Solicitudes', 'url': reverse_lazy(
-                'solicitudes:lista'), 'icon': 'fa-file-alt'},
-            {'title': 'Eliminar Solicitud', 'url': None, 'icon': 'fa-trash'}
+                'solicitudes:lista'), 'icon': 'fas fa-file-alt'},
+            {'title': 'Eliminar Solicitud', 'url': None, 'icon': 'fas fa-trash'}
         ]
 
     def dispatch(self, request, *args, **kwargs):

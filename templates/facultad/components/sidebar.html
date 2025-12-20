@@ -30,15 +30,17 @@
     </nav>
 
     <div class="sidebar-footer">
-        <div class="user-info">
-            <div class="user-avatar">{{ user|user_display_name|slice:":1"|upper }}</div>
-            <div class="user-details">
-                <div class="user-name">{{ user|user_display_name }}</div>
-                <div class="user-role">
+        <div class="user-info mb-0">
+            <div class="user-avatar shadow-sm">
+                {{ user|user_display_name|slice:":1"|upper }}
+            </div>
+            <div class="user-details overflow-hidden">
+                <div class="user-name text-truncate fw-bold">{{ user|user_display_name }}</div>
+                <div class="user-role text-truncate opacity-75">
                     {% if user|user_facultad %}
-                        <i class="fas fa-university me-1"></i>{{ user|user_facultad }}
+                        <i class="fas fa-university me-1 small"></i>{{ user|user_facultad }}
                     {% else %}
-                        Facultad
+                        <i class="fas fa-id-badge me-1 small"></i>Facultad
                     {% endif %}
                 </div>
             </div>

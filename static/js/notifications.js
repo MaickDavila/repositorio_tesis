@@ -11,9 +11,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const badge = document.getElementById('notification-badge');
     const list = document.getElementById('notification-list');
 
+
     socket.onmessage = function(e) {
         const data = JSON.parse(e.data);
         console.log('Mensaje recibido:', data);
+
 
         if (data.type === 'new_solicitud') {
             handleNewSolicitud(data);

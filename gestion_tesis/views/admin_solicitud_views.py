@@ -20,9 +20,11 @@ class AdminRequiredMixin(LoginRequiredMixin):
     """
     Mixin que verifica que el usuario tenga el rol de admin
     """
+
     def dispatch(self, request, *args, **kwargs):
         if not is_admin(request.user):
-            raise PermissionDenied("Solo los administradores pueden acceder a esta sección.")
+            raise PermissionDenied(
+                "Solo los administradores pueden acceder a esta sección.")
         return super().dispatch(request, *args, **kwargs)
 
 
@@ -36,34 +38,35 @@ class AdminSolicitudListView(AdminRequiredMixin, BaseMixin, ListView):
     paginate_by = 15
 
     breadcrumbs = [
-        {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
-        {'title': 'Solicitudes', 'url': None, 'icon': 'fa-file-alt'}
+        {'title': 'Inicio', 'url': reverse_lazy(
+            'home'), 'icon': 'fas fa-home'},
+        {'title': 'Solicitudes', 'url': None, 'icon': 'fas fa-file-alt'}
     ]
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        
+
         # Filtrar por estado si se proporciona
         estado = self.request.GET.get('estado', '')
         if estado and estado in ['pendiente', 'aprobada', 'observada', 'rechazada']:
             queryset = queryset.filter(estado=estado)
-        
+
         # Filtrar por facultad si se proporciona
         facultad_id = self.request.GET.get('facultad', '')
         if facultad_id:
             queryset = queryset.filter(facultad_id=facultad_id)
-        
+
         # Filtrar por búsqueda si se proporciona
         search = self.request.GET.get('search', '')
         if search:
             queryset = queryset.filter(titulo__icontains=search)
-        
+
         return queryset.order_by('-fecha_creacion')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         from gestion_tesis.models import Facultad
-        
+
         context['estado_filter'] = self.request.GET.get('estado', '')
         context['facultad_filter'] = self.request.GET.get('facultad', '')
         context['search_query'] = self.request.GET.get('search', '')
@@ -81,9 +84,11 @@ class AdminSolicitudDetailView(AdminRequiredMixin, BaseMixin, DetailView):
 
     def get_breadcrumbs(self):
         return [
-            {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
-            {'title': 'Solicitudes', 'url': reverse_lazy('admin_solicitudes:lista'), 'icon': 'fa-file-alt'},
-            {'title': self.object.titulo, 'url': None, 'icon': 'fa-eye'}
+            {'title': 'Inicio', 'url': reverse_lazy(
+                'home'), 'icon': 'fas fa-home'},
+            {'title': 'Solicitudes', 'url': reverse_lazy(
+                'admin_solicitudes:lista'), 'icon': 'fas fa-file-alt'},
+            {'title': self.object.titulo, 'url': None, 'icon': 'fas fa-eye'}
         ]
 
     def get_context_data(self, **kwargs):
@@ -94,8 +99,10 @@ class AdminSolicitudDetailView(AdminRequiredMixin, BaseMixin, DetailView):
         context['observaciones'] = self.object.observaciones.all()
         context['observaciones_pendientes'] = self.object.obtener_observaciones_pendientes()
         # Formularios
-        context['cambiar_estado_form'] = CambiarEstadoSolicitudForm(estado_actual=self.object.estado)
+        context['cambiar_estado_form'] = CambiarEstadoSolicitudForm(
+            estado_actual=self.object.estado)
         context['observacion_form'] = SolicitudObservacionForm()
+        context['breadcrumbs'] = self.get_breadcrumbs()
         return context
 
 
@@ -103,25 +110,29 @@ class CambiarEstadoSolicitudView(AdminRequiredMixin, View):
     """
     Vista para cambiar el estado de una solicitud
     """
+
     def post(self, request, pk):
         solicitud = get_object_or_404(SolicitudTesis, pk=pk)
-        form = CambiarEstadoSolicitudForm(request.POST, estado_actual=solicitud.estado)
-        
+        form = CambiarEstadoSolicitudForm(
+            request.POST, estado_actual=solicitud.estado)
+
         if form.is_valid():
             nuevo_estado = form.cleaned_data['nuevo_estado']
             observacion = form.cleaned_data.get('observacion', '')
-            
+
             # Cambiar el estado
             solicitud.cambiar_estado(
                 nuevo_estado=nuevo_estado,
                 usuario=request.user,
                 observacion=observacion
             )
-            
-            messages.success(request, f'Solicitud {solicitud.get_estado_display().lower()} exitosamente.')
+
+            messages.success(
+                request, f'Solicitud {solicitud.get_estado_display().lower()} exitosamente.')
         else:
-            messages.error(request, 'Error al cambiar el estado de la solicitud.')
-        
+            messages.error(
+                request, 'Error al cambiar el estado de la solicitud.')
+
         return redirect('admin_solicitudes:detalle', pk=solicitud.pk)
 
 
@@ -129,20 +140,21 @@ class CrearObservacionSolicitudView(AdminRequiredMixin, View):
     """
     Vista para crear una observación sobre una solicitud
     """
+
     def post(self, request, pk):
         solicitud = get_object_or_404(SolicitudTesis, pk=pk)
         form = SolicitudObservacionForm(request.POST)
-        
+
         if form.is_valid():
             observacion = form.save(commit=False)
             observacion.solicitud = solicitud
             observacion.usuario = request.user
             observacion.save()
-            
+
             messages.success(request, 'Observación creada exitosamente.')
         else:
             messages.error(request, 'Error al crear la observación.')
-        
+
         return redirect('admin_solicitudes:detalle', pk=solicitud.pk)
 
 
@@ -150,13 +162,15 @@ class ResolverObservacionSolicitudView(AdminRequiredMixin, View):
     """
     Vista para marcar una observación como resuelta
     """
+
     def post(self, request, pk, observacion_id):
         solicitud = get_object_or_404(SolicitudTesis, pk=pk)
-        observacion = get_object_or_404(solicitud.observaciones, pk=observacion_id)
-        
+        observacion = get_object_or_404(
+            solicitud.observaciones, pk=observacion_id)
+
         observacion.marcar_como_resuelta(usuario_resolucion=request.user)
         messages.success(request, 'Observación marcada como resuelta.')
-        
+
         return redirect('admin_solicitudes:detalle', pk=solicitud.pk)
 
 
@@ -164,21 +178,23 @@ class CambiarEstadoSolicitudAjaxView(AdminRequiredMixin, View):
     """
     Vista AJAX para cambiar el estado de una solicitud
     """
+
     def post(self, request, pk):
         solicitud = get_object_or_404(SolicitudTesis, pk=pk)
-        form = CambiarEstadoSolicitudForm(request.POST, estado_actual=solicitud.estado)
-        
+        form = CambiarEstadoSolicitudForm(
+            request.POST, estado_actual=solicitud.estado)
+
         if form.is_valid():
             nuevo_estado = form.cleaned_data['nuevo_estado']
             observacion = form.cleaned_data.get('observacion', '')
-            
+
             # Cambiar el estado
             solicitud.cambiar_estado(
                 nuevo_estado=nuevo_estado,
                 usuario=request.user,
                 observacion=observacion
             )
-            
+
             return JsonResponse({
                 'success': True,
                 'message': f'Solicitud {solicitud.get_estado_display().lower()} exitosamente.',
@@ -191,4 +207,3 @@ class CambiarEstadoSolicitudAjaxView(AdminRequiredMixin, View):
                 'message': 'Error al cambiar el estado de la solicitud.',
                 'errors': form.errors
             }, status=400)
-

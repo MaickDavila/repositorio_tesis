@@ -1,21 +1,32 @@
-{% if breadcrumbs %}
-<nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb p-3 bg-white rounded">
-        {% for breadcrumb in breadcrumbs %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-transparent p-0 mb-3 border-0 shadow-none" style="font-size: 0.85rem;">
+        {% for item in breadcrumbs %}
             {% if forloop.last %}
-                <li class="breadcrumb-item active" aria-current="page">
-                    <i class="fas {% if breadcrumb.icon %}{{ breadcrumb.icon }}{% else %}fa-file-alt{% endif %} text-primary me-1"></i>
-                    {{ breadcrumb.title }}
+                <li class="breadcrumb-item active text-slate-500 fw-medium" aria-current="page">
+                    {% if item.icon %}<i class="{{ item.icon }} me-1"></i>{% endif %}
+                    {{ item.title }}
                 </li>
             {% else %}
                 <li class="breadcrumb-item">
-                    <a href="{{ breadcrumb.url }}" class="text-decoration-none">
-                        <i class="fas {% if breadcrumb.icon %}{{ breadcrumb.icon }}{% else %}fa-link{% endif %} text-primary me-1"></i>
-                        {{ breadcrumb.title }}
+                    <a href="{{ item.url }}" class="text-slate-400 text-decoration-none hover-primary transition-all">
+                        {% if item.icon %}<i class="{{ item.icon }} me-1"></i>{% endif %}
+                        {{ item.title }}
                     </a>
                 </li>
             {% endif %}
         {% endfor %}
     </ol>
 </nav>
-{% endif %}
+
+<style>
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "\f105";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        color: #cbd5e1;
+        font-size: 0.75rem;
+    }
+    .hover-primary:hover {
+        color: #3b82f6 !important;
+    }
+</style>

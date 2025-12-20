@@ -12,67 +12,65 @@
         <div class="topbar-actions d-flex align-items-center">
             <!-- Notificaciones Real-Time -->
             <div class="dropdown me-3">
-                <button class="btn btn-link text-dark position-relative p-0" type="button" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
-                    <i class="fas fa-bell fa-lg"></i>
-                    <span id="notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.6rem;">
+                <button class="btn btn-link text-dark position-relative p-0 border-0 shadow-none" type="button" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="text-decoration: none;">
+                    <i class="fas fa-bell fa-lg text-muted"></i>
+                    <span id="notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.6rem; border: 2px solid white;">
                         0
                     </span>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="notificationDropdown" style="width: 300px; max-height: 400px; overflow-y: auto;">
-                    <li class="dropdown-header bg-light py-3 border-bottom">
-                        <h6 class="mb-0 text-primary">Notificaciones Recientes</h6>
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-premium border-0" aria-labelledby="notificationDropdown" style="width: 320px; max-height: 480px; overflow-y: auto;">
+                    <li class="dropdown-header-premium">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h6 class="mb-0 fw-bold text-dark">Notificaciones</h6>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2">Nuevas</span>
+                        </div>
                     </li>
-                    <div id="notification-list">
-                        <li class="text-center py-3 text-muted">
+                    <div id="notification-list" class="px-2">
+                        <li class="text-center py-4 text-muted">
+                            <div class="mb-2"><i class="fas fa-bell-slash fa-2x opacity-25"></i></div>
                             <small>No hay notificaciones nuevas</small>
                         </li>
                     </div>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <a class="dropdown-item text-center py-2 text-primary small fw-bold" href="{% url 'admin_solicitudes:lista' %}">
-                            Ver todas las solicitudes
+                    <li class="dropdown-footer-premium text-center">
+                        <a class="text-primary small fw-semibold text-decoration-none d-block py-1" href="{% url 'admin_solicitudes:lista' %}">
+                            Ver todas las solicitudes <i class="fas fa-arrow-right ms-1 small"></i>
                         </a>
                     </li>
                 </ul>
             </div>
 
             <div class="dropdown">
-                <button class="btn btn-link text-dark dropdown-toggle d-flex align-items-center" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <div class="user-avatar-small me-2">
+                <button class="btn btn-link text-dark dropdown-toggle d-flex align-items-center border-0 shadow-none p-0" type="button" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar-small me-2 shadow-sm">
                         {{ user|user_display_name|slice:":1"|upper }}
                     </div>
-                    <span class="d-none d-md-inline">
+                    <span class="d-none d-md-inline fw-semibold small text-dark">
                         {{ user|user_display_name }}
                     </span>
                 </button>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuDropdown">
-                    <li class="px-3 py-2">
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-premium border-0" aria-labelledby="userMenuDropdown" style="min-width: 240px;">
+                    <li class="dropdown-header-premium">
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center user-avatar-small" style="width: 40px; height: 40px; font-size: 1.2rem;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center bg-primary text-white fw-bold" style="width: 48px; height: 48px; font-size: 1.4rem; box-shadow: 0 4px 12px rgba(56, 180, 139, 0.3);">
                                     {{ user|user_display_name|slice:":1"|upper }}
                                 </div>
                             </div>
-                            <div class="flex-grow-1 ms-2">
-                                <div class="fw-bold">{{ user|user_display_name }}</div>
-                                <small class="text-muted">
-                                    <i class="fas fa-user-shield me-1"></i>Administrador
+                            <div class="flex-grow-1 ms-3">
+                                <div class="fw-bold text-dark lh-1 mb-1">{{ user|user_display_name }}</div>
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    <i class="fas fa-user-shield me-1 text-primary"></i>Administrador
                                 </small>
                             </div>
                         </div>
                     </li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <a class="dropdown-item" href="{% url 'auth:profile' %}">
-                            <i class="fas fa-user-cog me-2"></i>Mi Perfil
-                        </a>
-                    </li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <a class="dropdown-item" href="#" onclick="document.getElementById('logoutForm').submit(); return false;">
-                            <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
-                        </a>
-                    </li>
+                    <div class="px-2 pb-2">
+                        <li>
+                            <a class="dropdown-item rounded-3 py-2" href="#" onclick="document.getElementById('logoutForm').submit(); return false;">
+                                <i class="fas fa-sign-out-alt me-2 text-danger"></i>Cerrar Sesión
+                            </a>
+                        </li>
+                    </div>
                 </ul>
             </div>
         </div>
