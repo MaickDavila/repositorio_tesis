@@ -11,20 +11,23 @@ from django.core.exceptions import PermissionDenied
 from django.http import JsonResponse
 
 from gestion_tesis.models import SolicitudTesis
-from gestion_tesis.forms.solicitud_estado_form import CambiarEstadoSolicitudForm, SolicitudObservacionForm
+from gestion_tesis.forms.solicitud_estado_form import (
+    CambiarEstadoSolicitudForm, SolicitudObservacionForm
+)
+from gestion_tesis.forms.recepcion_form import RecepcionCambiarEstadoForm
 from gestion_tesis.mixins import BaseMixin
-from gestion_tesis.utils.role_utils import is_admin
+from gestion_tesis.utils.role_utils import is_admin, is_recepcion
 
 
 class AdminRequiredMixin(LoginRequiredMixin):
     """
-    Mixin que verifica que el usuario tenga el rol de admin
+    Mixin que verifica que el usuario tenga el rol de admin o recepción
     """
 
     def dispatch(self, request, *args, **kwargs):
-        if not is_admin(request.user):
+        if not (is_admin(request.user) or is_recepcion(request.user)):
             raise PermissionDenied(
-                "Solo los administradores pueden acceder a esta sección.")
+                "Solo los administradores y recepción pueden acceder a esta sección.")
         return super().dispatch(request, *args, **kwargs)
 
 
@@ -48,7 +51,8 @@ class AdminSolicitudListView(AdminRequiredMixin, BaseMixin, ListView):
 
         # Filtrar por estado si se proporciona
         estado = self.request.GET.get('estado', '')
-        if estado and estado in ['pendiente', 'aprobada', 'observada', 'rechazada']:
+        if estado and estado in [
+                'pendiente', 'recepcionado', 'aprobada', 'observada']:
             queryset = queryset.filter(estado=estado)
 
         # Filtrar por facultad si se proporciona
@@ -97,10 +101,22 @@ class AdminSolicitudDetailView(AdminRequiredMixin, BaseMixin, DetailView):
         context['historial'] = self.object.historial_estados.all()[:10]
         # Obtener observaciones
         context['observaciones'] = self.object.observaciones.all()
-        context['observaciones_pendientes'] = self.object.obtener_observaciones_pendientes()
-        # Formularios
-        context['cambiar_estado_form'] = CambiarEstadoSolicitudForm(
-            estado_actual=self.object.estado)
+        context['observaciones_pendientes'] = (
+            self.object.obtener_observaciones_pendientes()
+        )
+
+        # Formularios según el rol
+        if is_recepcion(self.request.user):
+            # Formulario específico para recepción
+            context['recepcion_form'] = RecepcionCambiarEstadoForm(
+                estado_actual=self.object.estado
+            )
+        else:
+            # Formulario completo para admin
+            context['cambiar_estado_form'] = CambiarEstadoSolicitudForm(
+                estado_actual=self.object.estado
+            )
+
         context['observacion_form'] = SolicitudObservacionForm()
         context['breadcrumbs'] = self.get_breadcrumbs()
         return context
@@ -143,13 +159,30 @@ class CrearObservacionSolicitudView(AdminRequiredMixin, View):
 
     def post(self, request, pk):
         solicitud = get_object_or_404(SolicitudTesis, pk=pk)
-        form = SolicitudObservacionForm(request.POST)
+        form = SolicitudObservacionForm(request.POST, request.FILES)
 
         if form.is_valid():
             observacion = form.save(commit=False)
             observacion.solicitud = solicitud
             observacion.usuario = request.user
             observacion.save()
+
+            # Guardar las capturas de pantalla si se proporcionaron
+            from gestion_tesis.models import SolicitudObservacionCaptura
+
+            capturas = []
+            for i in range(1, 4):
+                captura_field = form.cleaned_data.get(f'captura_{i}')
+                if captura_field:
+                    capturas.append(captura_field)
+
+            # Guardar las capturas con orden
+            for orden, captura_file in enumerate(capturas):
+                SolicitudObservacionCaptura.objects.create(
+                    observacion=observacion,
+                    imagen=captura_file,
+                    orden=orden
+                )
 
             messages.success(request, 'Observación creada exitosamente.')
         else:

@@ -52,16 +52,17 @@ class FacultadDashboardView(FacultadRequiredMixin, BaseMixin, TemplateView):
         context['stats'] = {
             'total': solicitudes_queryset.count(),
             'pendientes': solicitudes_queryset.filter(estado='pendiente').count(),
+            'recepcionadas': solicitudes_queryset.filter(estado='recepcionado').count(),
             'aprobadas': solicitudes_queryset.filter(estado='aprobada').count(),
             'observadas': solicitudes_queryset.filter(estado='observada').count(),
-            'rechazadas': solicitudes_queryset.filter(estado='rechazada').count(),
         }
 
         # Obtener el filtro de estado de la URL
         estado_filter = self.request.GET.get('estado', '')
 
         # Filtrar solicitudes según el estado seleccionado
-        if estado_filter and estado_filter in ['pendiente', 'aprobada', 'observada', 'rechazada']:
+        if estado_filter and estado_filter in [
+                'pendiente', 'recepcionado', 'aprobada', 'observada']:
             solicitudes_filtradas = solicitudes_queryset.filter(
                 estado=estado_filter)
             context['estado_actual'] = estado_filter
@@ -87,7 +88,8 @@ class FacultadProfileView(FacultadRequiredMixin, BaseMixin, View):
     template_name = 'facultad/profile.html'
     
     breadcrumbs = [
-        {'title': 'Dashboard', 'url': reverse_lazy('facultad:dashboard'), 'icon': 'fa-tachometer-alt'},
+        {'title': 'Dashboard', 'url': reverse_lazy(
+            'facultad:dashboard'), 'icon': 'fa-tachometer-alt'},
         {'title': 'Mi Perfil', 'url': None, 'icon': 'fa-user-circle'}
     ]
     
@@ -124,24 +126,29 @@ class FacultadProfileView(FacultadRequiredMixin, BaseMixin, View):
             profile_form = UserProfileForm(request.POST, instance=request.user)
             if profile_form.is_valid():
                 profile_form.save()
-                messages.success(request, 'Tu perfil ha sido actualizado con éxito.')
+                messages.success(
+                    request, 'Tu perfil ha sido actualizado con éxito.')
                 return redirect('facultad:profile')
             else:
                 active_tab = 'perfil'
-                messages.error(request, 'Por favor corrige los errores en el formulario.')
+                messages.error(
+                    request, 'Por favor corrige los errores en el formulario.')
         
         elif 'password_submit' in request.POST:
             # Formulario de cambio de contraseña enviado
-            password_form = CustomPasswordChangeForm(user=request.user, data=request.POST)
+            password_form = CustomPasswordChangeForm(
+                user=request.user, data=request.POST)
             if password_form.is_valid():
                 user = password_form.save()
                 # Mantener la sesión activa después del cambio de contraseña
                 update_session_auth_hash(request, user)
-                messages.success(request, 'Tu contraseña ha sido actualizada con éxito.')
+                messages.success(
+                    request, 'Tu contraseña ha sido actualizada con éxito.')
                 return redirect('facultad:profile')
             else:
                 active_tab = 'password'
-                messages.error(request, 'Por favor corrige los errores en el formulario.')
+                messages.error(
+                    request, 'Por favor corrige los errores en el formulario.')
         
         context = self.get_context_data()
         context.update({

@@ -1,7 +1,9 @@
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.core.exceptions import ValidationError
-from gestion_tesis.models import Facultad, TipoTesis, Autor, Asesor, Jurado
+from gestion_tesis.models import (
+    Facultad, TipoTesis, Autor, Asesor, Jurado, PalabraClave
+)
 import json
 
 
@@ -138,6 +140,45 @@ def crear_jurado(request):
             {
                 "status": "success",
                 "jurado": {"id": jurado.id, "nombre_completo": jurado.nombre_completo},
+            }
+        )
+    except Exception as e:
+        return JsonResponse({"status": "error", "message": str(e)}, status=400)
+
+
+@require_http_methods(["POST"])
+def crear_palabra_clave(request):
+    try:
+        data = json.loads(request.body)
+        nombre = data.get("nombre")
+        descripcion = data.get("descripcion", "")
+
+        if not nombre:
+            return JsonResponse(
+                {"status": "error", "message": "El nombre es requerido"},
+                status=400,
+            )
+
+        # Verificar si ya existe una palabra clave con ese nombre
+        if PalabraClave.objects.filter(nombre__iexact=nombre).exists():
+            return JsonResponse(
+                {
+                    "status": "error",
+                    "message": f"Ya existe una palabra clave con el nombre '{nombre}'"
+                },
+                status=400,
+            )
+
+        palabra_clave = PalabraClave.objects.create(
+            nombre=nombre, descripcion=descripcion if descripcion else None
+        )
+        return JsonResponse(
+            {
+                "status": "success",
+                "palabra_clave": {
+                    "id": palabra_clave.id,
+                    "nombre": palabra_clave.nombre
+                },
             }
         )
     except Exception as e:

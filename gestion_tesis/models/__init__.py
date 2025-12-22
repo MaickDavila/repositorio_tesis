@@ -8,6 +8,7 @@ from .carrera import Carrera
 from .facultad import Facultad
 from .grado import Grado
 from .tesis import Tesis
+from .palabra_clave import PalabraClave
 from .resumen import Resumen
 from .exportacion import Exportacion, TesisExportada
 from .tipo_acceso_tesis import TipoAccesoTesis
@@ -17,7 +18,11 @@ from .coleccion import Coleccion
 from .tipo_publicacion import TipoPublicacion
 from .escuela import Escuela
 from .solicitud_tesis import SolicitudTesis
-from .solicitud_historial import SolicitudHistorialEstado, SolicitudObservacion
+from .solicitud_historial import (
+    SolicitudHistorialEstado,
+    SolicitudObservacion,
+    SolicitudObservacionCaptura
+)
 from .tesis_historial import TesisHistorialEstado, TesisObservacion
 from .perfil_usuario import PerfilUsuario
 
@@ -44,7 +49,9 @@ __all__ = [
     "SolicitudTesis",
     "SolicitudHistorialEstado",
     "SolicitudObservacion",
+    "SolicitudObservacionCaptura",
     "TesisHistorialEstado",
     "TesisObservacion",
     "PerfilUsuario",
+    "PalabraClave",
 ]

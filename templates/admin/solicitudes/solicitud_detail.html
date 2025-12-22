@@ -1,5 +1,7 @@
 {% extends 'base_admin.html' %}
 {% load static %}
+{% load estado_utils %}
+{% load role_utils %}
 
 {% block title %}{{ solicitud.titulo }} | Administración{% endblock %}
 
@@ -7,6 +9,66 @@
 
 {% block extra_css %}
 <style>
+    .img-thumbnail {
+        transition: transform 0.2s;
+    }
+    .img-thumbnail:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    /* Estilos para el área de capturas */
+    #capturas-container {
+        border: 2px dashed #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+    
+    #capturas-container.has-capturas {
+        border-color: #17a2b8;
+        background-color: #e7f3f5;
+        border-style: solid;
+    }
+    
+    #capturas-container:hover {
+        border-color: #17a2b8;
+    }
+    
+    #btn-agregar-captura {
+        transition: all 0.3s;
+    }
+    
+    #btn-agregar-captura:hover {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+    }
+    
+    #btn-agregar-captura:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    /* Estilos para previews de capturas */
+    #capturas-previews .col-4 {
+        margin-bottom: 0.5rem;
+    }
+    
+    #capturas-previews .position-relative {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    #capturas-previews .img-thumbnail {
+        border: 2px solid #dee2e6;
+    }
+    
+    #capturas-previews .btn-danger {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
     /* Estilos generales de limpieza */
     .card {
         border: none;
@@ -34,9 +96,9 @@
         letter-spacing: 0.5px;
     }
     .status-pendiente { background-color: #fef3c7; color: #92400e; }
+    .status-recepcionado { background-color: #dbeafe; color: #1e40af; }
     .status-aprobada { background-color: #dcfce7; color: #166534; }
     .status-observada { background-color: #fee2e2; color: #991b1b; }
-    .status-rechazada { background-color: #f1f5f9; color: #475569; }
 
     /* Timeline unificado */
     .activity-timeline {
@@ -150,9 +212,7 @@
             <div class="card shadow-sm mb-4">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5><i class="fas fa-file-invoice me-2 text-primary"></i>Expediente de Tesis</h5>
-                    <span class="status-badge status-{{ solicitud.estado }}">
-                        {{ solicitud.get_estado_display }}
-                    </span>
+                    {% estado_badge solicitud.estado %}
                 </div>
                 
                 <div class="card-body p-0">
@@ -162,7 +222,7 @@
                             <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button">Información General</button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link" id="docs-tab" data-bs-toggle="tab" data-bs-target="#docs" type="button">Documentación ({{ 4 }})</button>
+                            <button class="nav-link" id="docs-tab" data-bs-toggle="tab" data-bs-target="#docs" type="button">Documentación ({{ solicitud.contar_documentos }})</button>
                         </li>
                     </ul>
 
@@ -253,6 +313,34 @@
                                     </div>
                                 </div>
                                 {% endif %}
+
+                                {% if solicitud.dni_pdf %}
+                                <div class="document-item">
+                                    <div class="document-icon"><i class="fas fa-id-card fa-lg"></i></div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0 fw-bold">DNI</h6>
+                                        <small class="text-muted">Documento de identidad .pdf</small>
+                                    </div>
+                                    <div class="actions">
+                                        <a href="{{ solicitud.dni_pdf.url }}" target="_blank" class="btn btn-icon btn-light btn-sm"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="{{ solicitud.dni_pdf.url }}" download class="btn btn-icon btn-primary btn-sm ms-1"><i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% if solicitud.oficio_pdf %}
+                                <div class="document-item">
+                                    <div class="document-icon"><i class="fas fa-file-alt fa-lg"></i></div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0 fw-bold">Oficio</h6>
+                                        <small class="text-muted">Oficio .pdf</small>
+                                    </div>
+                                    <div class="actions">
+                                        <a href="{{ solicitud.oficio_pdf.url }}" target="_blank" class="btn btn-icon btn-light btn-sm"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="{{ solicitud.oficio_pdf.url }}" download class="btn btn-icon btn-primary btn-sm ms-1"><i class="fas fa-download"></i></a>
+                                    </div>
+                                </div>
+                                {% endif %}
                             </div>
                         </div>
                     </div>
@@ -300,6 +388,46 @@
             <!-- Panel de Control Principal -->
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
+                    {% if user|is_recepcion %}
+                        <!-- Formulario para Recepción -->
+                        <h5 class="card-title fw-bold mb-3">
+                            <i class="fas fa-inbox me-2 text-info"></i>Revisión de Recepción
+                        </h5>
+                        <p class="text-muted small mb-4">
+                            {% if solicitud.estado == 'pendiente' %}
+                                Puede dar visto bueno o marcar como observada.
+                            {% else %}
+                                Esta solicitud ya fue procesada. Solo puede ver los detalles.
+                            {% endif %}
+                        </p>
+                        
+                        {% if solicitud.estado == 'pendiente' %}
+                        <form id="cambiarEstadoForm" method="post" action="{% url 'admin_solicitudes:cambiar_estado' solicitud.pk %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Acción</label>
+                                {{ recepcion_form.nuevo_estado }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Observación (opcional)</label>
+                                {{ recepcion_form.observacion }}
+                                <small class="form-text text-muted">
+                                    Recomendado si marca como observada
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="fas fa-check-circle me-2"></i>Aplicar Acción
+                            </button>
+                        </form>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Esta solicitud está en estado: 
+                            <strong>{{ solicitud.get_estado_display }}</strong>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <!-- Formulario para Admin -->
                     <h5 class="card-title fw-bold mb-3">Acciones de Revisión</h5>
                     <p class="text-muted small mb-4">Selecciona el siguiente estado para este expediente.</p>
                     
@@ -316,23 +444,48 @@
                             <i class="fas fa-save me-2"></i>Aplicar Cambio
                         </button>
                     </form>
+                    {% endif %}
                 </div>
             </div>
 
-            <!-- Panel de Control Panel de Observaciones Específicas -->
+            <!-- Panel de Observaciones Específicas -->
+            {% if not user|is_recepcion %}
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title fw-bold mb-3">Observaciones Pendientes</h5>
                     
                     {% if observaciones_pendientes %}
                         {% for obs in observaciones_pendientes %}
-                        <div class="alert alert-warning border-0 small mb-2 p-2">
-                            <div class="d-flex justify-content-between">
+                        <div class="alert alert-warning border-0 small mb-3 p-3">
+                            <div class="d-flex justify-content-between mb-2">
                                 <strong>{{ obs.titulo }}</strong>
                                 <span class="badge bg-warning text-dark">{{ obs.get_tipo_display }}</span>
                             </div>
-                            <p class="mb-1">{{ obs.description|truncatechars:50 }}</p>
-                            <form method="post" action="{% url 'admin_solicitudes:resolver_observacion' solicitud.pk obs.id %}" class="text-end">
+                            <p class="mb-2">{{ obs.descripcion|truncatechars:100 }}</p>
+                            
+                            {% if obs.capturas.exists %}
+                            <div class="mt-2 mb-2">
+                                <small class="text-muted d-block mb-2">
+                                    <i class="fas fa-image me-1"></i>Capturas de pantalla ({{ obs.capturas.count }}):
+                                </small>
+                                <div class="row g-2">
+                                    {% for captura in obs.capturas.all %}
+                                    <div class="col-4">
+                                        <a href="{{ captura.imagen.url }}" 
+                                           class="preview-captura-stored d-block"
+                                           onclick="showCapturaPreview('captura-stored-{{ obs.id }}-{{ forloop.counter }}', '{{ captura.imagen.url }}', 'Captura {{ forloop.counter }}'); return false;">
+                                            <img src="{{ captura.imagen.url }}" 
+                                                 alt="Captura {{ forloop.counter }}" 
+                                                 class="img-thumbnail w-100"
+                                                 style="max-height: 80px; object-fit: cover; cursor: pointer;">
+                                        </a>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <form method="post" action="{% url 'admin_solicitudes:resolver_observacion' solicitud.pk obs.id %}" class="text-end mt-2">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-link btn-sm p-0 text-success text-decoration-none fw-bold">Resolver</button>
                             </form>
@@ -349,11 +502,13 @@
                     </button>
                 </div>
             </div>
+            {% endif %}
         </div>
     </div>
 </div>
 
-<!-- Modal para Nueva Observación -->
+<!-- Modal para Nueva Observación (Solo para Admin) -->
+{% if not user|is_recepcion %}
 <div class="modal fade" id="newObservationModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content border-0 shadow">
@@ -361,7 +516,7 @@
                 <h5 class="modal-title fw-bold">Crear Nueva Observación</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form method="post" action="{% url 'admin_solicitudes:crear_observacion' solicitud.pk %}">
+            <form method="post" action="{% url 'admin_solicitudes:crear_observacion' solicitud.pk %}" enctype="multipart/form-data">
                 <div class="modal-body">
                     {% csrf_token %}
                     <div class="mb-3">
@@ -376,6 +531,48 @@
                         <label class="form-label fw-bold small">Detalle completo</label>
                         {{ observacion_form.descripcion }}
                     </div>
+                    
+                    <hr class="my-3">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">
+                            <i class="fas fa-image me-1"></i>Capturas de Pantalla (Opcional)
+                        </label>
+                        <p class="text-muted small mb-3">Puedes agregar hasta 3 capturas de pantalla para evidenciar la observación</p>
+                        
+                        <!-- Área de carga de imágenes mejorada -->
+                        <div id="capturas-container" class="mb-3">
+                            <!-- Previews de imágenes subidas -->
+                            <div id="capturas-previews" class="row g-2 mb-3"></div>
+                            
+                            <!-- Botón para agregar captura (se actualiza dinámicamente) -->
+                            <div id="agregar-captura-container">
+                                <button type="button" 
+                                        id="btn-agregar-captura" 
+                                        class="btn btn-outline-secondary btn-sm w-100"
+                                        onclick="document.getElementById('captura-input-hidden').click()">
+                                    <i class="fas fa-plus-circle me-2"></i>Agregar Captura de Pantalla
+                                </button>
+                                <small class="text-muted d-block mt-2 text-center">
+                                    <span id="contador-capturas">0</span> / 3 capturas
+                                </small>
+                            </div>
+                            
+                            <!-- Input oculto para seleccionar archivo -->
+                            <input type="file" 
+                                   id="captura-input-hidden" 
+                                   accept="image/*" 
+                                   style="display: none;"
+                                   onchange="handleCapturaUpload(event)">
+                        </div>
+                        
+                        <!-- Inputs ocultos del formulario Django (se llenarán con JavaScript) -->
+                        <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;">
+                            {{ observacion_form.captura_1 }}
+                            {{ observacion_form.captura_2 }}
+                            {{ observacion_form.captura_3 }}
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer border-0">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
@@ -385,11 +582,239 @@
         </div>
     </div>
 </div>
+{% endif %}
+
+<!-- Modal para preview de capturas -->
+<div class="modal fade" id="capturaPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="capturaPreviewTitle">Captura de Pantalla</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-0">
+                <img id="capturaPreviewImage" src="" alt="Captura" class="img-fluid" style="max-height: 80vh; width: auto;">
+            </div>
+        </div>
+    </div>
+</div>
 
 {% endblock %}
 
 {% block extra_js %}
 <script>
+    // Función para mostrar preview de captura en modal (debe estar disponible globalmente)
+    window.showCapturaPreview = function(capturaId, imageUrl, title) {
+        const modalElement = document.getElementById('capturaPreviewModal');
+        if (!modalElement) {
+            console.error('Modal de preview no encontrado');
+            return;
+        }
+        const modal = new bootstrap.Modal(modalElement);
+        const titleElement = document.getElementById('capturaPreviewTitle');
+        const imageElement = document.getElementById('capturaPreviewImage');
+        
+        if (titleElement) titleElement.textContent = title || 'Captura de Pantalla';
+        if (imageElement) {
+            imageElement.src = imageUrl;
+            imageElement.alt = title || 'Captura';
+        }
+        modal.show();
+    };
+    
+    // Variables globales para manejar las capturas
+    let capturasSubidas = [];
+    const MAX_CAPTURAS = 3;
+    
+    function handleCapturaUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        // Validar que sea una imagen
+        if (!file.type.startsWith('image/')) {
+            alert('Por favor, selecciona un archivo de imagen válido (JPG, PNG, GIF)');
+            return;
+        }
+        
+        // Validar tamaño (máx 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            alert('La imagen es demasiado grande. Máximo 5MB permitido.');
+            return;
+        }
+        
+        // Verificar límite
+        if (capturasSubidas.length >= MAX_CAPTURAS) {
+            alert(`Ya has alcanzado el límite de ${MAX_CAPTURAS} capturas. Elimina una para agregar otra.`);
+            event.target.value = '';
+            return;
+        }
+        
+        // Agregar a la lista de capturas
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            capturasSubidas.push({
+                file: file,
+                preview: e.target.result,
+                index: capturasSubidas.length
+            });
+            updateCapturasUI();
+        };
+        reader.onerror = function() {
+            alert('Error al leer el archivo. Por favor, intenta nuevamente.');
+        };
+        reader.readAsDataURL(file);
+        
+        // Limpiar el input
+        event.target.value = '';
+    }
+    
+    function removeCaptura(index) {
+        capturasSubidas.splice(index, 1);
+        // Reindexar
+        capturasSubidas.forEach((captura, i) => {
+            captura.index = i;
+        });
+        updateCapturasUI();
+    }
+    
+    function updateCapturasUI() {
+        const previewsContainer = document.getElementById('capturas-previews');
+        const agregarContainer = document.getElementById('agregar-captura-container');
+        const container = document.getElementById('capturas-container');
+        
+        // Limpiar previews
+        previewsContainer.innerHTML = '';
+        
+        // Mostrar previews si hay capturas
+        if (capturasSubidas.length > 0) {
+            capturasSubidas.forEach((captura, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-4';
+                const uniqueId = `captura-preview-${Date.now()}-${index}`;
+                // Usar la URL directamente (las data URLs deberían funcionar)
+                const previewUrl = captura.preview;
+                const capturaId = `captura-${Date.now()}-${index}`;
+                col.innerHTML = `
+                    <div class="position-relative">
+                        <a href="#" 
+                           class="preview-captura d-block"
+                           data-captura-id="${capturaId}"
+                           onclick="event.preventDefault(); showCapturaPreview('${capturaId}', '${previewUrl.replace(/'/g, "\\'").replace(/"/g, '&quot;')}', 'Captura ${index + 1}');">
+                            <img src="${previewUrl}" 
+                                 alt="Captura ${index + 1}" 
+                                 class="img-thumbnail w-100"
+                                 style="height: 120px; object-fit: cover; cursor: pointer;">
+                        </a>
+                        <button type="button" 
+                                class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
+                                onclick="removeCaptura(${index}); event.stopPropagation();"
+                                style="border-radius: 50%; width: 28px; height: 28px; padding: 0; line-height: 1; z-index: 10;"
+                                title="Eliminar captura">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-50 text-white text-center py-1" style="font-size: 0.7rem; pointer-events: none;">
+                            Captura ${index + 1}
+                        </div>
+                    </div>
+                `;
+                previewsContainer.appendChild(col);
+            });
+            
+            // No necesitamos GLightbox para las capturas nuevas, usamos modal de Bootstrap
+        }
+        
+        // Actualizar área de agregar captura
+        if (capturasSubidas.length >= MAX_CAPTURAS) {
+            agregarContainer.innerHTML = `
+                <div class="alert alert-info mb-0 py-2">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <small>Has alcanzado el límite de ${MAX_CAPTURAS} capturas. Elimina una para agregar otra.</small>
+                </div>
+            `;
+            container.classList.add('has-capturas');
+        } else {
+            agregarContainer.innerHTML = `
+                <button type="button" 
+                        id="btn-agregar-captura" 
+                        class="btn btn-outline-secondary btn-sm w-100"
+                        onclick="document.getElementById('captura-input-hidden').click()">
+                    <i class="fas fa-plus-circle me-2"></i>Agregar Captura de Pantalla
+                </button>
+                <small class="text-muted d-block mt-2 text-center">
+                    <span id="contador-capturas">${capturasSubidas.length}</span> / ${MAX_CAPTURAS} capturas
+                </small>
+            `;
+            
+            if (capturasSubidas.length > 0) {
+                container.classList.add('has-capturas');
+            } else {
+                container.classList.remove('has-capturas');
+            }
+        }
+        
+        // Actualizar inputs ocultos del formulario
+        updateFormInputs();
+    }
+    
+    function updateFormInputs() {
+        // Asignar archivos a los inputs del formulario Django
+        const input1 = document.getElementById('id_captura_1');
+        const input2 = document.getElementById('id_captura_2');
+        const input3 = document.getElementById('id_captura_3');
+        
+        // Limpiar todos los inputs primero
+        [input1, input2, input3].forEach(input => {
+            if (input) {
+                input.value = '';
+            }
+        });
+        
+        // Asignar archivos según el índice
+        capturasSubidas.forEach((captura, index) => {
+            const inputId = `id_captura_${index + 1}`;
+            const input = document.getElementById(inputId);
+            
+            if (input && captura.file) {
+                try {
+                    // Crear un nuevo FileList con el archivo usando DataTransfer
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(captura.file);
+                    input.files = dataTransfer.files;
+                } catch (e) {
+                    console.error('Error al asignar archivo:', e);
+                }
+            }
+        });
+    }
+    
+    // No necesitamos GLightbox, usamos modal de Bootstrap para todas las capturas
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        const modal = document.getElementById('newObservationModal');
+        if (modal) {
+            modal.addEventListener('hidden.bs.modal', function() {
+                capturasSubidas = [];
+                updateCapturasUI();
+                // Limpiar inputs del formulario
+                const input1 = document.getElementById('id_captura_1');
+                const input2 = document.getElementById('id_captura_2');
+                const input3 = document.getElementById('id_captura_3');
+                if (input1) input1.value = '';
+                if (input2) input2.value = '';
+                if (input3) input3.value = '';
+            });
+        }
+        
+        // Validar antes de enviar el formulario
+        const observacionForm = modal ? modal.querySelector('form') : null;
+        if (observacionForm) {
+            observacionForm.addEventListener('submit', function(e) {
+                // Asegurar que los archivos estén asignados antes de enviar
+                updateFormInputs();
+            });
+        }
+    });
+    
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.getElementById('cambiarEstadoForm');
         if (form) {

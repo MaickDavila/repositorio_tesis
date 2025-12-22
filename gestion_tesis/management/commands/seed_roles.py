@@ -4,7 +4,7 @@ from django.db import transaction
 
 
 class Command(BaseCommand):
-    help = "Crea los roles iniciales del sistema (admin y facultad)"
+    help = "Crea los roles iniciales del sistema (admin, recepcion, digitador, facultad)"
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -20,8 +20,16 @@ class Command(BaseCommand):
                 'description': 'Administrador del sistema con acceso completo'
             },
             {
+                'name': 'recepcion',
+                'description': 'Usuario de recepción con permisos para recibir y revisar tesis'
+            },
+            {
+                'name': 'digitador',
+                'description': 'Usuario digitador con permisos para ingresar y editar metadatos'
+            },
+            {
                 'name': 'facultad',
-                'description': 'Usuario de facultad con permisos limitados'
+                'description': 'Usuario de facultad con permisos limitados a su facultad'
             }
         ]
 

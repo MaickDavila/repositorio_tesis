@@ -60,7 +60,8 @@ class SolicitudListView(SolicitudRequiredMixin, BaseMixin, ListView):
 
         # Filtrar por estado si se proporciona
         estado = self.request.GET.get('estado', '')
-        if estado and estado in ['pendiente', 'aprobada', 'observada', 'rechazada']:
+        if estado and estado in [
+                'pendiente', 'recepcionado', 'aprobada', 'observada']:
             queryset = queryset.filter(estado=estado)
 
         # Filtrar por búsqueda si se proporciona

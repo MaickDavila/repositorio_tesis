@@ -33,10 +33,12 @@ urlpatterns = [
     path("tesis/", include("gestion_tesis.urls.tesis_urls")),
     path("asesores/", include("gestion_tesis.urls.asesor_urls")),
     path("jurados/", include("gestion_tesis.urls.jurado_urls")),
+    path("palabras-clave/", include("gestion_tesis.urls.palabra_clave_urls")),
     path("exportacion/", include("gestion_tesis.urls.exportacion_urls")),
     path("facultad/", include("gestion_tesis.urls.facultad_urls")),
     path("facultad/solicitudes/", include("gestion_tesis.urls.solicitud_urls")),
     path("solicitudes/", include("gestion_tesis.urls.admin_solicitud_urls")),
+    path("recepcion/", include("gestion_tesis.urls.recepcion_urls")),
     path("usuarios/", include("gestion_tesis.urls.user_urls")),
 ]
 

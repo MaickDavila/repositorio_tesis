@@ -65,6 +65,14 @@ function initCreateEntityButtons() {
     );
   });
 
+  $("#btn-new-palabra-clave").on("click", function () {
+    window.open(
+      "/palabras-clave/nuevo/?popup=1",
+      "nuevaPalabraClave",
+      "width=800,height=600,scrollbars=yes,resizable=yes"
+    );
+  });
+
   window.addEventListener("message", function (event) {
     if (event.data && event.data.type === "entity_created") {
       const entityType = event.data.entityType;
@@ -78,6 +86,8 @@ function initCreateEntityButtons() {
         selectId = "#id_asesores";
       } else if (entityType === "jurado") {
         selectId = "#id_jurados";
+      } else if (entityType === "palabra_clave") {
+        selectId = "#id_palabras_clave";
       }
 
       if (selectId) {

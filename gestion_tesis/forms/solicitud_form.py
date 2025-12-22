@@ -13,9 +13,11 @@ class SolicitudTesisForm(forms.ModelForm):
 
     class Meta:
         model = SolicitudTesis
-        fields = ['titulo', 'anio_emision', 'facultad', 'tesis_pdf',
+        fields = [
+            'titulo', 'anio_emision', 'facultad', 'tesis_pdf',
                   'formulario_autorizacion_pdf', 'constancia_similitud_pdf',
-                  'acta_conformidad_pdf']
+            'acta_conformidad_pdf', 'dni_pdf', 'oficio_pdf'
+        ]
         widgets = {
             'titulo': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -50,6 +52,14 @@ class SolicitudTesisForm(forms.ModelForm):
                 'class': 'form-control',
                 'accept': 'application/pdf',
             }),
+            'dni_pdf': forms.FileInput(attrs={
+                'class': 'form-control',
+                'accept': 'application/pdf',
+            }),
+            'oficio_pdf': forms.FileInput(attrs={
+                'class': 'form-control',
+                'accept': 'application/pdf',
+            }),
         }
         labels = {
             'titulo': 'Título de la Tesis',
@@ -59,12 +69,16 @@ class SolicitudTesisForm(forms.ModelForm):
             'formulario_autorizacion_pdf': 'Formulario de Autorización (PDF)',
             'constancia_similitud_pdf': 'Constancia de Similitud (PDF)',
             'acta_conformidad_pdf': 'Acta de Conformidad (PDF)',
+            'dni_pdf': 'DNI (PDF)',
+            'oficio_pdf': 'Oficio (PDF)',
         }
         help_texts = {
             'tesis_pdf': 'Documento PDF de la tesis completa',
             'formulario_autorizacion_pdf': 'Formulario de autorización en formato PDF',
             'constancia_similitud_pdf': 'Constancia de similitud en formato PDF',
             'acta_conformidad_pdf': 'Acta de conformidad en formato PDF',
+            'dni_pdf': 'Documento de identidad (DNI) en formato PDF',
+            'oficio_pdf': 'Oficio en formato PDF',
         }
 
     def __init__(self, *args, **kwargs):
@@ -85,7 +99,8 @@ class SolicitudTesisForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             pdf_fields = [
                 'tesis_pdf', 'formulario_autorizacion_pdf',
-                'constancia_similitud_pdf', 'acta_conformidad_pdf'
+                'constancia_similitud_pdf', 'acta_conformidad_pdf',
+                'dni_pdf', 'oficio_pdf'
             ]
             for field_name in pdf_fields:
                 if getattr(self.instance, field_name):
@@ -103,7 +118,8 @@ class SolicitudTesisForm(forms.ModelForm):
             # En creación, forzamos el atributo required en el HTML para los PDFs
             pdf_fields = [
                 'tesis_pdf', 'formulario_autorizacion_pdf',
-                'constancia_similitud_pdf', 'acta_conformidad_pdf'
+                'constancia_similitud_pdf', 'acta_conformidad_pdf',
+                'dni_pdf', 'oficio_pdf'
             ]
             for field_name in pdf_fields:
                 self.fields[field_name].widget.attrs['required'] = True

@@ -1,5 +1,6 @@
 {% extends 'base_facultad.html' %}
 {% load static %}
+{% load estado_utils %}
 
 {% block title %}Eliminar Solicitud | Facultad{% endblock %}
 
@@ -37,15 +38,7 @@
                             
                             <dt class="col-sm-4">Estado:</dt>
                             <dd class="col-sm-8">
-                                {% if object.estado == 'pendiente' %}
-                                    <span class="badge bg-warning text-dark">Pendiente</span>
-                                {% elif object.estado == 'aprobada' %}
-                                    <span class="badge bg-success">Aprobada</span>
-                                {% elif object.estado == 'observada' %}
-                                    <span class="badge bg-danger">Observada</span>
-                                {% elif object.estado == 'rechazada' %}
-                                    <span class="badge bg-secondary">Rechazada</span>
-                                {% endif %}
+                                {% estado_badge object.estado %}
                             </dd>
                             
                             <dt class="col-sm-4">Fecha de Creación:</dt>

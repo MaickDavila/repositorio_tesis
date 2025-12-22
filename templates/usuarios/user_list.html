@@ -36,6 +36,8 @@
                     <select name="rol" class="form-select">
                         <option value="">Todos los roles</option>
                         <option value="admin" {% if rol_filter == 'admin' %}selected{% endif %}>Administrador</option>
+                        <option value="recepcion" {% if rol_filter == 'recepcion' %}selected{% endif %}>Recepción</option>
+                        <option value="digitador" {% if rol_filter == 'digitador' %}selected{% endif %}>Digitador</option>
                         <option value="facultad" {% if rol_filter == 'facultad' %}selected{% endif %}>Facultad</option>
                     </select>
                 </div>
@@ -80,9 +82,21 @@
                         <td>
                             {% with role=u|get_user_role %}
                                 {% if role == 'admin' %}
-                                    <span class="badge bg-danger">Administrador</span>
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-user-shield me-1"></i>Administrador
+                                    </span>
+                                {% elif role == 'recepcion' %}
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-inbox me-1"></i>Recepción
+                                    </span>
+                                {% elif role == 'digitador' %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-keyboard me-1"></i>Digitador
+                                    </span>
                                 {% elif role == 'facultad' %}
-                                    <span class="badge bg-info">Facultad</span>
+                                    <span class="badge bg-primary">
+                                        <i class="fas fa-university me-1"></i>Facultad
+                                    </span>
                                 {% else %}
                                     <span class="badge bg-secondary">Sin Rol</span>
                                 {% endif %}

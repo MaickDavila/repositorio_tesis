@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="{% static 'css/sweetalert-custom.css' %}">
     <link rel="stylesheet" href="{% static 'css/form-advanced.css' %}">
     <link rel="stylesheet" href="{% static 'css/custom-modernui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/estados.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -32,9 +33,9 @@
         {% if user|is_facultad %}
             {# El layout de facultad se maneja en base_facultad.html #}
             {# Los templates de facultad deben extender base_facultad.html directamente #}
-        {% elif user|is_admin %}
+        {% elif user|is_admin or user|is_recepcion or user|is_digitador %}
             {# El layout de admin se maneja en base_admin.html #}
-            {# Los templates de admin deben extender base_admin.html directamente #}
+            {# Los templates de admin, recepcion y digitador deben extender base_admin.html directamente #}
         {% else %}
         {% include 'components/header.html' %}
         {% endif %}
@@ -42,7 +43,7 @@
 
     {% block main_wrapper %}
     {% load role_utils %}
-    {% if not user.is_authenticated or not user|is_facultad and not user|is_admin %}
+    {% if not user.is_authenticated or not user|is_facultad and not user|is_admin and not user|is_recepcion and not user|is_digitador %}
         <main{% block main_class %} class="container"{% endblock %}>
         <!-- Incluir breadcrumbs -->
         {% include 'components/breadcrumbs.html' %}

@@ -59,7 +59,15 @@
                             <div class="flex-grow-1 ms-3">
                                 <div class="fw-bold text-dark lh-1 mb-1">{{ user|user_display_name }}</div>
                                 <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                    {% if user|is_admin %}
                                     <i class="fas fa-user-shield me-1 text-primary"></i>Administrador
+                                    {% elif user|is_recepcion %}
+                                        <i class="fas fa-inbox me-1 text-info"></i>Recepción
+                                    {% elif user|is_digitador %}
+                                        <i class="fas fa-keyboard me-1 text-success"></i>Digitador
+                                    {% else %}
+                                        <i class="fas fa-user me-1 text-secondary"></i>Usuario
+                                    {% endif %}
                                 </small>
                             </div>
                         </div>

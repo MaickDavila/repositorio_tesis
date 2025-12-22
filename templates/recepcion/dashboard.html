@@ -1,0 +1,421 @@
+{% extends 'base_admin.html' %}
+{% load estado_utils %}
+
+{% block title %}Dashboard | Recepción{% endblock %}
+
+{% block page_title %}Dashboard de Recepción{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    .stats-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    .stat-icon {
+        opacity: 0.3;
+    }
+    .urgent-badge {
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">
+                        <i class="fas fa-inbox text-info me-2"></i>Dashboard de Recepción
+                    </h2>
+                    <p class="text-muted mb-0">Gestión centralizada de solicitudes de tesis</p>
+                </div>
+                <a href="{% url 'admin_solicitudes:lista' %}" class="btn btn-primary">
+                    <i class="fas fa-list me-2"></i>Ver Todas las Solicitudes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas Principales -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2 text-uppercase small">Total</h6>
+                            <h2 class="stat-value text-primary mb-0">{{ stats.total }}</h2>
+                            <small class="text-muted">Solicitudes</small>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt fa-3x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="card stats-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2 text-uppercase small">Pendientes</h6>
+                            <h2 class="stat-value text-warning mb-0">{{ stats.pendientes }}</h2>
+                            <small class="text-muted">Requieren atención</small>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock fa-3x text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="card stats-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2 text-uppercase small">Recepcionadas</h6>
+                            <h2 class="stat-value text-info mb-0">{{ stats.recepcionadas }}</h2>
+                            <small class="text-muted">Con visto bueno</small>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-check-double fa-3x text-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="card stats-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2 text-uppercase small">Aprobadas</h6>
+                            <h2 class="stat-value text-success mb-0">{{ stats.aprobadas }}</h2>
+                            <small class="text-muted">Procesadas</small>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle fa-3x text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 mb-3">
+            <div class="card stats-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2 text-uppercase small">Observadas</h6>
+                            <h2 class="stat-value text-danger mb-0">{{ stats.observadas }}</h2>
+                            <small class="text-muted">Con observaciones</small>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas Temporales -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-day fa-2x text-info mb-2"></i>
+                    <h4 class="mb-0">{{ solicitudes_hoy }}</h4>
+                    <small class="text-muted">Solicitudes de hoy</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-week fa-2x text-primary mb-2"></i>
+                    <h4 class="mb-0">{{ solicitudes_semana }}</h4>
+                    <small class="text-muted">Solicitudes de esta semana</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-alt fa-2x text-success mb-2"></i>
+                    <h4 class="mb-0">{{ solicitudes_mes }}</h4>
+                    <small class="text-muted">Solicitudes del mes</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Solicitudes Urgentes -->
+        {% if solicitudes_urgentes %}
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Solicitudes Urgentes
+                        <span class="badge bg-dark ms-2">{{ solicitudes_urgentes|length }}</span>
+                    </h5>
+                    <small>Más de 7 días pendientes</small>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        {% for solicitud in solicitudes_urgentes %}
+                        <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ solicitud.titulo|truncatewords:8 }}</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-university me-1"></i>{{ solicitud.facultad.nombre }}
+                                        <span class="ms-2">
+                                            <i class="fas fa-calendar me-1"></i>
+                                            {{ solicitud.fecha_creacion|date:"d/m/Y" }}
+                                        </span>
+                                    </small>
+                                </div>
+                                <a href="{% url 'admin_solicitudes:detalle' solicitud.pk %}" 
+                                   class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Solicitudes Recientes -->
+        <div class="col-md-{% if solicitudes_urgentes %}6{% else %}12{% endif %} mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Solicitudes Recientes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_solicitudes %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Facultad</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for solicitud in recent_solicitudes %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ solicitud.titulo|truncatewords:6 }}</strong>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ solicitud.facultad.nombre }}</small>
+                                    </td>
+                                    <td>
+                                        {% estado_badge solicitud.estado %}
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ solicitud.fecha_creacion|date:"d/m/Y" }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'admin_solicitudes:detalle' solicitud.pk %}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No hay solicitudes recientes</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros y Tabla de Solicitudes -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>Solicitudes
+                    </h5>
+                    <form method="get" class="d-flex gap-2">
+                        <select name="estado" class="form-select form-select-sm" style="width: auto;">
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente" {% if estado_actual == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                            <option value="recepcionado" {% if estado_actual == 'recepcionado' %}selected{% endif %}>Recepcionado</option>
+                            <option value="aprobada" {% if estado_actual == 'aprobada' %}selected{% endif %}>Aprobada</option>
+                            <option value="observada" {% if estado_actual == 'observada' %}selected{% endif %}>Observada</option>
+                        </select>
+                        <select name="facultad" class="form-select form-select-sm" style="width: auto;">
+                            <option value="">Todas las facultades</option>
+                            {% for facultad in facultades %}
+                            <option value="{{ facultad.id }}" {% if facultad_actual == facultad.id %}selected{% endif %}>
+                                {{ facultad.nombre }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">
+                            <i class="fas fa-filter"></i> Filtrar
+                        </button>
+                        <a href="{% url 'recepcion:dashboard' %}" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-times"></i> Limpiar
+                        </a>
+                    </form>
+                </div>
+                <div class="card-body">
+                    {% if solicitudes %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Facultad</th>
+                                    <th>Año</th>
+                                    <th>Estado</th>
+                                    <th>Fecha de Envío</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for solicitud in solicitudes %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ solicitud.titulo|truncatewords:10 }}</strong>
+                                    </td>
+                                    <td>
+                                        <small>{{ solicitud.facultad.nombre }}</small>
+                                    </td>
+                                    <td>{{ solicitud.anio_emision|default:"-" }}</td>
+                                    <td>
+                                        {% estado_badge solicitud.estado %}
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ solicitud.fecha_creacion|date:"d/m/Y H:i" }}
+                                        </small>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{% url 'admin_solicitudes:detalle' solicitud.pk %}" 
+                                           class="btn btn-sm btn-outline-primary" 
+                                           title="Ver detalle">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'admin_solicitudes:lista' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-2"></i>Ver todas las solicitudes
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                        <p class="text-muted">
+                            No hay solicitudes 
+                            {% if estado_actual != 'todas' %}con estado "{{ estado_actual }}"{% endif %}
+                            {% if facultad_actual %}de la facultad seleccionada{% endif %}
+                            registradas.
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas por Facultad -->
+    {% if facultades_stats %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-university me-2"></i>Estadísticas por Facultad
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Facultad</th>
+                                    <th class="text-center">Total</th>
+                                    <th class="text-center">Pendientes</th>
+                                    <th class="text-center">Recepcionadas</th>
+                                    <th class="text-center">Aprobadas</th>
+                                    <th class="text-center">Observadas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for facultad in facultades_stats %}
+                                <tr>
+                                    <td><strong>{{ facultad.nombre }}</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary">{{ facultad.total_solicitudes }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-warning text-dark">{{ facultad.pendientes }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info">{{ facultad.recepcionadas }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success">{{ facultad.aprobadas }}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-danger">{{ facultad.observadas }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

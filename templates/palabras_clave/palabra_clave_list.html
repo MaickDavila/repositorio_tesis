@@ -1,0 +1,72 @@
+{% extends 'base_admin.html' %}
+{% load static %}
+
+{% block title %}Palabras Clave | Repositorio de Tesis{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-tags text-primary me-2"></i>Palabras Clave
+                    </h4>
+                    <a href="{% url 'palabras_clave:crear' %}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Nueva Palabra Clave
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if palabras_clave %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Slug</th>
+                                    <th>Tesis Asociadas</th>
+                                    <th>Fecha de Creación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for palabra_clave in palabras_clave %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ palabra_clave.nombre }}</strong>
+                                        {% if palabra_clave.descripcion %}
+                                        <br><small class="text-muted">{{ palabra_clave.descripcion|truncatewords:10 }}</small>
+                                        {% endif %}
+                                    </td>
+                                    <td><code>{{ palabra_clave.slug }}</code></td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            {{ palabra_clave.contar_tesis }} tesis
+                                        </span>
+                                    </td>
+                                    <td>{{ palabra_clave.fecha_creacion|date:"d/m/Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'palabras_clave:editar' palabra_clave.pk %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No hay palabras clave registradas.</p>
+                        <a href="{% url 'palabras_clave:crear' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Crear Primera Palabra Clave
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

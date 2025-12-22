@@ -84,7 +84,8 @@ def notify_new_solicitud(sender, instance, created, **kwargs):
             "fecha": fecha_notif
         }
 
-        # Enviar a los administradores vía WebSocket
+        # Enviar a los administradores y recepción vía WebSocket
+        # El grupo "admins" incluye tanto administradores como recepción
         async_to_sync(channel_layer.group_send)(
             "admins",
             {

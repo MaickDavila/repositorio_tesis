@@ -12,6 +12,7 @@ from gestion_tesis.models.grado import Grado
 from gestion_tesis.models.tipo_acceso_tesis import TipoAccesoTesis
 from gestion_tesis.models.licencia import Licencia
 from gestion_tesis.models.tipo_publicacion import TipoPublicacion
+from gestion_tesis.models.palabra_clave import PalabraClave
 
 
 class TesisForm(forms.ModelForm):
@@ -26,6 +27,7 @@ class TesisForm(forms.ModelForm):
         fields = [
             "titulo",
             "anio_emision",
+            "handle",
             "autores",
             "asesores",
             "jurados",
@@ -44,6 +46,7 @@ class TesisForm(forms.ModelForm):
             "tipo_publicacion",
             "ocde",
             "coleccion",
+            "palabras_clave",
         ]
         widgets = {
             "titulo": forms.TextInput(
@@ -53,6 +56,13 @@ class TesisForm(forms.ModelForm):
             "anio_emision": forms.NumberInput(
                 attrs={"class": "form-control",
                        "placeholder": "Año de emisión", "required": True}
+            ),
+            "handle": forms.URLInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "http://hdl.handle.net/123456/789",
+                    "required": False
+                }
             ),
             "autores": forms.SelectMultiple(
                 attrs={
@@ -162,6 +172,15 @@ class TesisForm(forms.ModelForm):
                     "required": True
                 }
             ),
+            "palabras_clave": forms.SelectMultiple(
+                attrs={
+                    "class": "form-control select2",
+                    "data-placeholder": "Seleccione o busque palabras clave",
+                    "required": False,
+                    "data-tags": "true",
+                    "data-allow-clear": "true"
+                }
+            ),
         }
 
     def __init__(self, *args, **kwargs):
@@ -171,8 +190,15 @@ class TesisForm(forms.ModelForm):
         self.fields["tipo_acceso"].required = False
         self.fields["licencia"].required = False
         self.fields["tipo_publicacion"].required = False
+        self.fields["handle"].required = False
+        self.fields["palabras_clave"].required = False
+
         # mostrar solo los tipos de publicacion que son visibles
         self.fields["tipo_publicacion"].queryset = TipoPublicacion.get_actives()
+
+        # Configurar queryset de palabras clave (ordenadas por nombre)
+        self.fields["palabras_clave"].queryset = PalabraClave.objects.all().order_by(
+            'nombre')
 
         # Configurar campos de archivo
         pdf_fields = [

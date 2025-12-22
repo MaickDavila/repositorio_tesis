@@ -319,6 +319,31 @@
                                     {{ form.estado }}
                                     <div class="invalid-feedback">{{ form.estado.errors }}</div>
                                 </div>
+                                
+                                <div class="col-md-12 mb-3">
+                                    {{ form.handle.label_tag }}
+                                    {{ form.handle }}
+                                    <small class="form-text text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        URL o identificador único del repositorio (ej: http://hdl.handle.net/123456/789)
+                                    </small>
+                                    <div class="invalid-feedback">{{ form.handle.errors }}</div>
+                                </div>
+                                
+                                <div class="col-md-12 mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        {{ form.palabras_clave.label_tag }}
+                                        <button type="button" id="btn-new-palabra-clave" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-plus me-1"></i>Nueva Palabra Clave
+                                        </button>
+                                    </div>
+                                    {{ form.palabras_clave }}
+                                    <small class="form-text text-muted">
+                                        <i class="fas fa-tags me-1"></i>
+                                        Seleccione o busque palabras clave. Puede crear nuevas haciendo clic en el botón.
+                                    </small>
+                                    <div class="invalid-feedback">{{ form.palabras_clave.errors }}</div>
+                                </div>
                                 </div>
                             </div>
                         </div>

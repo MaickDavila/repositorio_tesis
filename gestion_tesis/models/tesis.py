@@ -30,6 +30,13 @@ class Tesis(models.Model):
 
     titulo = models.CharField(max_length=200)
     anio_emision = models.PositiveIntegerField()
+    handle = models.URLField(
+        max_length=500,
+        blank=True,
+        null=True,
+        verbose_name="Handle",
+        help_text="URL o identificador único del repositorio (ej: http://hdl.handle.net/123456/789)"
+    )
 
     # Relaciones
     autores = models.ManyToManyField(Autor, related_name="tesis")
@@ -99,6 +106,13 @@ class Tesis(models.Model):
         related_name="tesis",
         null=True,
         blank=True,
+    )
+    palabras_clave = models.ManyToManyField(
+        'PalabraClave',
+        related_name="tesis",
+        blank=True,
+        verbose_name="Palabras Clave",
+        help_text="Palabras clave o tags asociadas a esta tesis"
     )
 
     class Meta:

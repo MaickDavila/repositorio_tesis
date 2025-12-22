@@ -15,9 +15,12 @@ class NotificationConsumer(AsyncWebsocketConsumer):
                 self.channel_name
             )
 
-            # Si el usuario es admin, también se une al grupo de administradores
-            from .utils.role_utils import is_admin
-            if await database_sync_to_async(is_admin)(self.user):
+            # Si el usuario es admin o recepción, también se une al grupo de administradores
+            from .utils.role_utils import is_admin, is_recepcion
+            is_admin_user = await database_sync_to_async(is_admin)(self.user)
+            is_recepcion_user = await database_sync_to_async(is_recepcion)(self.user)
+
+            if is_admin_user or is_recepcion_user:
                 await self.channel_layer.group_add(
                     "admins",
                     self.channel_name
@@ -34,8 +37,11 @@ class NotificationConsumer(AsyncWebsocketConsumer):
                 self.channel_name
             )
 
-            from .utils.role_utils import is_admin
-            if await database_sync_to_async(is_admin)(self.user):
+            from .utils.role_utils import is_admin, is_recepcion
+            is_admin_user = await database_sync_to_async(is_admin)(self.user)
+            is_recepcion_user = await database_sync_to_async(is_recepcion)(self.user)
+
+            if is_admin_user or is_recepcion_user:
                 await self.channel_layer.group_discard(
                     "admins",
                     self.channel_name

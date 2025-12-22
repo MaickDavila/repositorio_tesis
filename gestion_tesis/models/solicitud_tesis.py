@@ -14,9 +14,9 @@ class SolicitudTesis(models.Model):
     """
     ESTADO_CHOICES = (
         ("pendiente", "Pendiente"),
+        ("recepcionado", "Recepcionado"),
         ("aprobada", "Aprobada"),
         ("observada", "Observada"),
-        ("rechazada", "Rechazada"),
     )
 
     # Información básica
@@ -62,10 +62,24 @@ class SolicitudTesis(models.Model):
         verbose_name="Acta de Conformidad PDF",
         help_text="Acta de conformidad en formato PDF"
     )
+    dni_pdf = models.FileField(
+        upload_to=tesis_file_path,
+        verbose_name="DNI PDF",
+        help_text="Documento de identidad (DNI) en formato PDF",
+        blank=True,
+        null=True
+    )
+    oficio_pdf = models.FileField(
+        upload_to=tesis_file_path,
+        verbose_name="Oficio PDF",
+        help_text="Oficio en formato PDF",
+        blank=True,
+        null=True
+    )
 
     # Estado y fechas
     estado = models.CharField(
-        max_length=10,
+        max_length=12,
         choices=ESTADO_CHOICES,
         default="pendiente",
         verbose_name="Estado"
@@ -108,7 +122,7 @@ class SolicitudTesis(models.Model):
         Cambia el estado de la solicitud y registra el cambio en el historial
 
         Args:
-            nuevo_estado: El nuevo estado ('pendiente', 'aprobada', 'observada', 'rechazada')
+            nuevo_estado: El nuevo estado ('pendiente', 'recepcionado', 'aprobada', 'observada')
             usuario: Usuario que realiza el cambio
             observacion: Observación o comentario sobre el cambio
         """
@@ -147,3 +161,24 @@ class SolicitudTesis(models.Model):
     def puede_editarse(self):
         """Verifica si la solicitud puede ser editada (solo si está pendiente u observada)"""
         return self.estado in ['pendiente', 'observada']
+
+    def puede_recepcionarse(self):
+        """Verifica si la solicitud puede ser recepcionada (solo si está pendiente)"""
+        return self.estado == 'pendiente'
+
+    def contar_documentos(self):
+        """
+        Cuenta cuántos documentos PDF tiene la solicitud
+
+        Returns:
+            int: Número de documentos subidos
+        """
+        documentos = [
+            self.tesis_pdf,
+            self.formulario_autorizacion_pdf,
+            self.constancia_similitud_pdf,
+            self.acta_conformidad_pdf,
+            self.dni_pdf,
+            self.oficio_pdf,
+        ]
+        return sum(1 for doc in documentos if doc)

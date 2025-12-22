@@ -1,0 +1,71 @@
+# Reglas para Cursor - Repositorio de Tesis
+
+## Entorno Virtual y Comandos de Django
+
+**IMPORTANTE**: Siempre que se ejecuten comandos de Django (manage.py, python manage.py, etc.), primero se debe activar el entorno virtual.
+
+### Activación del Virtualenv
+
+Antes de ejecutar cualquier comando de Django, verificar y activar el entorno virtual. Las ubicaciones comunes del virtualenv son:
+
+- `venv/`
+- `.venv/`
+- `env/`
+- `virtualenv/`
+
+### Formato de Comandos
+
+Cuando se propongan comandos de Django, usar el siguiente formato:
+
+**Para sistemas Unix/macOS:**
+
+```bash
+source venv/bin/activate && python manage.py [comando]
+```
+
+**Si el virtualenv está en otra ubicación, ajustar la ruta:**
+
+```bash
+source .venv/bin/activate && python manage.py [comando]
+```
+
+**Alternativa con ruta completa:**
+
+```bash
+source /Volumes/Desarrollo/otros/repositorio_tesis/venv/bin/activate && python manage.py [comando]
+```
+
+### Comandos Comunes de Django
+
+- Migraciones: `source venv/bin/activate && python manage.py migrate`
+- Crear migraciones: `source venv/bin/activate && python manage.py makemigrations`
+- Crear superusuario: `source venv/bin/activate && python manage.py createsuperuser`
+- Ejecutar servidor: `source venv/bin/activate && python manage.py runserver`
+- Shell: `source venv/bin/activate && python manage.py shell`
+- Comandos personalizados: `source venv/bin/activate && python manage.py [nombre_comando]`
+
+### Notas
+
+1. Si el proyecto usa un virtualenv con nombre diferente, ajustar la ruta en los comandos.
+2. Para verificar si el virtualenv está activo, el prompt debería mostrar el nombre del entorno.
+3. Si no existe virtualenv, primero crearlo: `python3 -m venv venv`
+4. Después de activar el virtualenv, instalar dependencias: `pip install -r requirements.txt`
+
+### Ejemplo de Flujo Completo
+
+```bash
+# 1. Activar virtualenv
+source venv/bin/activate
+
+# 2. Ejecutar comando de Django
+python manage.py migrate
+
+# 3. (Opcional) Desactivar virtualenv
+deactivate
+```
+
+## Estilo de Código
+
+- Usar español para comentarios y documentación
+- Seguir las convenciones de Django
+- Mantener consistencia con el código existente

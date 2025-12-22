@@ -1,35 +1,10 @@
 {% extends 'base_facultad.html' %}
 {% load static %}
+{% load estado_utils %}
 
 {% block title %}Solicitudes de Tesis | Facultad{% endblock %}
 
 {% block page_title %}Solicitudes de Tesis{% endblock %}
-
-{% block extra_css %}
-<style>
-    .estado-badge {
-        font-size: 0.75rem;
-        padding: 0.35rem 0.65rem;
-        font-weight: 500;
-    }
-    .estado-pendiente {
-        background-color: #ffc107;
-        color: #000;
-    }
-    .estado-aprobada {
-        background-color: #28a745;
-        color: #fff;
-    }
-    .estado-observada {
-        background-color: #dc3545;
-        color: #fff;
-    }
-    .estado-rechazada {
-        background-color: #6c757d;
-        color: #fff;
-    }
-</style>
-{% endblock %}
 
 {% block content %}
 <div class="container-fluid py-4">
@@ -59,9 +34,9 @@
                     <select class="form-select" id="estado" name="estado">
                         <option value="">Todos los estados</option>
                         <option value="pendiente" {% if estado_filter == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                        <option value="recepcionado" {% if estado_filter == 'recepcionado' %}selected{% endif %}>Recepcionado</option>
                         <option value="aprobada" {% if estado_filter == 'aprobada' %}selected{% endif %}>Aprobada</option>
                         <option value="observada" {% if estado_filter == 'observada' %}selected{% endif %}>Observada</option>
-                        <option value="rechazada" {% if estado_filter == 'rechazada' %}selected{% endif %}>Rechazada</option>
                     </select>
                 </div>
                 <div class="col-md-4 d-flex align-items-end">
@@ -101,23 +76,7 @@
                             <td>{{ solicitud.anio_emision|default:"-" }}</td>
                             <td>{{ solicitud.facultad.nombre }}</td>
                             <td>
-                                {% if solicitud.estado == 'pendiente' %}
-                                    <span class="badge estado-badge estado-pendiente">
-                                        <i class="fas fa-clock me-1"></i>Pendiente
-                                    </span>
-                                {% elif solicitud.estado == 'aprobada' %}
-                                    <span class="badge estado-badge estado-aprobada">
-                                        <i class="fas fa-check-circle me-1"></i>Aprobada
-                                    </span>
-                                {% elif solicitud.estado == 'observada' %}
-                                    <span class="badge estado-badge estado-observada">
-                                        <i class="fas fa-exclamation-triangle me-1"></i>Observada
-                                    </span>
-                                {% elif solicitud.estado == 'rechazada' %}
-                                    <span class="badge estado-badge estado-rechazada">
-                                        <i class="fas fa-times-circle me-1"></i>Rechazada
-                                    </span>
-                                {% endif %}
+                                {% estado_badge solicitud.estado %}
                             </td>
                             <td>
                                 <small class="text-muted">

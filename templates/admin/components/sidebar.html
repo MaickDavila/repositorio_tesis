@@ -14,72 +14,134 @@
 
     <nav class="sidebar-nav">
         <ul class="nav-menu">
+            {% if not user|is_recepcion %}
             <li class="nav-item">
                 <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
                     <i class="fas fa-home"></i>
                     <span>Inicio</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_digitador %}
+            <!-- Metadatos - Admin, Digitador -->
             <li class="nav-item">
                 <a href="{% url 'tesis:lista' %}" class="nav-link {% if '/tesis/' in request.path %}active{% endif %}">
                     <i class="fas fa-book"></i>
                     <span>Metadatos</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin %}
+            <!-- Exportar Metadatos - Solo Admin -->
             <li class="nav-item">
                 <a href="{% url 'exportacion:crear' %}" class="nav-link {% if '/exportacion/' in request.path %}active{% endif %}">
                     <i class="fas fa-file-export"></i>
                     <span>Exportar Metadatos</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_digitador %}
+            <!-- Autores - Admin, Digitador -->
             <li class="nav-item">
                 <a href="{% url 'autores:lista' %}" class="nav-link {% if '/autores/' in request.path %}active{% endif %}">
                     <i class="fas fa-user-graduate"></i>
                     <span>Autores</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_digitador %}
+            <!-- Asesores - Admin, Digitador -->
             <li class="nav-item">
                 <a href="{% url 'asesores:lista' %}" class="nav-link {% if '/asesores/' in request.path %}active{% endif %}">
                     <i class="fas fa-chalkboard-teacher"></i>
                     <span>Asesores</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_digitador %}
+            <!-- Jurados - Admin, Digitador -->
             <li class="nav-item">
                 <a href="{% url 'jurados:lista' %}" class="nav-link {% if '/jurados/' in request.path %}active{% endif %}">
                     <i class="fas fa-gavel"></i>
                     <span>Jurados</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_digitador %}
+            <!-- Palabras Clave - Admin, Digitador -->
+            <li class="nav-item">
+                <a href="{% url 'palabras_clave:lista' %}" class="nav-link {% if '/palabras-clave/' in request.path %}active{% endif %}">
+                    <i class="fas fa-tags"></i>
+                    <span>Palabras Clave</span>
+                </a>
+            </li>
+            {% endif %}
+            
+            {% if user|is_admin %}
+            <!-- Facultades - Solo Admin -->
             <li class="nav-item">
                 <a href="{% url 'facultades:lista' %}" class="nav-link {% if '/facultades/' in request.path %}active{% endif %}">
                     <i class="fas fa-university"></i>
                     <span>Facultades</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin %}
+            <!-- Carreras - Solo Admin -->
             <li class="nav-item">
                 <a href="{% url 'carreras:lista' %}" class="nav-link {% if '/carreras/' in request.path %}active{% endif %}">
                     <i class="fas fa-graduation-cap"></i>
                     <span>Carreras</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin %}
+            <!-- Disciplinas - Solo Admin -->
             <li class="nav-item">
                 <a href="{% url 'disciplinas:lista' %}" class="nav-link {% if '/disciplinas/' in request.path %}active{% endif %}">
                     <i class="fas fa-book-open"></i>
                     <span>Disciplinas</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_recepcion %}
+            <!-- Dashboard - Solo Recepción -->
+            <li class="nav-item">
+                <a href="{% url 'recepcion:dashboard' %}" class="nav-link {% if '/recepcion/dashboard/' in request.path %}active{% endif %}">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            {% endif %}
+            
+            {% if user|is_admin or user|is_recepcion %}
+            <!-- Solicitudes - Admin, Recepción -->
             <li class="nav-item">
                 <a href="{% url 'admin_solicitudes:lista' %}" class="nav-link {% if '/solicitudes/' in request.path %}active{% endif %}">
                     <i class="fas fa-file-alt"></i>
                     <span>Solicitudes</span>
                 </a>
             </li>
+            {% endif %}
+            
+            {% if user|is_admin %}
+            <!-- Usuarios - Solo Admin -->
             <li class="nav-item">
                 <a href="{% url 'usuarios:lista' %}" class="nav-link {% if '/usuarios/' in request.path %}active{% endif %}">
                     <i class="fas fa-users"></i>
                     <span>Usuarios</span>
                 </a>
             </li>
+            {% endif %}
         </ul>
     </nav>
 
@@ -89,7 +151,15 @@
             <div class="user-details">
                 <div class="user-name">{{ user|user_display_name }}</div>
                 <div class="user-role">
+                    {% if user|is_admin %}
                     <i class="fas fa-user-shield me-1"></i>Administrador
+                    {% elif user|is_recepcion %}
+                        <i class="fas fa-inbox me-1"></i>Recepción
+                    {% elif user|is_digitador %}
+                        <i class="fas fa-keyboard me-1"></i>Digitador
+                    {% else %}
+                        <i class="fas fa-user me-1"></i>Usuario
+                    {% endif %}
                 </div>
             </div>
         </div>

@@ -1,0 +1,63 @@
+/**
+ * Estilos estandarizados para badges de estado de solicitudes y tesis
+ * Estos estilos deben ser consistentes en todo el sistema
+ */
+
+.estado-badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Estado: Pendiente */
+.estado-pendiente {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.estado-pendiente:hover {
+  background-color: #e0a800;
+  color: #000;
+}
+
+/* Estado: Recepcionado */
+.estado-recepcionado {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+.estado-recepcionado:hover {
+  background-color: #138496;
+  color: #fff;
+}
+
+/* Estado: Aprobada */
+.estado-aprobada {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.estado-aprobada:hover {
+  background-color: #218838;
+  color: #fff;
+}
+
+/* Estado: Observada */
+.estado-observada {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.estado-observada:hover {
+  background-color: #c82333;
+  color: #fff;
+}
+
+/* Variante sin icono (para casos especiales) */
+.estado-badge.no-icon i {
+  display: none;
+}

@@ -14,6 +14,18 @@ def is_admin(user):
 
 
 @register.filter
+def is_recepcion(user):
+    """Verifica si el usuario pertenece al rol de recepción"""
+    return role_utils.is_recepcion(user)
+
+
+@register.filter
+def is_digitador(user):
+    """Verifica si el usuario pertenece al rol de digitador"""
+    return role_utils.is_digitador(user)
+
+
+@register.filter
 def is_facultad(user):
     """Verifica si el usuario pertenece al rol de facultad"""
     return role_utils.is_facultad(user)
@@ -23,6 +35,14 @@ def is_facultad(user):
 def get_user_role(user):
     """Obtiene el rol del usuario"""
     return role_utils.get_user_role(user)
+
+
+@register.filter
+def has_permission(user, permission_name):
+    """Verifica si el usuario tiene un permiso específico"""
+    return role_utils.has_permission(
+        user, permission_name
+    )
 
 
 @register.filter

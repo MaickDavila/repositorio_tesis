@@ -26,6 +26,8 @@ class CustomLoginView(View):
             role = get_user_role(request.user)
             if role == 'facultad':
                 return redirect('facultad:dashboard')
+            elif role == 'recepcion':
+                return redirect('recepcion:dashboard')
             return redirect('home')
 
         form = LoginForm()
@@ -51,6 +53,8 @@ class CustomLoginView(View):
                 role = get_user_role(user)
                 if role == 'facultad':
                     return redirect('facultad:dashboard')
+                elif role == 'recepcion':
+                    return redirect('recepcion:dashboard')
                 return redirect('home')
             else:
                 messages.error(

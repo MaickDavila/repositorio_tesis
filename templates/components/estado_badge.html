@@ -1,0 +1,5 @@
+{% load estado_utils %}
+
+{% if estado %}
+    {% estado_badge estado show_icon=show_icon|default:True %}
+{% endif %}
