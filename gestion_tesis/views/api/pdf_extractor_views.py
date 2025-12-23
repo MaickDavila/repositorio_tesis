@@ -88,34 +88,36 @@ class PDFExtractorAPIView(APIView):
         # Unificar valores no encontrados, pero filtrar los que ya fueron encontrados
         from gestion_tesis.models import Autor, Asesor, Jurado
         from gestion_tesis.utils.text_normalizer import normalize_text_preserve_accents, normalize_text
-        
+
         # Función auxiliar para validar nombres (evitar títulos como "DR.")
         def is_valid_name(name):
             if not name or len(name.strip()) < 3:
                 return False
             name_upper = name.strip().upper()
-            invalid = ["DR.", "DR", "ECON.", "ECON", "ING.", "ING", "LIC.", "LIC", 
-                      "MAG.", "MAG", "MSC.", "MSC", "PHD.", "PHD", "PROF.", "PROF"]
+            invalid = ["DR.", "DR", "ECON.", "ECON", "ING.", "ING", "LIC.", "LIC",
+                       "MAG.", "MAG", "MSC.", "MSC", "PHD.", "PHD", "PROF.", "PROF"]
             if name_upper in invalid:
                 return False
             return bool(re.search(r'[A-ZÁÉÍÓÚÑ]', name_upper))
-        
+
         # Función auxiliar para limpiar títulos
         def clean_name_from_titles(name):
             if not name:
                 return ""
             name_clean = name.strip()
             titles = [r"^DR\.?\s+", r"^ECON\.?\s+", r"^ING\.?\s+", r"^LIC\.?\s+",
-                     r"^MAG\.?\s+", r"^MSC\.?\s+", r"^PHD\.?\s+", r"^PROF\.?\s+"]
+                      r"^MAG\.?\s+", r"^MSC\.?\s+", r"^PHD\.?\s+", r"^PROF\.?\s+"]
             for title_pattern in titles:
-                name_clean = re.sub(title_pattern, "", name_clean, flags=re.IGNORECASE)
+                name_clean = re.sub(title_pattern, "",
+                                    name_clean, flags=re.IGNORECASE)
             return name_clean.strip()
-        
+
         # Filtrar autores en new_values que ya fueron encontrados
         new_authors = []
-        found_author_names = {author["full_name"] for author in merged_data["authors"]}
+        found_author_names = {author["full_name"]
+                              for author in merged_data["authors"]}
         found_author_ids = {author["id"] for author in merged_data["authors"]}
-        
+
         for author_name in set(
                 thesis_data.get("new_values", {}).get("authors", [])
                 + auth_data.get("new_values", {}).get("authors", [])
@@ -123,18 +125,20 @@ class PDFExtractorAPIView(APIView):
             # Validar que no sea solo un título
             if not is_valid_name(author_name):
                 continue
-                
+
             # Verificar si este nombre corresponde a un autor ya encontrado
             is_found = False
-            
+
             # Comparar con nombres encontrados
-            author_name_normalized = normalize_text_preserve_accents(author_name)
+            author_name_normalized = normalize_text_preserve_accents(
+                author_name)
             for found_name in found_author_names:
-                found_name_normalized = normalize_text_preserve_accents(found_name)
+                found_name_normalized = normalize_text_preserve_accents(
+                    found_name)
                 if author_name_normalized == found_name_normalized:
                     is_found = True
                     break
-            
+
             # Si no se encontró con tildes, intentar sin tildes
             if not is_found:
                 author_name_no_accents = normalize_text(author_name)
@@ -143,23 +147,25 @@ class PDFExtractorAPIView(APIView):
                     if author_name_no_accents == found_name_no_accents:
                         is_found = True
                         break
-            
+
             # También verificar directamente en la BD por si acaso
             if not is_found:
                 author = Autor.get_by_full_name(author_name)
                 if author and author.id in found_author_ids:
                     is_found = True
-            
+
             if not is_found:
                 new_authors.append(author_name)
-        
+
         merged_data["new_values"]["authors"] = new_authors
-        
+
         # Filtrar asesores en new_values que ya fueron encontrados
         new_advisors = []
-        found_advisor_names = {advisor["full_name"] for advisor in merged_data["advisors"]}
-        found_advisor_ids = {advisor["id"] for advisor in merged_data["advisors"]}
-        
+        found_advisor_names = {advisor["full_name"]
+                               for advisor in merged_data["advisors"]}
+        found_advisor_ids = {advisor["id"]
+                             for advisor in merged_data["advisors"]}
+
         for advisor_name in set(
                 thesis_data.get("new_values", {}).get("advisors", [])
                 + auth_data.get("new_values", {}).get("advisors", [])
@@ -167,24 +173,26 @@ class PDFExtractorAPIView(APIView):
             # Validar que no sea solo un título
             if not is_valid_name(advisor_name):
                 continue
-            
+
             # Limpiar títulos del nombre
             advisor_name_clean = clean_name_from_titles(advisor_name)
-            
+
             # Si después de limpiar no es válido, saltar
             if not is_valid_name(advisor_name_clean):
                 continue
-            
+
             is_found = False
-            
+
             # Comparar el nombre limpio con los encontrados
-            advisor_name_normalized = normalize_text_preserve_accents(advisor_name_clean)
+            advisor_name_normalized = normalize_text_preserve_accents(
+                advisor_name_clean)
             for found_name in found_advisor_names:
-                found_name_normalized = normalize_text_preserve_accents(found_name)
+                found_name_normalized = normalize_text_preserve_accents(
+                    found_name)
                 if advisor_name_normalized == found_name_normalized:
                     is_found = True
                     break
-            
+
             if not is_found:
                 advisor_name_no_accents = normalize_text(advisor_name_clean)
                 for found_name in found_advisor_names:
@@ -192,22 +200,22 @@ class PDFExtractorAPIView(APIView):
                     if advisor_name_no_accents == found_name_no_accents:
                         is_found = True
                         break
-            
+
             if not is_found:
                 advisor = Asesor.get_by_full_name(advisor_name_clean)
                 if advisor and advisor.id in found_advisor_ids:
                     is_found = True
-            
+
             if not is_found:
                 new_advisors.append(advisor_name_clean)
-        
+
         merged_data["new_values"]["advisors"] = new_advisors
-        
+
         # Filtrar jurados en new_values que ya fueron encontrados
         new_jury = []
         found_jury_names = {jury["full_name"] for jury in merged_data["jury"]}
         found_jury_ids = {jury["id"] for jury in merged_data["jury"]}
-        
+
         for jury_name in set(
                 thesis_data.get("new_values", {}).get("jury", [])
                 + auth_data.get("new_values", {}).get("jury", [])
@@ -215,23 +223,25 @@ class PDFExtractorAPIView(APIView):
             # Validar que no sea solo un título
             if not is_valid_name(jury_name):
                 continue
-            
+
             # Limpiar títulos del nombre
             jury_name_clean = clean_name_from_titles(jury_name)
-            
+
             # Si después de limpiar no es válido, saltar
             if not is_valid_name(jury_name_clean):
                 continue
-            
+
             is_found = False
-            
-            jury_name_normalized = normalize_text_preserve_accents(jury_name_clean)
+
+            jury_name_normalized = normalize_text_preserve_accents(
+                jury_name_clean)
             for found_name in found_jury_names:
-                found_name_normalized = normalize_text_preserve_accents(found_name)
+                found_name_normalized = normalize_text_preserve_accents(
+                    found_name)
                 if jury_name_normalized == found_name_normalized:
                     is_found = True
                     break
-            
+
             if not is_found:
                 jury_name_no_accents = normalize_text(jury_name_clean)
                 for found_name in found_jury_names:
@@ -239,15 +249,15 @@ class PDFExtractorAPIView(APIView):
                     if jury_name_no_accents == found_name_no_accents:
                         is_found = True
                         break
-            
+
             if not is_found:
                 jury = Jurado.get_by_full_name(jury_name_clean)
                 if jury and jury.id in found_jury_ids:
                     is_found = True
-            
+
             if not is_found:
                 new_jury.append(jury_name_clean)
-        
+
         merged_data["new_values"]["jury"] = new_jury
 
         return merged_data
@@ -277,7 +287,8 @@ class PDFExtractorAPIView(APIView):
                 if "tesis_pdf" in request.FILES:
                     tesis_file = request.FILES["tesis_pdf"]
                     tesis_path = default_storage.save(
-                        f"temp/{tesis_file.name}", ContentFile(tesis_file.read())
+                        f"temp/{tesis_file.name}", ContentFile(
+                            tesis_file.read())
                     )
                     temp_files.append(tesis_path)
 
@@ -294,7 +305,8 @@ class PDFExtractorAPIView(APIView):
                     )
                     temp_files.append(auth_path)
 
-                    extractor = create_pdf_extractor(auth_file, "authorization")
+                    extractor = create_pdf_extractor(
+                        auth_file, "authorization")
                     result = extractor.extract_data()
                     if result["status"] == "success":
                         auth_data = result["data"]

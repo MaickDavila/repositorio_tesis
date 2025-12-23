@@ -9,7 +9,9 @@ from django.db.models import Count
 
 from gestion_tesis.forms import LoginForm
 from gestion_tesis.mixins import BaseMixin
-from gestion_tesis.models import Tesis, Autor, Facultad, Carrera, Disciplina
+from gestion_tesis.models import (
+    Tesis, Autor, Facultad, Carrera, Disciplina, SolicitudTesis
+)
 from gestion_tesis.utils.role_utils import is_admin, is_facultad, get_user_role
 
 
@@ -98,26 +100,30 @@ class HomeView(BaseMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        # Obtener estadísticas para el dashboard
+        # Estadísticas principales para el dashboard
         context['stats'] = {
-            'tesis_count': Tesis.objects.count(),
-            'autor_count': Autor.objects.count(),
-            'facultad_count': Facultad.objects.count(),
-            'carrera_count': Carrera.objects.count(),
+            'tesis_total': Tesis.objects.count(),
+            'tesis_aprobadas': Tesis.objects.filter(estado='aprobada').count(),
+            'tesis_pendientes': Tesis.objects.filter(estado='pendiente').count(),
+            'solicitudes_total': SolicitudTesis.objects.count(),
+            'solicitudes_pendientes': SolicitudTesis.objects.filter(
+                estado='pendiente').count(),
+            'solicitudes_recepcionadas': SolicitudTesis.objects.filter(
+                estado='recepcionado').count(),
+            'solicitudes_aprobadas': SolicitudTesis.objects.filter(
+                estado='aprobada').count(),
+            'solicitudes_observadas': SolicitudTesis.objects.filter(
+                estado='observada').count(),
+            'autores_count': Autor.objects.count(),
         }
 
-        # Obtener las 5 facultades con más tesis
-        context['top_facultades'] = Facultad.objects.annotate(
-            tesis_count=Count('tesis', distinct=True)
-        ).order_by('-tesis_count')[:5]
-
-        # Obtener las 5 disciplinas más populares
-        context['top_disciplinas'] = Disciplina.objects.annotate(
-            tesis_count=Count('tesis')
-        ).order_by('-tesis_count')[:5]
-
-        # Obtener las 5 tesis más recientes
+        # Tesis más recientes (solo 5)
         context['recent_tesis'] = Tesis.objects.all().order_by(
             '-fecha_creacion')[:5]
+
+        # Solicitudes pendientes recientes (solo 5)
+        context['recent_solicitudes'] = SolicitudTesis.objects.filter(
+            estado='pendiente'
+        ).order_by('-fecha_creacion')[:5]
 
         return context

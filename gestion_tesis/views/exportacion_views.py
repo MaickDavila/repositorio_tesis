@@ -58,7 +58,8 @@ class ExportacionTesisView(BaseMixin, FormView):
 
             # Registrar cada tesis exportada
             for tesis in tesis_para_exportar:
-                TesisExportada.objects.create(tesis=tesis, exportacion=exportacion)
+                TesisExportada.objects.create(
+                    tesis=tesis, exportacion=exportacion)
 
             # Preparar la respuesta HTTP con el archivo Excel
             response = HttpResponse(
@@ -71,7 +72,8 @@ class ExportacionTesisView(BaseMixin, FormView):
             return response
 
         except Exception as e:
-            messages.error(self.request, f"Error al generar el archivo Excel: {str(e)}")
+            messages.error(
+                self.request, f"Error al generar el archivo Excel: {str(e)}")
             return self.form_invalid(form)
 
     def generar_excel(self, tesis_queryset):
@@ -158,14 +160,21 @@ class ExportacionTesisView(BaseMixin, FormView):
             )
             row["dc.format[es_PE]"] = "application/pdf"
             row["dc.identifier.other[]"] = ""
-            row["dc.identifier.uri[]"] = f"https://hdl.handle.net/{tesis.id}"
+            # Usar el handle si existe, sino generar uno por defecto
+            row["dc.identifier.uri[]"] = tesis.handle if tesis.handle else f"https://hdl.handle.net/{tesis.id}"
             row["dc.language.iso[es_PE]"] = "spa"
             row["dc.publisher.country[es_PE]"] = "PE"
             row["dc.publisher[es_PE]"] = "Universidad Nacional de la Amazonia Peruana"
             row["dc.rights.uri[*]"] = tesis.licencia.url if tesis.licencia else ""
             row["dc.rights[*]"] = tesis.tipo_acceso.nombre
             row["dc.subject.ocde[es_PE]"] = tesis.ocde.uri
-            row["dc.subject[es_PE]"] = ""  # TODO: estas seran las palabras clave
+
+            # Palabras clave
+            palabras_clave = []
+            for palabra_clave in tesis.palabras_clave.all():
+                palabras_clave.append(palabra_clave.nombre)
+            row["dc.subject[es_PE]"] = "|".join(palabras_clave)
+
             row["dc.title[es_PE]"] = tesis.titulo
             row["dc.type[es_PE]"] = tesis.tipo_publicacion.url
 
@@ -328,7 +337,8 @@ class ExportarTesisPendientesView(BaseMixin, View):
                     content_type="text/plain",
                 )
             else:
-                messages.warning(request, "No hay tesis pendientes para exportar.")
+                messages.warning(
+                    request, "No hay tesis pendientes para exportar.")
                 return HttpResponseRedirect(reverse_lazy("exportacion:lista"))
 
         try:
@@ -346,7 +356,8 @@ class ExportarTesisPendientesView(BaseMixin, View):
 
             # Registrar cada tesis exportada
             for tesis in tesis_pendientes:
-                TesisExportada.objects.create(tesis=tesis, exportacion=exportacion)
+                TesisExportada.objects.create(
+                    tesis=tesis, exportacion=exportacion)
 
             # Preparar la respuesta HTTP
             response = HttpResponse(
@@ -369,7 +380,8 @@ class ExportarTesisPendientesView(BaseMixin, View):
                     content_type="text/plain",
                 )
             else:
-                messages.error(request, f"Error al exportar tesis pendientes: {str(e)}")
+                messages.error(
+                    request, f"Error al exportar tesis pendientes: {str(e)}")
                 return HttpResponseRedirect(reverse_lazy("exportacion:lista"))
 
 
@@ -406,7 +418,8 @@ class ExportacionDescargarView(BaseMixin, View):
             messages.error(request, "La exportación solicitada no existe.")
             return HttpResponseRedirect(reverse_lazy("exportacion:lista"))
         except Exception as e:
-            messages.error(request, f"Error al descargar la exportación: {str(e)}")
+            messages.error(
+                request, f"Error al descargar la exportación: {str(e)}")
             return HttpResponseRedirect(reverse_lazy("exportacion:lista"))
 
 

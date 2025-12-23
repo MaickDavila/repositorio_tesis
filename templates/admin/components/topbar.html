@@ -44,9 +44,20 @@
                     <div class="user-avatar-small me-2 shadow-sm">
                         {{ user|user_display_name|slice:":1"|upper }}
                     </div>
-                    <span class="d-none d-md-inline fw-semibold small text-dark">
-                        {{ user|user_display_name }}
-                    </span>
+                    <div class="d-none d-md-inline text-start">
+                        <div class="fw-semibold small text-dark lh-1">{{ user|user_display_name }}</div>
+                        <small class="text-muted d-block" style="font-size: 0.7rem; line-height: 1.2;">
+                            {% if user|is_admin %}
+                            <i class="fas fa-user-shield me-1"></i>Administrador
+                            {% elif user|is_recepcion %}
+                            <i class="fas fa-inbox me-1"></i>Recepción
+                            {% elif user|is_digitador %}
+                            <i class="fas fa-keyboard me-1"></i>Digitador
+                            {% else %}
+                            <i class="fas fa-user me-1"></i>Usuario
+                            {% endif %}
+                        </small>
+                    </div>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end dropdown-menu-premium border-0" aria-labelledby="userMenuDropdown" style="min-width: 240px;">
                     <li class="dropdown-header-premium">

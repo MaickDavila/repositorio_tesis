@@ -1,0 +1,493 @@
+{% extends 'base_facultad.html' %}
+{% load static %}
+
+{% block title %}Nueva Solicitud - Paso 1: Documentos | Facultad{% endblock %}
+
+{% block page_title %}Nueva Solicitud - Paso 1: Documentos{% endblock %}
+
+{% block extra_css %}
+<style>
+    .wizard-progress {
+        margin-bottom: 2rem;
+    }
+    .wizard-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    .wizard-step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 1rem;
+    }
+    .wizard-step.active .wizard-step-number {
+        background-color: #0d6efd;
+        color: white;
+    }
+    .wizard-step.completed .wizard-step-number {
+        background-color: #28a745;
+        color: white;
+    }
+    .wizard-step.pending .wizard-step-number {
+        background-color: #dee2e6;
+        color: #6c757d;
+    }
+    .file-upload-card {
+        border: 2px dashed #dee2e6;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+    .file-upload-card:hover {
+        border-color: #0d6efd;
+        background-color: #e7f1ff;
+    }
+    .file-upload-card.has-file {
+        border-color: #28a745;
+        background-color: #d4edda;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progreso del Wizard -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="wizard-progress">
+                        <div class="wizard-step active">
+                            <div class="wizard-step-number">1</div>
+                            <div>
+                                <strong>Paso 1: Subir Documentos</strong>
+                                <p class="text-muted small mb-0">Sube los 6 documentos requeridos en formato PDF</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step pending">
+                            <div class="wizard-step-number">2</div>
+                            <div>
+                                <strong>Paso 2: Metadatos</strong>
+                                <p class="text-muted small mb-0">Revisa y completa los metadatos extraídos automáticamente</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step pending">
+                            <div class="wizard-step-number">3</div>
+                            <div>
+                                <strong>Paso 3: Confirmación</strong>
+                                <p class="text-muted small mb-0">Revisa y confirma el envío de la solicitud</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Documentos -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                        Subir Documentos PDF
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores</h5>
+                        <ul class="mb-0 mt-2">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data" id="wizard-paso1-form" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <!-- PDF de la Tesis -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.tesis_pdf %}has-file{% endif %}" id="tesis-pdf-card">
+                                    <label for="{{ form.tesis_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.tesis_pdf.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.tesis_pdf.help_text }}</p>
+                                    {{ form.tesis_pdf }}
+                                    {% if form.tesis_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.tesis_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.tesis_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.tesis_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Formulario de Autorización -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.formulario_autorizacion_pdf %}has-file{% endif %}" id="autorizacion-pdf-card">
+                                    <label for="{{ form.formulario_autorizacion_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.formulario_autorizacion_pdf.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.formulario_autorizacion_pdf.help_text }}</p>
+                                    {{ form.formulario_autorizacion_pdf }}
+                                    {% if form.formulario_autorizacion_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.formulario_autorizacion_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.formulario_autorizacion_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.formulario_autorizacion_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Constancia de Similitud -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.constancia_similitud_pdf %}has-file{% endif %}" id="similitud-pdf-card">
+                                    <label for="{{ form.constancia_similitud_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.constancia_similitud_pdf.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.constancia_similitud_pdf.help_text }}</p>
+                                    {{ form.constancia_similitud_pdf }}
+                                    {% if form.constancia_similitud_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.constancia_similitud_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.constancia_similitud_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.constancia_similitud_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Acta de Conformidad -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.acta_conformidad_pdf %}has-file{% endif %}" id="conformidad-pdf-card">
+                                    <label for="{{ form.acta_conformidad_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.acta_conformidad_pdf.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.acta_conformidad_pdf.help_text }}</p>
+                                    {{ form.acta_conformidad_pdf }}
+                                    {% if form.acta_conformidad_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.acta_conformidad_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.acta_conformidad_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.acta_conformidad_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- DNI -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.dni_pdf %}has-file{% endif %}" id="dni-pdf-card">
+                                    <label for="{{ form.dni_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.dni_pdf.label }}
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.dni_pdf.help_text }}</p>
+                                    {{ form.dni_pdf }}
+                                    {% if form.dni_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.dni_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.dni_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.dni_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Oficio -->
+                            <div class="col-md-6 mb-4">
+                                <div class="file-upload-card {% if documentos_subidos.oficio_pdf %}has-file{% endif %}" id="oficio-pdf-card">
+                                    <label for="{{ form.oficio_pdf.id_for_label }}" class="form-label fw-bold">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        {{ form.oficio_pdf.label }}
+                                    </label>
+                                    <p class="text-muted small mb-2">{{ form.oficio_pdf.help_text }}</p>
+                                    {{ form.oficio_pdf }}
+                                    {% if form.oficio_pdf.errors %}
+                                    <div class="invalid-feedback d-block mt-2">
+                                        {{ form.oficio_pdf.errors }}
+                                    </div>
+                                    {% endif %}
+                                    {% if documentos_subidos.oficio_pdf %}
+                                    <div class="mt-2">
+                                        <small class="text-success d-block">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Archivo cargado: {{ documentos_subidos.oficio_pdf|slice:"-50:" }}
+                                        </small>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <div>
+                                <a href="{% url 'solicitudes:lista' %}" class="btn btn-secondary" id="btn-cancelar">
+                                    <i class="fas fa-times me-2"></i>Cancelar
+                                </a>
+                                {% if documentos_subidos %}
+                                <button type="button" class="btn btn-outline-danger ms-2" id="btn-limpiar-todo">
+                                    <i class="fas fa-trash-alt me-2"></i>Limpiar Todo
+                                </button>
+                                {% endif %}
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Siguiente: Metadatos <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Datos de documentos en sesión
+        const documentosSesion = {{ documentos_subidos_json|safe|default:"{}" }};
+        
+        // Actualizar estilos de las cards cuando se selecciona un archivo
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            // Verificar si ya hay un archivo en sesión para este campo
+            const fieldName = input.name;
+            if (documentosSesion[fieldName]) {
+                const card = input.closest('.file-upload-card');
+                if (card) {
+                    card.classList.add('has-file');
+                }
+            }
+            
+            input.addEventListener('change', function() {
+                const card = this.closest('.file-upload-card');
+                if (this.files && this.files.length > 0) {
+                    card.classList.add('has-file');
+                    const fileName = this.files[0].name;
+                    const label = card.querySelector('label');
+                    // Remover display anterior si existe
+                    const existingDisplay = label.querySelector('.file-name-display');
+                    if (existingDisplay) {
+                        existingDisplay.remove();
+                    }
+                    // Agregar nuevo display
+                    const nameDisplay = document.createElement('small');
+                    nameDisplay.className = 'text-success mt-2 d-block file-name-display';
+                    nameDisplay.innerHTML = '<i class="fas fa-check-circle me-1"></i>' + fileName;
+                    label.appendChild(nameDisplay);
+                } else {
+                    // Si no hay archivo nuevo pero hay uno en sesión, mantener has-file
+                    if (!documentosSesion[fieldName]) {
+                        card.classList.remove('has-file');
+                        const nameDisplay = label.querySelector('.file-name-display');
+                        if (nameDisplay) {
+                            nameDisplay.remove();
+                        }
+                    }
+                }
+            });
+        });
+        
+        // Validación personalizada del formulario
+        const form = document.getElementById('wizard-paso1-form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                // Campos requeridos
+                const camposRequeridos = [
+                    'tesis_pdf',
+                    'formulario_autorizacion_pdf',
+                    'constancia_similitud_pdf',
+                    'acta_conformidad_pdf'
+                ];
+                
+                let tieneErrores = false;
+                const errores = [];
+                
+                camposRequeridos.forEach(fieldName => {
+                    const input = form.querySelector(`[name="${fieldName}"]`);
+                    if (input) {
+                        const tieneArchivoNuevo = input.files && input.files.length > 0;
+                        const tieneArchivoSesion = documentosSesion[fieldName];
+                        
+                        if (!tieneArchivoNuevo && !tieneArchivoSesion) {
+                            tieneErrores = true;
+                            const label = input.closest('.file-upload-card')?.querySelector('label');
+                            const labelText = label ? label.textContent.trim().replace('*', '').trim() : fieldName;
+                            errores.push(`${labelText} es requerido.`);
+                            
+                            // Resaltar el campo
+                            const card = input.closest('.file-upload-card');
+                            if (card) {
+                                card.style.borderColor = '#dc3545';
+                                setTimeout(() => {
+                                    card.style.borderColor = '';
+                                }, 3000);
+                            }
+                        }
+                    }
+                });
+                
+                if (tieneErrores) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Documentos faltantes',
+                        html: 'Por favor, sube los siguientes documentos:<br><ul style="text-align: left;"><li>' + errores.join('</li><li>') + '</li></ul>',
+                        confirmButtonText: 'Entendido'
+                    });
+                    return false;
+                }
+            });
+        }
+
+        // Botón limpiar todo
+        const btnLimpiar = document.getElementById('btn-limpiar-todo');
+        if (btnLimpiar) {
+            btnLimpiar.addEventListener('click', function() {
+                Swal.fire({
+                    title: '¿Limpiar todo?',
+                    text: 'Esto eliminará todos los documentos subidos y reiniciará el wizard. Esta acción no se puede deshacer.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, limpiar todo',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Mostrar loading
+                        Swal.fire({
+                            title: 'Limpiando...',
+                            html: 'Eliminando archivos temporales...',
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+
+                        // Llamar a la API para limpiar
+                        fetch('{% url "solicitudes:wizard_limpiar" %}', {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                            }
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Limpiado',
+                                    text: data.message || 'Todos los archivos han sido eliminados.',
+                                    timer: 2000,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    // Recargar la página
+                                    window.location.href = '{% url "solicitudes:wizard_paso1" %}';
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: data.message || 'No se pudieron limpiar los archivos.'
+                                });
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Ocurrió un error al limpiar los archivos.'
+                            });
+                        });
+                    }
+                });
+            });
+        }
+
+        // Limpiar archivos al cancelar
+        const btnCancelar = document.getElementById('btn-cancelar');
+        if (btnCancelar) {
+            btnCancelar.addEventListener('click', function(e) {
+                // Verificar si hay documentos subidos (por la presencia del botón limpiar)
+                const btnLimpiar = document.getElementById('btn-limpiar-todo');
+                if (btnLimpiar) {
+                    e.preventDefault();
+                    Swal.fire({
+                        title: '¿Cancelar?',
+                        text: 'Los documentos subidos se eliminarán. ¿Deseas continuar?',
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonColor: '#6c757d',
+                        cancelButtonColor: '#0d6efd',
+                        confirmButtonText: 'Sí, cancelar y limpiar',
+                        cancelButtonText: 'No, continuar'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Limpiar antes de redirigir
+                            fetch('{% url "solicitudes:wizard_limpiar" %}', {
+                                method: 'POST',
+                                headers: {
+                                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                                }
+                            }).then(() => {
+                                window.location.href = '{% url "solicitudes:lista" %}';
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

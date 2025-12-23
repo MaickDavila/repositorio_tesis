@@ -19,12 +19,12 @@ class AsesorListView(BaseMixin, ListView):
     template_name = 'asesores/asesor_list.html'
     context_object_name = 'asesores'
     paginate_by = 10
-    
+
     breadcrumbs = [
         {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
         {'title': 'Asesores', 'url': None, 'icon': 'fa-user-tie'}
     ]
-    
+
     def get_queryset(self):
         queryset = super().get_queryset()
         # Filtrar por búsqueda si existe
@@ -38,7 +38,7 @@ class AsesorListView(BaseMixin, ListView):
                 dni__icontains=search_query
             )
         return queryset
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['search_query'] = self.request.GET.get('search', '')
@@ -51,27 +51,57 @@ class AsesorCreateView(BaseMixin, CreateView):
     form_class = AsesorForm
     template_name = 'asesores/asesor_form.html'
     success_url = reverse_lazy('asesores:lista')
-    
+
     breadcrumbs = [
         {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
-        {'title': 'Asesores', 'url': reverse_lazy('asesores:lista'), 'icon': 'fa-user-tie'},
+        {'title': 'Asesores', 'url': reverse_lazy(
+            'asesores:lista'), 'icon': 'fa-user-tie'},
         {'title': 'Nuevo Asesor', 'url': None, 'icon': 'fa-plus'}
     ]
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Nuevo Asesor'
         context['button_text'] = 'Crear Asesor'
         context['is_create'] = True
         return context
-    
+
     def form_valid(self, form):
         response = super().form_valid(form)
         messages.success(self.request, 'Asesor creado con éxito.')
+
+        # Si se abrió desde una ventana popup, comunicar al padre y cerrar
+        if self.request.GET.get('popup') == '1':
+            from django.http import HttpResponse
+            html = f"""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Asesor Creado</title>
+            </head>
+            <body>
+                <script>
+                    if (window.opener) {{
+                        window.opener.postMessage({{
+                            type: 'entity_created',
+                            entityType: 'asesor',
+                            entityId: {self.object.id},
+                            entityName: '{self.object.full_name}'
+                        }}, '*');
+                        window.close();
+                    }}
+                </script>
+                <p>Asesor creado exitosamente. Esta ventana se cerrará automáticamente.</p>
+            </body>
+            </html>
+            """
+            return HttpResponse(html)
+
         return response
-        
+
     def form_invalid(self, form):
-        messages.error(self.request, 'Error al crear el asesor. Por favor, revise los datos ingresados.')
+        messages.error(
+            self.request, 'Error al crear el asesor. Por favor, revise los datos ingresados.')
         return super().form_invalid(form)
 
 
@@ -81,29 +111,33 @@ class AsesorUpdateView(BaseMixin, UpdateView):
     form_class = AsesorForm
     template_name = 'asesores/asesor_form.html'
     success_url = reverse_lazy('asesores:lista')
-    
+
     def get_breadcrumbs(self):
         asesor = self.get_object()
         return [
-            {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
-            {'title': 'Asesores', 'url': reverse_lazy('asesores:lista'), 'icon': 'fa-user-tie'},
-            {'title': f'Editar: {asesor.nombres} {asesor.apellidos}', 'url': None, 'icon': 'fa-edit'}
+            {'title': 'Inicio', 'url': reverse_lazy(
+                'home'), 'icon': 'fa-home'},
+            {'title': 'Asesores', 'url': reverse_lazy(
+                'asesores:lista'), 'icon': 'fa-user-tie'},
+            {'title': f'Editar: {asesor.nombres} {asesor.apellidos}',
+                'url': None, 'icon': 'fa-edit'}
         ]
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Editar Asesor'
         context['button_text'] = 'Actualizar Asesor'
         context['is_create'] = False
         return context
-    
+
     def form_valid(self, form):
         response = super().form_valid(form)
         messages.success(self.request, 'Asesor actualizado con éxito.')
         return response
-        
+
     def form_invalid(self, form):
-        messages.error(self.request, 'Error al actualizar el asesor. Por favor, revise los datos ingresados.')
+        messages.error(
+            self.request, 'Error al actualizar el asesor. Por favor, revise los datos ingresados.')
         return super().form_invalid(form)
 
 
@@ -111,7 +145,7 @@ class AsesorUpdateView(BaseMixin, UpdateView):
 class AsesorDeleteView(BaseMixin, BaseDetailView):
     """Vista para eliminar un asesor"""
     model = Asesor
-    
+
     def post(self, request, *args, **kwargs):
         asesor = self.get_object()
         try:
@@ -133,24 +167,27 @@ class AsesorDetailView(BaseMixin, DetailView):
     model = Asesor
     template_name = 'asesores/asesor_detail.html'
     context_object_name = 'asesor'
-    
+
     def get_breadcrumbs(self):
         asesor = self.get_object()
         return [
-            {'title': 'Inicio', 'url': reverse_lazy('home'), 'icon': 'fa-home'},
-            {'title': 'Asesores', 'url': reverse_lazy('asesores:lista'), 'icon': 'fa-user-tie'},
-            {'title': f'Asesor: {asesor.nombres} {asesor.apellidos}', 'url': None, 'icon': 'fa-eye'}
+            {'title': 'Inicio', 'url': reverse_lazy(
+                'home'), 'icon': 'fa-home'},
+            {'title': 'Asesores', 'url': reverse_lazy(
+                'asesores:lista'), 'icon': 'fa-user-tie'},
+            {'title': f'Asesor: {asesor.nombres} {asesor.apellidos}',
+                'url': None, 'icon': 'fa-eye'}
         ]
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         asesor = self.get_object()
-        
+
         # Obtener las tesis asociadas al asesor
         tesis_list = asesor.tesis_asesoradas.all()
         context['tesis_count'] = tesis_list.count()
         context['tesis_list'] = tesis_list
-        
+
         return context
 
 
@@ -161,25 +198,25 @@ def crear_asesor_ajax(request):
     apellidos = data.get('apellidos')
     dni = data.get('dni')
     email = data.get('correo_electronico')
-    
+
     # Validación básica
     if not all([nombres, apellidos, dni, email]):
         return JsonResponse({'success': False, 'message': 'Todos los campos son obligatorios'}, status=400)
-    
+
     # Verificar si ya existe un asesor con ese DNI
     if Asesor.objects.filter(dni=dni).exists():
         return JsonResponse({'success': False, 'message': f'Ya existe un asesor con el DNI {dni}'}, status=400)
-    
+
     # Crear nuevo asesor
     try:
         asesor = Asesor.objects.create(
-            nombres=nombres, 
+            nombres=nombres,
             apellidos=apellidos,
             dni=dni,
             correo_electronico=email
         )
         return JsonResponse({
-            'success': True, 
+            'success': True,
             'message': 'Asesor creado correctamente',
             'asesor': {
                 'id': asesor.id,

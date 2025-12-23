@@ -1,0 +1,275 @@
+{% extends 'base_facultad.html' %}
+{% load static %}
+
+{% block title %}Nueva Solicitud - Paso 3: Confirmación | Facultad{% endblock %}
+
+{% block page_title %}Nueva Solicitud - Paso 3: Confirmación{% endblock %}
+
+{% block extra_css %}
+<style>
+    .wizard-progress {
+        margin-bottom: 2rem;
+    }
+    .wizard-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    .wizard-step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 1rem;
+    }
+    .wizard-step.active .wizard-step-number {
+        background-color: #0d6efd;
+        color: white;
+    }
+    .wizard-step.completed .wizard-step-number {
+        background-color: #28a745;
+        color: white;
+    }
+    .wizard-step.pending .wizard-step-number {
+        background-color: #dee2e6;
+        color: #6c757d;
+    }
+    .resumen-item {
+        padding: 0.75rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .resumen-item:last-child {
+        border-bottom: none;
+    }
+    .resumen-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.25rem;
+    }
+    .resumen-value {
+        color: #6c757d;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progreso del Wizard -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="wizard-progress">
+                        <div class="wizard-step completed">
+                            <div class="wizard-step-number">1</div>
+                            <div>
+                                <strong>Paso 1: Subir Documentos</strong>
+                                <p class="text-muted small mb-0">Completado</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step completed">
+                            <div class="wizard-step-number">2</div>
+                            <div>
+                                <strong>Paso 2: Metadatos</strong>
+                                <p class="text-muted small mb-0">Completado</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step active">
+                            <div class="wizard-step-number">3</div>
+                            <div>
+                                <strong>Paso 3: Confirmación</strong>
+                                <p class="text-muted small mb-0">Revisa y confirma el envío de la solicitud</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de la Solicitud -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        Resumen de la Solicitud
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Por favor, revisa cuidadosamente la información antes de confirmar el envío.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Información Básica</h5>
+                            <div class="resumen-item">
+                                <div class="resumen-label">Título:</div>
+                                <div class="resumen-value">{{ wizard_data.titulo|default:"No especificado" }}</div>
+                            </div>
+                            <div class="resumen-item">
+                                <div class="resumen-label">Año de Emisión:</div>
+                                <div class="resumen-value">{{ wizard_data.anio_emision|default:"No especificado" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Documentos Subidos</h5>
+                            <div class="resumen-item">
+                                <div class="resumen-label">PDF de la Tesis:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            <div class="resumen-item">
+                                <div class="resumen-label">Formulario de Autorización:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            <div class="resumen-item">
+                                <div class="resumen-label">Constancia de Similitud:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            <div class="resumen-item">
+                                <div class="resumen-label">Acta de Conformidad:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            {% if wizard_data.documentos.dni_pdf %}
+                            <div class="resumen-item">
+                                <div class="resumen-label">DNI:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if wizard_data.documentos.oficio_pdf %}
+                            <div class="resumen-item">
+                                <div class="resumen-label">Oficio:</div>
+                                <div class="resumen-value">
+                                    <i class="fas fa-check-circle text-success me-1"></i>Subido
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if wizard_data.metadatos %}
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h5 class="mb-3">Metadatos Extraídos</h5>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="metadatos-resumen">
+                                        {% if wizard_data.metadatos.authors %}
+                                        <div class="resumen-item">
+                                            <div class="resumen-label">Autores:</div>
+                                            <div class="resumen-value">
+                                                {% for author in wizard_data.metadatos.authors %}
+                                                    {{ author.full_name|default:author }}{% if not forloop.last %}, {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        {% if wizard_data.metadatos.advisors %}
+                                        <div class="resumen-item">
+                                            <div class="resumen-label">Asesores:</div>
+                                            <div class="resumen-value">
+                                                {% for advisor in wizard_data.metadatos.advisors %}
+                                                    {{ advisor.full_name|default:advisor }}{% if not forloop.last %}, {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        {% if wizard_data.metadatos.jury %}
+                                        <div class="resumen-item">
+                                            <div class="resumen-label">Jurados:</div>
+                                            <div class="resumen-value">
+                                                {% for jury in wizard_data.metadatos.jury %}
+                                                    {{ jury.full_name|default:jury }}{% if not forloop.last %}, {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        {% if wizard_data.metadatos.faculty %}
+                                        <div class="resumen-item">
+                                            <div class="resumen-label">Facultad:</div>
+                                            <div class="resumen-value">{{ wizard_data.metadatos.faculty.name|default:wizard_data.metadatos.faculty }}</div>
+                                        </div>
+                                        {% endif %}
+                                        {% if wizard_data.metadatos.work_type %}
+                                        <div class="resumen-item">
+                                            <div class="resumen-label">Tipo de Trabajo:</div>
+                                            <div class="resumen-value">{{ wizard_data.metadatos.work_type.name|default:wizard_data.metadatos.work_type }}</div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Formulario de Confirmación -->
+                    <form method="post" id="wizard-paso3-form" class="mt-4">
+                        {% csrf_token %}
+                        
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'solicitudes:wizard_paso2' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Anterior
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Confirmar y Enviar Solicitud
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('wizard-paso3-form');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: '¿Confirmar envío?',
+                text: 'La solicitud será enviada al administrador para su revisión. ¿Deseas continuar?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#28a745',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, enviar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Mostrar loading
+                    Swal.fire({
+                        title: 'Enviando solicitud...',
+                        html: 'Por favor espera un momento.',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+                    
+                    // Enviar formulario
+                    form.submit();
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

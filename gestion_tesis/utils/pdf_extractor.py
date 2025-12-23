@@ -83,7 +83,7 @@ class PDFExtractorBase(ABC):
             # Limpiar espacios, guiones iniciales/finales y caracteres especiales
             value = value.strip("- ")
             value = re.sub(r'[_\s"\u201C\u201D\u0022]+', " ", value).strip()
-            
+
             # Limpiar palabras comunes que no son parte del nombre de la facultad
             # Estas palabras suelen aparecer después del nombre de la facultad
             words_to_remove = [
@@ -95,10 +95,10 @@ class PDFExtractorBase(ABC):
             ]
             for word_pattern in words_to_remove:
                 value = re.sub(word_pattern, '', value, flags=re.IGNORECASE)
-            
+
             # Normalizar espacios múltiples
             value = re.sub(r'\s+', ' ', value).strip()
-            
+
             return value if value else None
         return None
 
@@ -114,9 +114,9 @@ class PDFExtractorBase(ABC):
         """
         if not name or not name.strip():
             return False
-        
+
         name_upper = name.strip().upper()
-        
+
         # Lista de títulos/prefijos comunes que no son nombres válidos
         invalid_prefixes = [
             "DR.", "DR", "DOCTOR", "DOCTORA",
@@ -131,11 +131,11 @@ class PDFExtractorBase(ABC):
             "SRA.", "SRA", "SEÑORA",
             "SRTA.", "SRTA", "SEÑORITA",
         ]
-        
+
         # Verificar si el nombre completo es solo un título
         if name_upper in invalid_prefixes:
             return False
-        
+
         # Verificar si el nombre empieza con un título seguido de punto o espacio
         for prefix in invalid_prefixes:
             if name_upper.startswith(prefix + ".") or name_upper.startswith(prefix + " "):
@@ -143,15 +143,15 @@ class PDFExtractorBase(ABC):
                 remaining = name_upper[len(prefix):].strip()
                 if not remaining or len(remaining) < 3:
                     return False
-        
+
         # El nombre debe tener al menos 3 caracteres y al menos una letra
         if len(name.strip()) < 3:
             return False
-        
+
         # Debe contener al menos una letra (no solo números o símbolos)
         if not re.search(r'[A-ZÁÉÍÓÚÑ]', name_upper):
             return False
-        
+
         return True
 
     def _clean_name_from_titles(self, name: str) -> str:
@@ -166,9 +166,9 @@ class PDFExtractorBase(ABC):
         """
         if not name:
             return ""
-        
+
         name_clean = name.strip()
-        
+
         # Lista de títulos/prefijos a remover (con regex)
         titles = [
             r"^DR\.?\s+",
@@ -199,10 +199,11 @@ class PDFExtractorBase(ABC):
             r"^SRTA\.?\s+",
             r"^SEÑORITA\.?\s+",
         ]
-        
+
         for title_pattern in titles:
-            name_clean = re.sub(title_pattern, "", name_clean, flags=re.IGNORECASE)
-        
+            name_clean = re.sub(title_pattern, "",
+                                name_clean, flags=re.IGNORECASE)
+
         return name_clean.strip()
 
     @abstractmethod
@@ -364,12 +365,14 @@ class ThesisExtractor(PDFExtractorBase):
             # Procesar autores y asesores
             authors = []
             if data.get("authors"):
-                authors = [a.strip() for a in data["authors"].split(",") if a.strip()]
+                authors = [a.strip()
+                           for a in data["authors"].split(",") if a.strip()]
                 print("Autores encontrados:", authors)
 
             advisors = []
             if data.get("advisors"):
-                advisors = [a.strip() for a in data["advisors"].split(",") if a.strip()]
+                advisors = [a.strip()
+                            for a in data["advisors"].split(",") if a.strip()]
                 print("Asesores encontrados:", advisors)
 
             # Convertir a objetos del modelo
@@ -378,10 +381,11 @@ class ThesisExtractor(PDFExtractorBase):
                 # Validar que el nombre no sea solo un título/prefijo
                 if not self._is_valid_name(author_name):
                     continue
-                    
+
                 author = Autor().get_by_full_name(author_name)
                 if author:
-                    author_list.append({"id": author.id, "full_name": author.full_name})
+                    author_list.append(
+                        {"id": author.id, "full_name": author.full_name})
                     print(f"Autor encontrado: {author.full_name}")
                 else:
                     data["new_values"]["authors"].append(author_name)
@@ -391,10 +395,10 @@ class ThesisExtractor(PDFExtractorBase):
                 # Validar que el nombre no sea solo un título/prefijo
                 if not self._is_valid_name(advisor_name):
                     continue
-                    
+
                 # Limpiar prefijos/títulos del nombre
                 advisor_name_clean = self._clean_name_from_titles(advisor_name)
-                
+
                 advisor = Asesor().get_by_full_name(advisor_name_clean)
                 if advisor:
                     advisor_list.append(
@@ -404,7 +408,8 @@ class ThesisExtractor(PDFExtractorBase):
                 else:
                     # Solo agregar a new_values si el nombre limpio es válido
                     if self._is_valid_name(advisor_name_clean):
-                        data["new_values"]["advisors"].append(advisor_name_clean)
+                        data["new_values"]["advisors"].append(
+                            advisor_name_clean)
 
             # Extraer resúmenes
             abstracts = []
@@ -507,7 +512,8 @@ class ThesisExtractor(PDFExtractorBase):
                                 # Encontrar la primera ocurrencia de palabra clave
                                 min_pos = len(summary_text)
                                 for pattern in keyword_patterns:
-                                    match = re.search(pattern, summary_text.upper())
+                                    match = re.search(
+                                        pattern, summary_text.upper())
                                     if match:
                                         min_pos = min(min_pos, match.start())
                                         break
@@ -700,7 +706,8 @@ class AuthorizationExtractor(PDFExtractorBase):
                         nombres=first_name, apellidos=last_name, dni=dni
                     )
 
-                jury_data.append({"id": jury_obj.id, "full_name": jury_obj.full_name})
+                jury_data.append(
+                    {"id": jury_obj.id, "full_name": jury_obj.full_name})
 
         return jury_data
 
@@ -751,7 +758,8 @@ def create_pdf_extractor(pdf_file, document_type: str) -> PDFExtractorBase:
     Returns:
         PDFExtractorBase: Instancia del extractor apropiado
     """
-    extractors = {"thesis": ThesisExtractor, "authorization": AuthorizationExtractor}
+    extractors = {"thesis": ThesisExtractor,
+                  "authorization": AuthorizationExtractor}
 
     extractor_class = extractors.get(document_type)
     if not extractor_class:

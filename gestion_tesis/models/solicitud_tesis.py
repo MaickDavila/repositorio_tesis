@@ -77,6 +77,15 @@ class SolicitudTesis(models.Model):
         null=True
     )
 
+    # Metadatos extraídos en formato JSON
+    metadatos_json = models.JSONField(
+        default=dict,
+        blank=True,
+        null=True,
+        verbose_name="Metadatos Extraídos",
+        help_text="Metadatos extraídos automáticamente de los documentos PDF en formato JSON"
+    )
+
     # Estado y fechas
     estado = models.CharField(
         max_length=12,

@@ -15,7 +15,7 @@ class SolicitudTesisForm(forms.ModelForm):
         model = SolicitudTesis
         fields = [
             'titulo', 'anio_emision', 'facultad', 'tesis_pdf',
-                  'formulario_autorizacion_pdf', 'constancia_similitud_pdf',
+            'formulario_autorizacion_pdf', 'constancia_similitud_pdf',
             'acta_conformidad_pdf', 'dni_pdf', 'oficio_pdf'
         ]
         widgets = {

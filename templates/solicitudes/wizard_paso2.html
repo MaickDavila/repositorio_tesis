@@ -1,0 +1,600 @@
+{% extends 'base_facultad.html' %}
+{% load static %}
+
+{% block title %}Nueva Solicitud - Paso 2: Metadatos | Facultad{% endblock %}
+
+{% block page_title %}Nueva Solicitud - Paso 2: Metadatos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+<style>
+    .wizard-progress {
+        margin-bottom: 2rem;
+    }
+    .wizard-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    .wizard-step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 1rem;
+    }
+    .wizard-step.active .wizard-step-number {
+        background-color: #0d6efd;
+        color: white;
+    }
+    .wizard-step.completed .wizard-step-number {
+        background-color: #28a745;
+        color: white;
+    }
+    .wizard-step.pending .wizard-step-number {
+        background-color: #dee2e6;
+        color: #6c757d;
+    }
+    .metadatos-preview {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    .metadatos-item {
+        margin-bottom: 0.5rem;
+    }
+    .metadatos-label {
+        font-weight: 600;
+        color: #495057;
+    }
+    .metadatos-value {
+        color: #6c757d;
+    }
+    .input-group .select2-container {
+        flex: 1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Progreso del Wizard -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="wizard-progress">
+                        <div class="wizard-step completed">
+                            <div class="wizard-step-number">1</div>
+                            <div>
+                                <strong>Paso 1: Subir Documentos</strong>
+                                <p class="text-muted small mb-0">Completado</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step active">
+                            <div class="wizard-step-number">2</div>
+                            <div>
+                                <strong>Paso 2: Metadatos</strong>
+                                <p class="text-muted small mb-0">Revisa y completa los metadatos extraídos automáticamente</p>
+                            </div>
+                        </div>
+                        <div class="wizard-step pending">
+                            <div class="wizard-step-number">3</div>
+                            <div>
+                                <strong>Paso 3: Confirmación</strong>
+                                <p class="text-muted small mb-0">Revisa y confirma el envío de la solicitud</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Metadatos -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <i class="fas fa-file-alt text-primary me-2"></i>
+                            Metadatos de la Tesis
+                        </h4>
+                        {% if not metadatos_extraidos %}
+                        <button type="button" id="btn-extraer-metadatos" class="btn btn-primary">
+                            <i class="fas fa-magic me-2"></i>Extraer Metadatos Automáticamente
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <h5 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Por favor corrige los errores</h5>
+                        <ul class="mb-0 mt-2">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <div id="loading-extraction" class="alert alert-info d-none">
+                        <i class="fas fa-spinner fa-spin me-2"></i>
+                        Extrayendo metadatos de los documentos PDF. Por favor espere...
+                    </div>
+
+                    <form method="post" id="wizard-paso2-form">
+                        {% csrf_token %}
+                        {{ form.metadatos_json }}
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.titulo.id_for_label }}" class="form-label">
+                                    {{ form.titulo.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.titulo }}
+                                {% if form.titulo.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.titulo.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.anio_emision.id_for_label }}" class="form-label">
+                                    {{ form.anio_emision.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.anio_emision }}
+                                {% if form.anio_emision.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.anio_emision.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Documentos Subidos -->
+                        <h5 class="mb-3"><i class="fas fa-file-pdf text-danger me-2"></i>Documentos Subidos</h5>
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <div class="row g-2">
+                                            {% if documentos_subidos.tesis_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">PDF de la Tesis</small>
+                                                        <small class="text-muted">{{ documentos_subidos.tesis_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=tesis_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if documentos_subidos.formulario_autorizacion_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">Formulario de Autorización</small>
+                                                        <small class="text-muted">{{ documentos_subidos.formulario_autorizacion_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=formulario_autorizacion_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if documentos_subidos.constancia_similitud_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">Constancia de Similitud</small>
+                                                        <small class="text-muted">{{ documentos_subidos.constancia_similitud_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=constancia_similitud_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if documentos_subidos.acta_conformidad_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">Acta de Conformidad</small>
+                                                        <small class="text-muted">{{ documentos_subidos.acta_conformidad_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=acta_conformidad_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if documentos_subidos.dni_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">DNI</small>
+                                                        <small class="text-muted">{{ documentos_subidos.dni_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=dni_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if documentos_subidos.oficio_pdf %}
+                                            <div class="col-md-6 col-lg-4">
+                                                <div class="d-flex align-items-center p-2 bg-white rounded border">
+                                                    <i class="fas fa-file-pdf text-danger me-2 fs-4"></i>
+                                                    <div class="flex-grow-1">
+                                                        <small class="d-block fw-bold">Oficio</small>
+                                                        <small class="text-muted">{{ documentos_subidos.oficio_pdf|slice:"-40:" }}</small>
+                                                    </div>
+                                                    <a href="{% url 'solicitudes:wizard_ver_documento' %}?file=oficio_pdf" target="_blank" class="btn btn-sm btn-outline-primary ms-2" title="Ver documento">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="mb-3"><i class="fas fa-users me-2"></i>Personas Involucradas</h5>
+                        <p class="text-muted mb-4">Puedes agregar o editar manualmente los autores, asesores y jurados. Si extraes metadatos automáticamente, estos campos se llenarán con los datos encontrados.</p>
+
+                        <div class="row">
+                            <!-- Campo Autores -->
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.autores.id_for_label }}" class="form-label">
+                                    {{ form.autores.label }}
+                                </label>
+                                <div class="input-group">
+                                    {{ form.autores }}
+                                    <button type="button" class="btn btn-outline-primary" id="btn-new-autor">
+                                        <i class="fas fa-plus"></i> Nuevo
+                                    </button>
+                                </div>
+                                {% if form.autores.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.autores.errors }}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">Seleccione uno o más autores de la tesis</small>
+                            </div>
+                            
+                            <!-- Campo Asesores -->
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.asesores.id_for_label }}" class="form-label">
+                                    {{ form.asesores.label }}
+                                </label>
+                                <div class="input-group">
+                                    {{ form.asesores }}
+                                    <button type="button" class="btn btn-outline-primary" id="btn-new-asesor">
+                                        <i class="fas fa-plus"></i> Nuevo
+                                    </button>
+                                </div>
+                                {% if form.asesores.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.asesores.errors }}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">Seleccione uno o más asesores de la tesis</small>
+                            </div>
+                            
+                            <!-- Campo Jurados -->
+                            <div class="col-md-12 mb-3">
+                                <label for="{{ form.jurados.id_for_label }}" class="form-label">
+                                    {{ form.jurados.label }}
+                                </label>
+                                <div class="input-group">
+                                    {{ form.jurados }}
+                                    <button type="button" class="btn btn-outline-primary" id="btn-new-jurado">
+                                        <i class="fas fa-plus"></i> Nuevo
+                                    </button>
+                                </div>
+                                {% if form.jurados.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.jurados.errors }}
+                                </div>
+                                {% endif %}
+                                <small class="form-text text-muted">Seleccione los miembros del jurado de la tesis</small>
+                            </div>
+                        </div>
+
+                        <!-- Vista previa de metadatos extraídos -->
+                        <div id="metadatos-preview" class="metadatos-preview d-none">
+                            <h6 class="mb-3"><i class="fas fa-info-circle me-2"></i>Metadatos Extraídos</h6>
+                            <div id="metadatos-content"></div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'solicitudes:wizard_paso1' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Anterior
+                            </a>
+                            <button type="submit" class="btn btn-primary" id="btn-continuar">
+                                Siguiente: Confirmación <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Inicializar Select2 para los campos
+        $('#{{ form.autores.id_for_label }}').select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            placeholder: 'Seleccione los autores',
+            allowClear: true
+        });
+        
+        $('#{{ form.asesores.id_for_label }}').select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            placeholder: 'Seleccione los asesores',
+            allowClear: true
+        });
+        
+        $('#{{ form.jurados.id_for_label }}').select2({
+            theme: 'bootstrap-5',
+            width: '100%',
+            placeholder: 'Seleccione los jurados',
+            allowClear: true
+        });
+
+        const btnExtraer = document.getElementById('btn-extraer-metadatos');
+        const loadingDiv = document.getElementById('loading-extraction');
+        const metadatosPreview = document.getElementById('metadatos-preview');
+        const metadatosContent = document.getElementById('metadatos-content');
+        const form = document.getElementById('wizard-paso2-form');
+        const btnContinuar = document.getElementById('btn-continuar');
+        const metadatosJsonField = document.querySelector('input[name="metadatos_json"]');
+        
+        // Habilitar botón continuar si hay datos
+        function verificarCampos() {
+            const titulo = $('#{{ form.titulo.id_for_label }}').val();
+            const anio = $('#{{ form.anio_emision.id_for_label }}').val();
+            if (titulo && anio) {
+                btnContinuar.disabled = false;
+            } else {
+                btnContinuar.disabled = true;
+            }
+        }
+        
+        // Verificar campos al cargar
+        verificarCampos();
+        
+        // Verificar campos al cambiar
+        $('#{{ form.titulo.id_for_label }}').on('input', verificarCampos);
+        $('#{{ form.anio_emision.id_for_label }}').on('input', verificarCampos);
+
+        if (btnExtraer) {
+            btnExtraer.addEventListener('click', function() {
+                // Mostrar loading
+                loadingDiv.classList.remove('d-none');
+                btnExtraer.disabled = true;
+
+                // Llamar a la API de extracción
+                fetch('{% url "solicitudes:wizard_extraer_metadatos" %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    loadingDiv.classList.add('d-none');
+                    btnExtraer.disabled = false;
+
+                    if (data.success) {
+                        // Guardar metadatos en el campo hidden
+                        metadatosJsonField.value = JSON.stringify(data.data);
+
+                        // Llenar el formulario con los datos extraídos
+                        if (data.data.title) {
+                            document.querySelector('input[name="titulo"]').value = data.data.title;
+                        }
+                        if (data.data.year) {
+                            document.querySelector('input[name="anio_emision"]').value = data.data.year;
+                        }
+
+                        // Llenar Select2 con autores extraídos
+                        if (data.data.authors && data.data.authors.length > 0) {
+                            const autoresIds = data.data.authors.map(a => a.id).filter(id => id);
+                            $('#{{ form.autores.id_for_label }}').val(autoresIds).trigger('change');
+                        }
+
+                        // Llenar Select2 con asesores extraídos
+                        if (data.data.advisors && data.data.advisors.length > 0) {
+                            const asesoresIds = data.data.advisors.map(a => a.id).filter(id => id);
+                            $('#{{ form.asesores.id_for_label }}').val(asesoresIds).trigger('change');
+                        }
+
+                        // Llenar Select2 con jurados extraídos
+                        if (data.data.jury && data.data.jury.length > 0) {
+                            const juradosIds = data.data.jury.map(j => j.id).filter(id => id);
+                            $('#{{ form.jurados.id_for_label }}').val(juradosIds).trigger('change');
+                        }
+
+                        // Mostrar vista previa de metadatos
+                        mostrarMetadatosPreview(data.data);
+                        
+                        // Habilitar botón continuar
+                        btnContinuar.disabled = false;
+
+                        // Mostrar mensaje de éxito
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Metadatos Extraídos',
+                            text: 'Los metadatos se han extraído correctamente. Revisa y modifica si es necesario.',
+                            timer: 3000,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: data.message || 'No se pudieron extraer los metadatos.'
+                        });
+                    }
+                })
+                .catch(error => {
+                    loadingDiv.classList.add('d-none');
+                    btnExtraer.disabled = false;
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Ocurrió un error al extraer los metadatos. Por favor intenta nuevamente.'
+                    });
+                });
+            });
+        }
+
+        function mostrarMetadatosPreview(metadatos) {
+            let html = '';
+
+            if (metadatos.authors && metadatos.authors.length > 0) {
+                html += '<div class="metadatos-item">';
+                html += '<span class="metadatos-label">Autores:</span> ';
+                html += '<span class="metadatos-value">' + metadatos.authors.map(a => a.full_name || a).join(', ') + '</span>';
+                html += '</div>';
+            }
+
+            if (metadatos.advisors && metadatos.advisors.length > 0) {
+                html += '<div class="metadatos-item">';
+                html += '<span class="metadatos-label">Asesores:</span> ';
+                html += '<span class="metadatos-value">' + metadatos.advisors.map(a => a.full_name || a).join(', ') + '</span>';
+                html += '</div>';
+            }
+
+            if (metadatos.jury && metadatos.jury.length > 0) {
+                html += '<div class="metadatos-item">';
+                html += '<span class="metadatos-label">Jurados:</span> ';
+                html += '<span class="metadatos-value">' + metadatos.jury.map(j => j.full_name || j).join(', ') + '</span>';
+                html += '</div>';
+            }
+
+            if (metadatos.faculty) {
+                html += '<div class="metadatos-item">';
+                html += '<span class="metadatos-label">Facultad:</span> ';
+                html += '<span class="metadatos-value">' + (metadatos.faculty.name || metadatos.faculty) + '</span>';
+                html += '</div>';
+            }
+
+            if (metadatos.work_type) {
+                html += '<div class="metadatos-item">';
+                html += '<span class="metadatos-label">Tipo de Trabajo:</span> ';
+                html += '<span class="metadatos-value">' + (metadatos.work_type.name || metadatos.work_type) + '</span>';
+                html += '</div>';
+            }
+
+            if (html) {
+                metadatosContent.innerHTML = html;
+                metadatosPreview.classList.remove('d-none');
+            }
+        }
+
+        // Si ya hay metadatos cargados, mostrarlos
+        {% if metadatos_extraidos %}
+        const metadatosJson = '{{ form.metadatos_json.value|escapejs }}';
+        if (metadatosJson) {
+            try {
+                const metadatos = JSON.parse(metadatosJson);
+                mostrarMetadatosPreview(metadatos);
+            } catch (e) {
+                console.error('Error parsing metadatos:', e);
+            }
+        }
+        {% endif %}
+
+        // Manejar creación de nuevas entidades desde popup
+        window.addEventListener("message", function(event) {
+            if (event.data && event.data.type === "entity_created") {
+                const { entityType, entityId, entityName } = event.data;
+                
+                if (entityType === "autor") {
+                    const select = $('#{{ form.autores.id_for_label }}');
+                    const option = new Option(entityName, entityId, true, true);
+                    select.append(option).trigger('change');
+                } else if (entityType === "asesor") {
+                    const select = $('#{{ form.asesores.id_for_label }}');
+                    const option = new Option(entityName, entityId, true, true);
+                    select.append(option).trigger('change');
+                } else if (entityType === "jurado") {
+                    const select = $('#{{ form.jurados.id_for_label }}');
+                    const option = new Option(entityName, entityId, true, true);
+                    select.append(option).trigger('change');
+                }
+            }
+        });
+
+        // Botones para crear nuevas entidades
+        $('#btn-new-autor').on('click', function() {
+            window.open(
+                '{% url "autores:crear" %}?popup=1',
+                'nuevoAutor',
+                'width=800,height=600,scrollbars=yes,resizable=yes'
+            );
+        });
+
+        $('#btn-new-asesor').on('click', function() {
+            window.open(
+                '{% url "asesores:crear" %}?popup=1',
+                'nuevoAsesor',
+                'width=800,height=600,scrollbars=yes,resizable=yes'
+            );
+        });
+
+        $('#btn-new-jurado').on('click', function() {
+            window.open(
+                '{% url "jurados:crear" %}?popup=1',
+                'nuevoJurado',
+                'width=800,height=600,scrollbars=yes,resizable=yes'
+            );
+        });
+
+        // Validar formulario antes de enviar
+        form.addEventListener('submit', function(e) {
+            if (!document.querySelector('input[name="titulo"]').value || 
+                !document.querySelector('input[name="anio_emision"]').value) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campos requeridos',
+                    text: 'Por favor completa el título y año de emisión.'
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}
